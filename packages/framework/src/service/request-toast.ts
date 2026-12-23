@@ -1,8 +1,7 @@
 import type { App } from 'vue'
 import { t } from '@panova/framework/locales'
-import { BizError, isSilentRequestError } from '@panova/framework/service/request-error'
+import { isRequestError, isSilentRequestError } from '@panova/framework/service/request-error'
 import { toast } from '@panova/ui/lib/toast'
-import { isAxiosError } from 'axios'
 
 /** 后端筛选错误中的节点路径前缀，提示用户前移除内部定位 */
 const FILTER_PATH_MESSAGE = /^filter(?:\.children\[\d+\])*[：:]\s*/u
@@ -47,7 +46,7 @@ function toastUncaughtError(error: unknown): boolean {
   if (isSilentRequestError(error)) {
     return true
   }
-  if (!(error instanceof BizError || isAxiosError(error) || (error instanceof Error && error.constructor === Error))) {
+  if (!(isRequestError(error) || (error instanceof Error && error.constructor === Error))) {
     return false
   }
   toastRequestError(error)

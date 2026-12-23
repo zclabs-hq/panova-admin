@@ -361,14 +361,20 @@ export const useAuthStore = defineStore('auth', () => {
   ): Promise<LoginOutcome> {
     startLoginLoading()
     try {
-      // 1. 账号登录先计算密码摘要，验证码登录原样提交；同时带上本次人机验证结果、“记住我”勾选和待绑定令牌
+      // 1. 账号登录先对账号与密码去首尾空格并计算密码摘要，验证码登录同步去首尾空格；同时带上本次人机验证结果、“记住我”勾选和待绑定令牌
+      const account = credential.account.trim()
+
       const secret: Pick<LoginParams, 'password' | 'code'> = credential.identityType === 'ACCOUNT'
-        ? { password: await sha256(credential.password) }
-        : { code: credential.code }
+        ? {
+            password: await sha256(credential.password.trim()),
+          }
+        : {
+            code: credential.code.trim(),
+          }
 
       const res = await fetchLogin({
         identityType: credential.identityType,
-        account: credential.account,
+        account,
         ...secret,
         ...verification,
         rememberMe,

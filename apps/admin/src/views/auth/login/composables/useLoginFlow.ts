@@ -241,7 +241,7 @@ export function useLoginFlow(
    * @param rememberMe 是否记住登录
    */
   async function retryWithCaptcha(credential: LoginCredential, rememberMe: boolean) {
-    const captchaToken = await behaviorCaptcha.value?.verify(credential.account)
+    const captchaToken = await behaviorCaptcha.value?.verify(credential.account.trim())
 
     if (captchaToken) {
       await submitCredentials(credential, rememberMe, captchaToken)

@@ -42,8 +42,8 @@ function handleTogglePasswordVisible() {
 /** 随语言变化的登录表单校验规则 */
 const loginSchema = computed(() =>
   z.object({
-    account: z.string().min(1, t('auth.accountRequired')),
-    password: z.string().min(1, t('auth.passwordRequired')),
+    account: z.string().trim().min(1, t('auth.accountRequired')),
+    password: z.string().trim().min(1, t('auth.passwordRequired')),
   }),
 )
 
@@ -63,7 +63,11 @@ const form = useForm({
     onDynamic: toDynamicSchema(loginSchema),
   },
   onSubmit: async ({ value }) => {
-    await props.onSubmit({ identityType: IDENTITY_TYPE.ACCOUNT, account: value.account, password: value.password })
+    await props.onSubmit({
+      identityType: IDENTITY_TYPE.ACCOUNT,
+      account: value.account.trim(),
+      password: value.password.trim(),
+    })
   },
 })
 </script>

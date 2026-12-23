@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RotateCw, TriangleExclamationPoint } from '@lucide/vue'
+import { isRequestError } from '@panova/framework/service/request-error'
 import { Button } from '@panova/ui/components/ui/button'
 import { onErrorCaptured, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -15,8 +16,14 @@ const error = ref<Nullable<Error>>(null)
 /** 原始错误信息和控制台堆栈只在开发环境输出，线上用户看不懂也不该看到代码细节 */
 const isDev = import.meta.env.DEV
 
-onErrorCaptured((err: Error) => {
-  error.value = err
+onErrorCaptured<unknown>((err) => {
+  // 接口请求异常不属于组件渲染崩溃，放行给上层 app.config.errorHandler 统一处理
+  if (isRequestError(err)) {
+    return true
+  }
+  error.value = err instanceof Error
+    ? err
+    : new Error(String(err))
   // 错误在这里被拦下，不再向上冒泡，开发时在控制台留下堆栈
   if (isDev)
     console.error(err)

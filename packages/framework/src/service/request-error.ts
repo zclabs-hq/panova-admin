@@ -90,6 +90,17 @@ export function isRetryableRequestError(error: unknown): boolean {
 }
 
 /**
+ * 判断异常是否来自接口请求（业务错误、Axios 异常或取消错误）
+ * 请求失败属于交互结果而非组件渲染崩溃，错误边界不拦截此类异常，交由调用方或全局提示处理
+ *
+ * @param error 捕获到的任意异常
+ * @returns 属于接口请求异常时返回 true
+ */
+export function isRequestError(error: unknown): boolean {
+  return isCancel(error) || error instanceof BizError || isAxiosError(error)
+}
+
+/**
  * 判断请求错误是否不再提示：取消和旧身份的请求都以取消结束，已经没有意义；会话结束时 auth store 已经提示过
  *
  * @param error 请求过程中捕获到的异常

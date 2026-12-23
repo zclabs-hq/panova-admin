@@ -311,9 +311,12 @@ function handleOwnerSelect(
                   @update:model-value="value => handleOwnerSelect(value, field.handleChange)"
                 >
                   <template #option="{ option }">
-                    <span class="min-w-0 flex-1">
-                      <span class="block truncate">{{ getUserDisplayName(option.user) }}</span>
-                      <span class="block truncate font-mono text-caption-muted">{{ option.user.account }}</span>
+                    <span class="row min-w-0 flex-1 gap-tight">
+                      <span class="min-w-0 flex-1 truncate">{{ getUserDisplayName(option.user) }}</span>
+                      <span
+                        v-if="getUserDisplayName(option.user) !== option.user.account"
+                        class="max-w-1/2 shrink-0 truncate font-mono text-caption-muted"
+                      >{{ option.user.account }}</span>
                     </span>
                   </template>
                   <template #empty>
