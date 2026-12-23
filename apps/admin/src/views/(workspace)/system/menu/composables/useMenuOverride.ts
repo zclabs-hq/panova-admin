@@ -1,6 +1,7 @@
 import type { SysMenuResult } from '@panova/framework/service/api'
 import type { MenuOverrideFormValues } from '../shared/override-form'
 import { useFormAction } from '@panova/framework/composables/table-page'
+import { t } from '@panova/framework/locales'
 import { fetchTenantMenuOverride } from '@panova/framework/service/api'
 import { isNotNil } from 'es-toolkit'
 import { buildOverrideParams } from '../shared/override-form'
@@ -28,10 +29,10 @@ export function useMenuOverride() {
   /** 只更新已有租户菜单显示配置的表单抽屉 */
   const form = useFormAction<SysMenuResult, MenuOverrideFormValues>({
     // 显示配置只做覆写，没有新增；create 不会被调用，仅为满足接口签名
-    create: () => Promise.reject(new Error('菜单覆写不支持新增')),
+    create: () => Promise.reject(new Error(t('page.system.menu.overrideCreateUnsupported'))),
     update: (row, value) => {
       if (!row.tenantMenu) {
-        return Promise.reject(new Error('菜单覆写缺少关系记录'))
+        return Promise.reject(new Error(t('page.system.menu.overrideMissing')))
       }
       return fetchTenantMenuOverride(buildOverrideParams(row, row.tenantMenu, value))
     },

@@ -3,6 +3,7 @@ import type { OperationFieldChangeResult, OperationHistoryResult, OperationReque
 import { DAY_MS, DEFAULT_PAGINATION, HOUR_MS } from '@panova/framework/constants'
 import { isAttachmentOperation, LOG_SOURCE, OPERATION_TYPE } from '@panova/framework/enums'
 import { requiredText, VALIDATION_PATTERN } from '@panova/framework/lib/form'
+import { t } from '@panova/framework/locales'
 import { TONE_CLASS } from '@panova/ui/lib/tone'
 import { z } from 'zod'
 
@@ -226,7 +227,7 @@ export function findMockUser(id: string): Nullable<SandboxUser> {
 export function createSandboxUserFormSchema() {
   return z.object({
     name: requiredText(),
-    email: z.string().trim().regex(VALIDATION_PATTERN.EMAIL, '邮箱格式不正确'),
+    email: z.string().trim().regex(VALIDATION_PATTERN.EMAIL, t('page.playground.table.invalidEmail')),
     role: z.literal(SANDBOX_USER_ROLES),
     status: z.literal(SANDBOX_USER_STATUSES),
     team: requiredText(),

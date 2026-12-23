@@ -2460,6 +2460,7 @@ const local = {
         },
       },
       messageScene: {
+        createUnsupported: '只能修改已有的消息场景',
         keywordPlaceholder: '场景名称或编码',
         editTitle: '编辑消息场景',
         sheetDescription: '场景编码 {code}；修改仅对当前工作区生效，恢复默认将还原为系统预设',
@@ -3070,6 +3071,8 @@ const local = {
         authorizationEmpty: '请选择一个角色',
       },
       menu: {
+        overrideMissing: '找不到菜单配置，请刷新后重试',
+        overrideCreateUnsupported: '只能修改已有的菜单配置',
         buttonParentRequired: '按钮必须归属于菜单节点',
         override: {
           action: '显示配置',

@@ -127,7 +127,7 @@ export interface SystemTaskResult {
   /** 当前用户是否有权下载成品/分包/错误文件 */
   canDownloadResult?: boolean
   errorCode?: string | null
-  /** 按当前语言翻译后的失败原因 */
+  /** 优先显示执行时保存的失败原因，只有错误码时按当前语言显示 */
   errorMessage?: string | null
   /** 结果文件到期时间，到期后不能下载；导入和导出的结果不设到期时间，此字段为空 */
   expiresAt?: string | null

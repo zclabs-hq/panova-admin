@@ -28,22 +28,22 @@ const { toast, handleLoadingToSuccess, handleTriggerAll, fakePromise } = useToas
         </p>
       </div>
       <div class="row flex-wrap gap-tight">
-        <Button variant="outline" size="sm" @click="toast.message('这是一条普通消息')">
+        <Button variant="outline" size="sm" @click="toast.message(t('page.playground.toast.normal'))">
           message
         </Button>
-        <Button variant="outline" size="sm" @click="toast.success('操作成功')">
+        <Button variant="outline" size="sm" @click="toast.success(t('page.playground.toast.done'))">
           success
         </Button>
-        <Button variant="outline" size="sm" @click="toast.info('信息提示')">
+        <Button variant="outline" size="sm" @click="toast.info(t('page.playground.toast.info'))">
           info
         </Button>
-        <Button variant="outline" size="sm" @click="toast.warning('注意警告')">
+        <Button variant="outline" size="sm" @click="toast.warning(t('page.playground.toast.warning'))">
           warning
         </Button>
-        <Button variant="outline" size="sm" @click="toast.error('操作失败')">
+        <Button variant="outline" size="sm" @click="toast.error(t('page.playground.toast.error'))">
           error
         </Button>
-        <Button variant="outline" size="sm" @click="toast.loading('加载中...')">
+        <Button variant="outline" size="sm" @click="toast.loading(t('page.playground.toast.loading'))">
           loading
         </Button>
       </div>
@@ -63,35 +63,35 @@ const { toast, handleLoadingToSuccess, handleTriggerAll, fakePromise } = useToas
         <Button
           variant="outline"
           size="sm"
-          @click="toast.success('带描述', { description: '附加的说明文字，支持多行内容显示' })"
+          @click="toast.success(t('page.playground.toast.withDescription'), { description: t('page.playground.toast.description') })"
         >
-          带描述
+          {{ t('page.playground.toast.withDescription') }}
         </Button>
         <Button
           variant="outline"
           size="sm"
-          @click="toast.info('右下角显示', { position: 'bottom-right' })"
+          @click="toast.info(t('page.playground.toast.bottomRight'), { position: 'bottom-right' })"
         >
-          覆盖 position
+          {{ t('page.playground.toast.position') }}
         </Button>
         <Button
           variant="outline"
           size="sm"
-          @click="toast.warning('10 秒后消失', { duration: 10000 })"
+          @click="toast.warning(t('page.playground.toast.expires'), { duration: 10000 })"
         >
-          覆盖 duration
+          {{ t('page.playground.toast.duration') }}
         </Button>
         <Button
           variant="outline"
           size="sm"
           @click="
-            toast.message('带操作按钮', {
-              description: '点击「撤销」可恢复',
-              action: { label: '撤销', onClick: () => toast.info('已撤销') },
+            toast.message(t('page.playground.toast.withAction'), {
+              description: t('page.playground.toast.undoHint'),
+              action: { label: t('page.playground.toast.undo'), onClick: () => toast.info(t('page.playground.toast.undone')) },
             })
           "
         >
-          带 action
+          {{ t('page.playground.toast.action') }}
         </Button>
       </div>
     </section>
@@ -115,32 +115,32 @@ const { toast, handleLoadingToSuccess, handleTriggerAll, fakePromise } = useToas
           size="sm"
           @click="
             toast.promise(fakePromise(true), {
-              loading: '任务执行中...',
-              success: (res: string) => `完成：${res}`,
-              error: (err: Error) => `出错：${err.message}`,
+              loading: t('page.playground.toast.running'),
+              success: (res: string) => t('page.playground.toast.completed', { result: res }),
+              error: (err: Error) => t('page.playground.toast.failedWithReason', { reason: err.message }),
             })
           "
         >
-          promise（成功）
+          {{ t('page.playground.toast.promiseSuccess') }}
         </Button>
         <Button
           variant="outline"
           size="sm"
           @click="
             toast.promise(fakePromise(false), {
-              loading: '任务执行中...',
-              success: '成功',
-              error: (err: Error) => `出错：${err.message}`,
+              loading: t('page.playground.toast.running'),
+              success: t('page.playground.toast.success'),
+              error: (err: Error) => t('page.playground.toast.failedWithReason', { reason: err.message }),
             })
           "
         >
-          promise（失败）
+          {{ t('page.playground.toast.promiseFailure') }}
         </Button>
         <Button variant="outline" size="sm" @click="handleTriggerAll">
-          批量触发
+          {{ t('page.playground.toast.triggerAll') }}
         </Button>
         <Button variant="ghost" size="sm" @click="toast.dismiss()">
-          关闭所有
+          {{ t('page.playground.toast.dismissAll') }}
         </Button>
       </div>
     </section>

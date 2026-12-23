@@ -16,6 +16,7 @@ import { LoadingState } from '@panova/framework/components/feedback'
 import { FormDialog, FormField, LabeledCheckbox } from '@panova/framework/components/form'
 import { EXPORT_OUTPUT_MODE, FILE_FORMAT, FILE_TEMPLATE_TYPE, WATERMARK_LAYOUT } from '@panova/framework/enums'
 import { DEFAULT_LOCALE } from '@panova/framework/locales'
+import { toBizError } from '@panova/framework/service/request-error'
 import { useAppStore } from '@panova/framework/stores/app'
 import { useAuthStore } from '@panova/framework/stores/auth'
 import { ActionIconButton } from '@panova/ui/components/ui-ext/action-icon-button'
@@ -414,9 +415,7 @@ async function runPreview() {
       if (isStale() || signal.aborted || isCancel(error)) {
         return
       }
-      previewError.value = error instanceof Error
-        ? error.message
-        : String(error)
+      previewError.value = toBizError(error)?.message ?? t('http.operationFailed')
     }
   })
 }

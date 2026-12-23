@@ -2462,6 +2462,7 @@ const local: LocaleCoreMessages = {
         },
       },
       messageScene: {
+        createUnsupported: 'You can only edit existing message scenarios.',
         keywordPlaceholder: 'Scene name or code',
         editTitle: 'Edit Message Scene',
         sheetDescription: 'Scene code {code}; changes apply to the current workspace only, and resetting restores the system defaults',
@@ -3072,6 +3073,8 @@ const local: LocaleCoreMessages = {
         authorizationEmpty: 'Select a role',
       },
       menu: {
+        overrideMissing: 'Menu settings not found. Refresh the page and try again.',
+        overrideCreateUnsupported: 'You can only edit existing menu settings.',
         buttonParentRequired: 'A button must belong to a menu',
         override: {
           action: 'Display Config',

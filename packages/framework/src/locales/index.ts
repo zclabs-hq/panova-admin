@@ -3,7 +3,9 @@ import type { LocaleCoreMessages } from './langs/zh-CN'
 import { STORAGE_KEY } from '@panova/framework/constants'
 import { storage } from '@panova/framework/lib/storage'
 import { getPluginLocaleLoaders } from '@panova/kit'
+import { watch } from 'vue'
 import { createI18n } from 'vue-i18n'
+import { z } from 'zod'
 
 type CoreCommonEntityMessages = LocaleCoreMessages['common']['entity']
 
@@ -294,6 +296,13 @@ const i18n = createI18n({
   fallbackLocale: STORAGE_KEY.LOCALE.fallback,
   messages: {},
 })
+
+// 没有单独指定提示的表单校验也跟随界面语言，显式设置的业务提示优先
+watch(i18n.global.locale, (locale) => {
+  z.config(locale === 'zh-CN'
+    ? z.locales.zhCN()
+    : z.locales.en())
+}, { immediate: true, flush: 'sync' })
 
 /** 已加载框架文案的语言 */
 const loadedBaseLocales = new Set<App.AppLocale>()

@@ -113,7 +113,7 @@ export function useMessageScenePage(options: UseMessageScenePageOptions) {
 
   // 场景由代码注册，页面只编辑不新增；保存时带上读取详情时的版本号做并发检查
   const form = useFormAction<MessageSceneResult, SceneForm>({
-    create: () => Promise.reject(new Error('message scene cannot be created')),
+    create: () => Promise.reject(new Error(t('page.system.messageScene.createUnsupported'))),
     update: (row, value) => {
       const scene = linkedScene ?? queryClient.getQueryData<MessageSceneResult>(detailKey(row.sceneCode))
 

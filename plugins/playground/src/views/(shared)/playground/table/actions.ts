@@ -1,6 +1,7 @@
 import type { DataTableRowAction } from '@panova/framework/components/data-table'
 import type { SandboxUser } from './shared'
 import { Eye, KeyRound, Pencil, Pin, PinOff, Power, RotateCcwClock, Trash } from '@lucide/vue'
+import { t } from '@panova/framework/locales'
 import { toast } from '@panova/ui/lib/toast'
 
 /** 演示表格行操作的配置 */
@@ -31,7 +32,7 @@ export function createPlaygroundRowActions(
       label: '查看',
       icon: Eye,
       onClick: (row) => {
-        toast.info(`查看用户：${row.name}`)
+        toast.info(t('page.playground.table.viewUser', { name: row.name }))
       },
     },
     {
@@ -66,7 +67,7 @@ export function createPlaygroundRowActions(
       tip: '分配角色',
       icon: KeyRound,
       onClick: (row) => {
-        toast.info(`为 ${row.name} 打开分配角色示例`)
+        toast.info(t('page.playground.table.assignRole', { name: row.name }))
       },
     },
     {
@@ -74,7 +75,7 @@ export function createPlaygroundRowActions(
       tip: '切换状态',
       icon: Power,
       onClick: (row) => {
-        toast.info(`切换 ${row.name} 状态示例`)
+        toast.info(t('page.playground.table.toggle', { name: row.name }))
       },
     },
     {
@@ -84,7 +85,7 @@ export function createPlaygroundRowActions(
       separator: true,
       destructive: true,
       onClick: (row) => {
-        toast.warning(`模拟删除：${row.name}`)
+        toast.warning(t('page.playground.table.removeUser', { name: row.name }))
       },
     },
   ]

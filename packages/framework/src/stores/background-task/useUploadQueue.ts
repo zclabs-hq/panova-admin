@@ -183,7 +183,7 @@ export function useUploadQueue(options: UseUploadQueueOptions) {
 
     if (prepared.mode === FILE_UPLOAD_MODE.PRESIGNED_PUT) {
       if (!outcome.url) {
-        return Promise.reject(new Error('missing presigned url'))
+        return Promise.reject(new Error(t('task.upload.networkFailed')))
       }
       return fetchFileDirectUpload(outcome.url, outcome.headers ?? {}, entry.file, transfer)
     }

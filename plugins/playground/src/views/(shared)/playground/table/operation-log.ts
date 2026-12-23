@@ -1,5 +1,6 @@
 import type { OperationHistoryParams } from '@panova/framework/service/api'
 import type { SandboxUser } from './shared'
+import { t } from '@panova/framework/locales'
 import { defineOperationLog } from '@panova/framework/mechanisms/operation-log'
 import { delay } from 'es-toolkit'
 import { createMockOperations, findMockUser } from './shared'
@@ -20,7 +21,7 @@ function requireMockUser(id: string): SandboxUser {
   const user = findMockUser(id)
 
   if (!user)
-    throw new Error(`没有找到演示用户 #${id}`)
+    throw new Error(t('page.playground.table.missingUser', { id }))
   return user
 }
 

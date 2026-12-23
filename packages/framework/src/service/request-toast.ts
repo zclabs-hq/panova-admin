@@ -1,6 +1,6 @@
 import type { App } from 'vue'
 import { t } from '@panova/framework/locales'
-import { isRequestError, isSilentRequestError } from '@panova/framework/service/request-error'
+import { isRequestError, isSilentRequestError, toBizError } from '@panova/framework/service/request-error'
 import { toast } from '@panova/ui/lib/toast'
 
 /** 后端筛选错误中的节点路径前缀，提示用户前移除内部定位 */
@@ -24,13 +24,15 @@ export function toastRequestError(error: unknown) {
     return
   }
 
-  const message = error instanceof Error
-    ? sanitizeRequestErrorMessage(error.message)
-    : ''
+  let message = ''
+  if (isRequestError(error)) {
+    message = toBizError(error)?.message ?? t('http.networkError')
+  }
+  else if (error instanceof Error && error.constructor === Error) {
+    message = error.message
+  }
 
-  const text = message.length > 0
-    ? message
-    : t('http.operationFailed')
+  const text = sanitizeRequestErrorMessage(message) || t('http.operationFailed')
 
   toast.error(text, { id: text })
 }

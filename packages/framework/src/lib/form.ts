@@ -80,7 +80,7 @@ export function fieldErrors(field: AnyFieldApi): string[] {
     if (typeof err === 'object' && 'message' in err && typeof err.message === 'string')
       return [err.message]
     return [
-      String(err),
+      t('form.invalid'),
     ]
   })
 }

@@ -1,4 +1,5 @@
 import type { SandboxUser, SandboxUserFormValues } from './shared'
+import { t } from '@panova/framework/locales'
 import { defineRecord } from '@panova/framework/mechanisms/record'
 import { delay } from 'es-toolkit'
 import { createSandboxUserForm, createSandboxUserFormSchema, findMockUser } from './shared'
@@ -14,7 +15,7 @@ export default defineRecord<SandboxUser, SandboxUserFormValues>({
     const user = findMockUser(id)
 
     if (!user)
-      throw new Error(`没有找到演示用户 #${id}`)
+      throw new Error(t('page.playground.table.missingUser', { id }))
     return user
   },
   create: () => delay(MOCK_REQUEST_DELAY),

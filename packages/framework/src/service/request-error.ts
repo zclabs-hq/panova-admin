@@ -151,7 +151,9 @@ function getBusinessFallbackMessage(code: number): string {
 export function createBizError(data?: ApiResult): BizError {
   const code = data?.code ?? 0
 
-  const message = data?.message?.trim() ?? ''
+  const message = typeof data?.code === 'number' && typeof data.message === 'string'
+    ? data.message.trim()
+    : ''
 
   return new BizError(message.length > 0
     ? message

@@ -475,7 +475,7 @@ export function usePlaygroundTable() {
   /** 记录表格刷新示例并显示操作成功提示 */
   function handleRefresh() {
     setLastInteraction(`刷新演示数据：当前共 ${filteredCount.value} 条过滤结果`)
-    toast.info('已触发表格刷新示例')
+    toast.info(t('page.playground.table.refreshed'))
   }
 
   /**
@@ -497,7 +497,7 @@ export function usePlaygroundTable() {
     table.setColumnPinning(createDefaultColumnPinning())
     layout?.clear()
     setLastInteraction('已重置筛选、排序、选择、展开、置顶与列布局')
-    toast.success('已重置表格状态与布局')
+    toast.success(t('page.playground.table.reset'))
   }
 
   /** 把面板上所有开关和参数恢复成默认值，再顺带重置一次表格状态 */
@@ -581,7 +581,7 @@ export function usePlaygroundTable() {
 
     row.score = parsed
     setLastInteraction(`已修改 ${row.name} 的评分为 ${parsed}`)
-    toast.success(`${row.name} 评分已更新为 ${parsed}`)
+    toast.success(t('page.playground.table.scoreUpdated', { name: row.name, score: parsed }))
   }
 
   /**
@@ -671,7 +671,7 @@ export function usePlaygroundTable() {
     const rows = table.getFilteredSelectedRowModel().rows
 
     if (rows.length === 0) {
-      toast.warning('请先选择至少一行')
+      toast.warning(t('page.playground.table.selected'))
       return
     }
 

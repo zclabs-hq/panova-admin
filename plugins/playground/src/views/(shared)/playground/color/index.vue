@@ -28,24 +28,24 @@ const { t } = useI18n()
       <div class="col gap-tight">
         <div class="row flex-wrap gap-tight">
           <span class="w-10 shrink-0 text-caption-muted">实心</span>
-          <span class="row-inline gap-1 rounded-full bg-success px-2.5 py-0.5 text-xs font-medium text-success-foreground"><CircleCheck class="status-indicator size-3" aria-hidden="true" />成功</span>
-          <span class="row-inline gap-1 rounded-full bg-info px-2.5 py-0.5 text-xs font-medium text-info-foreground"><Info class="status-indicator size-3" aria-hidden="true" />信息</span>
-          <span class="row-inline gap-1 rounded-full bg-warning px-2.5 py-0.5 text-xs font-medium text-warning-foreground"><TriangleExclamationPoint class="status-indicator size-3" aria-hidden="true" />警告</span>
-          <span class="row-inline gap-1 rounded-full bg-destructive px-2.5 py-0.5 text-xs font-medium text-destructive-foreground"><CircleX class="status-indicator size-3" aria-hidden="true" />错误</span>
+          <span class="row-inline gap-1 rounded-full bg-success px-2.5 py-0.5 text-xs font-medium text-success-foreground"><CircleCheck class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.success') }}</span>
+          <span class="row-inline gap-1 rounded-full bg-info px-2.5 py-0.5 text-xs font-medium text-info-foreground"><Info class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.info') }}</span>
+          <span class="row-inline gap-1 rounded-full bg-warning px-2.5 py-0.5 text-xs font-medium text-warning-foreground"><TriangleExclamationPoint class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.warning') }}</span>
+          <span class="row-inline gap-1 rounded-full bg-destructive px-2.5 py-0.5 text-xs font-medium text-destructive-foreground"><CircleX class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.error') }}</span>
         </div>
         <div class="row flex-wrap gap-tight">
           <span class="w-10 shrink-0 text-caption-muted">轻量</span>
-          <span class="row-inline gap-1 rounded-full bg-success-subtle px-2.5 py-0.5 text-xs font-medium text-success"><CircleCheck class="status-indicator size-3" aria-hidden="true" />成功</span>
-          <span class="row-inline gap-1 rounded-full bg-info-subtle px-2.5 py-0.5 text-xs font-medium text-info"><Info class="status-indicator size-3" aria-hidden="true" />信息</span>
-          <span class="row-inline gap-1 rounded-full bg-warning-subtle px-2.5 py-0.5 text-xs font-medium text-warning"><TriangleExclamationPoint class="status-indicator size-3" aria-hidden="true" />警告</span>
-          <span class="row-inline gap-1 rounded-full bg-destructive-subtle px-2.5 py-0.5 text-xs font-medium text-destructive"><CircleX class="status-indicator size-3" aria-hidden="true" />错误</span>
+          <span class="row-inline gap-1 rounded-full bg-success-subtle px-2.5 py-0.5 text-xs font-medium text-success"><CircleCheck class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.success') }}</span>
+          <span class="row-inline gap-1 rounded-full bg-info-subtle px-2.5 py-0.5 text-xs font-medium text-info"><Info class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.info') }}</span>
+          <span class="row-inline gap-1 rounded-full bg-warning-subtle px-2.5 py-0.5 text-xs font-medium text-warning"><TriangleExclamationPoint class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.warning') }}</span>
+          <span class="row-inline gap-1 rounded-full bg-destructive-subtle px-2.5 py-0.5 text-xs font-medium text-destructive"><CircleX class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.error') }}</span>
         </div>
         <div class="row flex-wrap gap-tight">
           <span class="w-10 shrink-0 text-caption-muted">描边</span>
-          <span class="row-inline gap-1 rounded-full border border-success/50 px-2.5 py-0.5 text-xs font-medium text-success"><CircleCheck class="status-indicator size-3" aria-hidden="true" />成功</span>
-          <span class="row-inline gap-1 rounded-full border border-info/50 px-2.5 py-0.5 text-xs font-medium text-info"><Info class="status-indicator size-3" aria-hidden="true" />信息</span>
-          <span class="row-inline gap-1 rounded-full border border-warning/50 px-2.5 py-0.5 text-xs font-medium text-warning"><TriangleExclamationPoint class="status-indicator size-3" aria-hidden="true" />警告</span>
-          <span class="row-inline gap-1 rounded-full border border-destructive/50 px-2.5 py-0.5 text-xs font-medium text-destructive"><CircleX class="status-indicator size-3" aria-hidden="true" />错误</span>
+          <span class="row-inline gap-1 rounded-full border border-success/50 px-2.5 py-0.5 text-xs font-medium text-success"><CircleCheck class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.success') }}</span>
+          <span class="row-inline gap-1 rounded-full border border-info/50 px-2.5 py-0.5 text-xs font-medium text-info"><Info class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.info') }}</span>
+          <span class="row-inline gap-1 rounded-full border border-warning/50 px-2.5 py-0.5 text-xs font-medium text-warning"><TriangleExclamationPoint class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.warning') }}</span>
+          <span class="row-inline gap-1 rounded-full border border-destructive/50 px-2.5 py-0.5 text-xs font-medium text-destructive"><CircleX class="status-indicator size-3" aria-hidden="true" />{{ t('page.playground.color.error') }}</span>
         </div>
       </div>
 
@@ -69,7 +69,7 @@ const { t } = useI18n()
         <div class="col gap-tight rounded-lg border border-success/20 bg-success-subtle p-loose">
           <div class="size-7 rounded-full bg-success" />
           <p class="text-sm font-semibold text-success">
-            成功
+            {{ t('page.playground.color.success') }}
           </p>
           <p class="text-caption-muted">
             --success
@@ -81,7 +81,7 @@ const { t } = useI18n()
         <div class="col gap-tight rounded-lg border border-info/20 bg-info-subtle p-loose">
           <div class="size-7 rounded-full bg-info" />
           <p class="text-sm font-semibold text-info">
-            信息
+            {{ t('page.playground.color.info') }}
           </p>
           <p class="text-caption-muted">
             --info
@@ -93,7 +93,7 @@ const { t } = useI18n()
         <div class="col gap-tight rounded-lg border border-warning/20 bg-warning-subtle p-loose">
           <div class="size-7 rounded-full bg-warning" />
           <p class="text-sm font-semibold text-warning">
-            警告
+            {{ t('page.playground.color.warning') }}
           </p>
           <p class="text-caption-muted">
             --warning
@@ -105,7 +105,7 @@ const { t } = useI18n()
         <div class="col gap-tight rounded-lg border border-destructive/20 bg-destructive-subtle p-loose">
           <div class="size-7 rounded-full bg-destructive" />
           <p class="text-sm font-semibold text-destructive">
-            错误
+            {{ t('page.playground.color.error') }}
           </p>
           <p class="text-caption-muted">
             --destructive

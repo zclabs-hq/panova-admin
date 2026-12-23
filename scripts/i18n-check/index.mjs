@@ -9,6 +9,8 @@ import { transformWithOxc } from 'vite'
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const workspaceGroupDirs = ['apps', 'packages', 'plugins']
 const pageKeyCallPattern = /(?:\b(?:t|\$t)|\.\s*t)\s*\(\s*(['"`])([^'"`]+)\1/g
+// toast 的首个参数是直接显示给用户的文案，禁止写死在调用处
+const toastLiteralPattern = /\btoast(?:\.(?:warning|error|info|success|message|loading))?\s*\(\s*['"\x60]/g
 const placeholderPattern = /\{([A-Z_$][\w$]*)\}/gi
 const keyLiteralPattern = /['"`]([a-z][\w-]*(?:\.[\w-]+)+)['"`]/gi
 const dynamicKeyPrefixPattern = /[`'"]((?:[a-z][\w-]*\.)+)\$\{/gi
@@ -296,6 +298,10 @@ function checkReferencedKeys(zhPaths, codeFiles) {
     if (file.endsWith('.test.ts'))
       continue
     const source = readFileSync(file, 'utf8')
+    for (const match of source.matchAll(toastLiteralPattern)) {
+      const line = source.slice(0, match.index).split(/\r?\n/).length
+      issues.push(`${formatPath(file)}:${line}: use a translated toast message`)
+    }
     for (const match of source.matchAll(pageKeyCallPattern)) {
       const key = match[2]
       if (!key.includes('${') && !zhPaths.has(key))

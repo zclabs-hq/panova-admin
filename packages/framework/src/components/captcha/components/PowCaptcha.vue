@@ -2,6 +2,7 @@
 import type { AltchaWidgetElement } from 'altcha'
 import { fetchPowChallenge } from '@panova/framework/service/api'
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 /** 安全校验计算结果，`payload` 为空表示服务端未开启登录人机验证 */
 interface SolvedPow {
@@ -12,6 +13,8 @@ interface SolvedPow {
 
 // 登录页的自动安全校验组件：页面加载时向后端获取 ALTCHA 校验参数，用 ALTCHA 组件在后台计算，点击登录时直接取出计算结果（`powPayload`）；界面上不显示任何内容
 defineOptions({ name: 'PowCaptcha' })
+
+const { t } = useI18n()
 
 /** 校验参数离过期不足该毫秒数时不再提交其计算结果，避免请求到达服务端时恰好过期 */
 const EXPIRY_MARGIN_MS = 15_000
@@ -42,7 +45,7 @@ async function solve(): Promise<SolvedPow> {
   const widget = widgetRef.value
 
   if (!widget) {
-    throw new Error('登录安全校验组件尚未挂载')
+    throw new Error(t('auth.powFailed'))
   }
 
   // 3. 把参数交给组件，在 Web Worker 中逐个尝试计数器，直到密钥以 keyPrefix 开头
@@ -52,7 +55,7 @@ async function solve(): Promise<SolvedPow> {
   const result = await widget.verify({ minDuration: 0 })
 
   if (!result?.payload) {
-    throw new Error('登录安全校验计算失败')
+    throw new Error(t('auth.powFailed'))
   }
 
   // 4. 记下校验参数的过期时间（毫秒），提交前据此判断计算结果是否还能用

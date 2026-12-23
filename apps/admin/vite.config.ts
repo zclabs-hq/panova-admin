@@ -148,7 +148,12 @@ export default defineConfig(({ mode }) => {
       rolldownOptions: {
         // 配合上面的 `@unovis/vue` 主入口声明：无副作用的再导出入口只编译实际用到的模块，
         // 未使用的地图组件不再被解析，也就不会额外产出 maplibre-gl 的 Worker 文件
-        experimental: { lazyBarrel: true },
+        experimental: {
+          lazyBarrel: true,
+          chunkOptimization: {
+            avoidRedundantChunkLoads: false,
+          },
+        },
         output: {
           strictExecutionOrder: true,
           // 第三方库按用途拆包；`priority` 越大越先匹配；体积大且很少更新的库单独打包，让浏览器缓存更久

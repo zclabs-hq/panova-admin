@@ -1,12 +1,17 @@
+import { t } from '@panova/framework/locales'
 import { toast } from '@panova/ui/lib/toast'
 import { ref } from 'vue'
 
 /** 一次触发四种提示，演示堆叠和样式 */
 function handleTriggerAll() {
-  toast.success('操作 1 成功')
-  toast.warning('操作 2 风险', { description: '部分数据未通过校验' })
-  toast.error('操作 3 失败', { description: '网络连接超时' })
-  toast.info('操作 4 排队中')
+  toast.success(t('page.playground.toast.first'))
+  toast.warning(t('page.playground.toast.second'), {
+    description: t('page.playground.toast.invalidData'),
+  })
+  toast.error(t('page.playground.toast.third'), {
+    description: t('page.playground.toast.timeout'),
+  })
+  toast.info(t('page.playground.toast.fourth'))
 }
 
 /**
@@ -16,8 +21,8 @@ function handleTriggerAll() {
 function fakePromise(ok = true) {
   return new Promise<string>((complete, reject) => {
     setTimeout(() => (ok
-      ? complete('任务结果')
-      : reject(new Error('任务失败'))), 1500)
+      ? complete(t('page.playground.toast.result'))
+      : reject(new Error(t('page.playground.toast.failed')))), 1500)
   })
 }
 
@@ -28,10 +33,14 @@ export function useToastPlayground() {
 
   /** 三秒后将加载提示切换为成功提示 */
   function handleLoadingToSuccess() {
-    loadingId.value = toast.loading('正在处理', { description: '同步中，预计 3 秒' })
+    loadingId.value = toast.loading(t('page.playground.toast.processing'), {
+      description: t('page.playground.toast.syncing'),
+    })
     setTimeout(() => {
       toast.dismiss(loadingId.value)
-      toast.success('同步完成', { description: '数据已写入服务器' })
+      toast.success(t('page.playground.toast.synced'), {
+        description: t('page.playground.toast.saved'),
+      })
     }, 3000)
   }
 

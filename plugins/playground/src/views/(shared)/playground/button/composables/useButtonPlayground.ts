@@ -1,3 +1,4 @@
+import { t } from '@panova/framework/locales'
 import { toast } from '@panova/ui/lib/toast'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 
@@ -11,7 +12,7 @@ export function useButtonPlayground() {
     startLoading()
     await new Promise(complete => setTimeout(complete, 1500))
     stopLoading()
-    toast.success('操作完成')
+    toast.success(t('page.playground.toast.complete'))
   }
 
   return { loading, handleLoading }
