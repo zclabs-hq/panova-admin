@@ -1,0 +1,32 @@
+[
+  {
+    "_key": "org-group",
+    "parentKey": null,
+    "orgType": 1,
+    "name": "Panova 科技集团",
+    "code": "GROUP",
+    "abbr": "Panova 集团",
+    "sort": 10,
+    "status": 1
+  },
+  {
+    "_key": "org-hq",
+    "parentKey": "org-group",
+    "orgType": 2,
+    "name": "信息技术公司",
+    "code": "HQ",
+    "abbr": "信息技术",
+    "sort": 10,
+    "status": 1
+  },
+  {
+    "_key": "org-south",
+    "parentKey": "org-hq",
+    "orgType": 3,
+    "name": "华南分公司",
+    "code": "SOUTH_CN",
+    "abbr": "华南分公司",
+    "sort": 10,
+    "status": 1
+  }
+]

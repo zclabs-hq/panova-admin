@@ -1,0 +1,67 @@
+{
+  "name": "@panova/plugin-sales",
+  "type": "module",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "imports": {
+    "#/*": [
+      "./src/*.ts",
+      "./src/*.tsx",
+      "./src/*/index.ts",
+      "./src/*"
+    ]
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc --noEmit && node ../../scripts/plugin-build/emit-dts.mjs",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@lucide/vue": "catalog:",
+    "@panova/framework": "1.0.0-alpha.1",
+    "@panova/kit": "1.0.0-alpha.1",
+    "@panova/ui": "1.0.0-alpha.1",
+    "@panova/utils": "1.0.0-alpha.1",
+    "@tanstack/vue-form": "catalog:",
+    "@tanstack/vue-query": "catalog:",
+    "es-toolkit": "catalog:",
+    "vue": "catalog:",
+    "vue-i18n": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@lucide/vue": "catalog:",
+    "@panova/framework": "workspace:*",
+    "@panova/kit": "workspace:*",
+    "@panova/ui": "workspace:*",
+    "@panova/utils": "workspace:*",
+    "@tanstack/vue-form": "catalog:",
+    "@tanstack/vue-query": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "es-toolkit": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-i18n": "catalog:",
+    "vue-tsc": "catalog:",
+    "zod": "catalog:"
+  }
+}

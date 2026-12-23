@@ -1,0 +1,75 @@
+{
+  "name": "panova-admin",
+  "type": "module",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "description": "Panova Admin",
+  "author": {
+    "name": "ZCLabs",
+    "url": "https://zclabs.dev"
+  },
+  "acknowledgments": "Inspired by and based on the Vue 3 + TypeScript + Vite template + satnaing/shadcn-admin",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://panova.zclabs.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paynezhuang/panova-admin"
+  },
+  "bugs": {
+    "url": "https://github.com/paynezhuang/panova-admin/issues"
+  },
+  "keywords": [
+    "admin",
+    "admin-dashboard",
+    "vue",
+    "vue3",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "shadcn-vue",
+    "reka-ui",
+    "tanstack",
+    "pinia",
+    "rbac",
+    "multi-tenant",
+    "workflow",
+    "approval",
+    "i18n"
+  ],
+  "engines": {
+    "node": ">=24.0.0 <25",
+    "pnpm": ">=12.3.4 <13"
+  },
+  "scripts": {
+    "dev": "node scripts/plugins.mjs && pnpm --filter @panova/admin dev",
+    "dev:https": "node scripts/plugins.mjs && pnpm --filter @panova/admin dev:https",
+    "build": "pnpm typecheck && pnpm --filter @panova/admin build && node scripts/bundle-check/index.mjs",
+    "release": "bash ./release.sh",
+    "preview": "pnpm --filter @panova/admin preview",
+    "typecheck": "node scripts/plugins.mjs && vue-tsc --build",
+    "deps:outdated": "node scripts/deps-check/index.mjs check",
+    "deps:update": "node scripts/deps-check/index.mjs update",
+    "lint": "node scripts/plugins.mjs && node scripts/naming-check/index.mjs && oxlint && eslint . && node scripts/spacing-check/index.mjs && node scripts/style-check/index.mjs && node scripts/i18n-check/index.mjs && node scripts/plugin-check/index.mjs",
+    "lint:fix": "oxlint --fix && eslint . --fix",
+    "enums:sync": "node scripts/enum-sync/index.mjs",
+    "clean:all": "rm -rf dist node_modules apps/*/node_modules packages/*/node_modules plugins/*/node_modules .assembly/node_modules",
+    "rbac:validate": "node scripts/rbac-replay/index.mjs --validate-only",
+    "rbac:replay": "node scripts/rbac-replay/index.mjs",
+    "rbac:replay:dry": "node scripts/rbac-replay/index.mjs --dry-run --password dry-run"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:",
+    "@types/node": "catalog:",
+    "axios": "catalog:",
+    "es-toolkit": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-better-tailwindcss": "catalog:",
+    "eslint-plugin-oxlint": "catalog:",
+    "oxlint": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

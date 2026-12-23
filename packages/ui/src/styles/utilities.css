@@ -1,0 +1,252 @@
+/* 语义工具类：不绑定具体组件，业务页面和公共组件都可以直接使用
+   绑定某个组件或第三方库的样式放在 components.css */
+
+/* ---------- 布局 ---------- */
+
+@utility row {
+  @apply flex items-center;
+}
+
+@utility row-between {
+  @apply flex items-center justify-between;
+}
+
+@utility row-center {
+  @apply flex items-center justify-center;
+}
+
+@utility row-inline {
+  @apply inline-flex items-center;
+}
+
+@utility col {
+  @apply flex flex-col;
+}
+
+/* 弹性容器内占满剩余高度并纵向滚动的内容区 */
+@utility scroll-y-fill {
+  @apply min-h-0 flex-1 overflow-y-auto;
+}
+
+/* 浮层和下拉面板的视口安全最大宽度，避免窄屏贴边或溢出 */
+@utility max-w-viewport-shell {
+  @apply max-w-[calc(100vw-var(--spacing-shell))];
+}
+
+@utility max-w-viewport-base {
+  @apply max-w-[calc(100vw-var(--spacing-base))];
+}
+
+/* ---------- 文字 ---------- */
+
+/* 标题按职责选择：紧凑分组、常规小节、较大面板、独立页面
+   标准页头仍用 PageTitle；品牌、实体名称和指标数字保留自身排版 */
+@utility text-title-compact {
+  @apply text-sm font-semibold text-foreground;
+}
+
+@utility text-title {
+  @apply text-base font-semibold text-foreground;
+}
+
+@utility text-title-lg {
+  @apply text-lg font-semibold text-foreground;
+}
+
+@utility text-title-page {
+  @apply text-2xl font-semibold text-foreground;
+}
+
+/* 辅助文字按字号分层：description 是正文旁的说明，label 是小号字段标签，caption 是时间、计数、提示等小号元信息 */
+@utility text-description-muted {
+  @apply text-sm text-muted-foreground;
+}
+
+@utility text-label-muted {
+  @apply text-xs font-medium text-muted-foreground;
+}
+
+@utility text-caption-muted {
+  @apply text-xs text-muted-foreground;
+}
+
+@utility keycap-muted {
+  @apply rounded border bg-muted px-1 py-0.5 font-mono text-xs leading-none whitespace-nowrap font-medium;
+}
+
+/* ---------- 表面 ---------- */
+
+/* 不同层级的背景 */
+@utility surface-raised {
+  @apply border border-border bg-card text-card-foreground;
+}
+
+@utility surface-muted {
+  @apply border border-border bg-muted/40 text-muted-foreground;
+}
+
+@utility surface-dashed {
+  @apply border border-dashed border-border text-muted-foreground;
+}
+
+@utility surface-subtle {
+  background-color: color-mix(in oklab, var(--muted) 45%, transparent);
+  border-color: color-mix(in oklab, var(--border) 70%, transparent);
+}
+
+/* 直接放在页面上的展示型卡片：仪表盘指标、图表、概览；内部间距按场景由调用方加 gap */
+@utility display-card {
+  @apply col min-w-0 rounded-lg surface-raised p-loose;
+}
+
+/* 签名图片：笔迹是固定深蓝的透明底 PNG，暗色主题下反色并转回原色相，避免深色笔迹压在深色底上 */
+@utility signature-image {
+  @apply dark:hue-rotate-180 dark:invert;
+}
+
+/* 柔和分隔 */
+@utility divider-soft {
+  border-color: color-mix(in oklab, var(--border) 60%, transparent);
+}
+
+/* 隐藏滚动条但保留滚轮和触控滚动 */
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- 加载骨架 ---------- */
+
+/* 骨架条：灰底上有光泽从左扫到右，表格骨架行和 LoadingState 共用 */
+@utility skeleton-bar {
+  @apply rounded-md bg-muted bg-linear-to-r from-transparent via-foreground/6 to-transparent bg-size-[200%_100%] motion-safe:animate-skeleton-shimmer;
+}
+
+/* ---------- 空状态 ---------- */
+
+/* 空状态统一使用说明文字样式：列表内留白、填满剩余空间、穿梭框固定高度三种布局 */
+@utility state-empty-muted {
+  @apply py-shell text-center text-description-muted;
+}
+
+@utility state-fill-muted {
+  @apply col flex-1 items-center justify-center text-description-muted;
+}
+
+/* 虚线框中的空内容或待生成提示 */
+@utility state-dashed-muted {
+  @apply rounded-md surface-dashed p-base text-sm;
+}
+
+/* ---------- 选项行与列表 ---------- */
+
+/* 列表、树和下拉的选项行共用横向排列、圆角、左右间距和字号，高度与交互按场景组合 */
+@utility option-row {
+  @apply row gap-tight rounded-md px-tight text-sm transition-colors;
+}
+
+/* 可点击行与标签的中性悬停 */
+@utility interactive-muted {
+  @apply cursor-pointer hover:bg-accent hover:text-accent-foreground;
+}
+
+/* 选中行与导航选中一致，使用跟随配色的浅主色；悬停时保持选中色 */
+@utility option-row-selected {
+  @apply bg-selection! font-medium! text-selection-foreground!;
+}
+
+/* 穿梭框、组织树、勾选列表中可点击的一行 */
+@utility choice-row {
+  @apply option-row min-h-control-spacious interactive-muted;
+}
+
+/* 多条选项行纵向排列时的容器；侧栏列表、穿梭框、组织树和下拉分组共用这个行距；加载骨架也用它，加载前后行距不变 */
+@utility option-list {
+  @apply col gap-0.5;
+}
+
+/* 带柔和分隔线的纵向列表，用于设置面板、个人中心记录和邀请列表 */
+@utility divided-list {
+  @apply col divide-y divide-border/60;
+}
+
+/* 普通下拉选项统一使用指针、悬浮和选中背景；尺寸与内部排版仍由具体 Select 实现负责 */
+@utility select-option-state {
+  @apply cursor-pointer! hover:bg-accent hover:text-accent-foreground data-[state=checked]:bg-selection data-[state=checked]:text-selection-foreground;
+}
+
+/* 普通单行下拉选项固定使用默认控件高度；多行、多选等特殊选项继续按各自模式扩展 */
+@utility select-option-row {
+  @apply option-row h-control! w-full shrink-0 select-option-state py-0! text-left;
+}
+
+/* ---------- 焦点 ---------- */
+
+/* 自定义点击区域（PlainButton、触发器、可聚焦行）的键盘焦点环；Button 等组件自带焦点样式，不再叠加 */
+@utility focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-ring;
+}
+
+/* ---------- 行内操作 ---------- */
+
+/* 表格、列表和树节点操作：静止时弱化，悬停、键盘焦点和菜单展开时显示操作色
+   --table-action-tone 决定操作色，危险操作改为 destructive */
+@utility table-action-state {
+  --table-action-tone: var(--primary);
+  --table-action-rest: var(--muted-foreground);
+  @apply bg-transparent text-muted-foreground;
+
+  &:hover,
+  &:focus-visible,
+  &[data-state='open'] {
+    background-color: color-mix(in oklab, var(--table-action-tone) 10%, transparent) !important;
+    color: var(--table-action-tone) !important;
+  }
+
+  /* 切换类操作按下后保持选中色，与选项行选中一致；悬停时不变 */
+  &[aria-pressed='true'] {
+    background-color: var(--selection) !important;
+    color: var(--selection-foreground) !important;
+  }
+
+  /* 带原因的禁用不用原生 disabled，以便悬停显示原因；外观与原生禁用一致，悬停不显示操作色 */
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+    opacity: 50%;
+    background-color: transparent !important;
+    color: var(--table-action-rest) !important;
+  }
+}
+
+@utility table-icon-action {
+  @apply table-action-state size-control-tight! p-0!;
+}
+
+/* 危险操作静止时即显示危险色，常规尺寸的图标按钮也复用这组状态 */
+@utility danger-action-state {
+  @apply table-action-state;
+  --table-action-tone: var(--destructive);
+  --table-action-rest: var(--destructive);
+  color: var(--destructive);
+}
+
+/* 悬停或键盘聚焦到所在行时才显示的操作组；触控设备没有悬停，始终显示 */
+@utility row-hover-actions {
+  @apply row shrink-0 gap-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 group-focus-within:transition-none;
+
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
+/* 树节点展开按钮统一使用紧凑控件尺寸和行操作状态，覆盖 Button 的 icon 尺寸 */
+@utility tree-expand-trigger {
+  @apply table-action-state row-center size-control-tight! shrink-0 rounded p-0!;
+}
+
+@utility tree-label-trigger {
+  @apply row min-w-0 flex-1 justify-start! gap-tight! truncate bg-transparent! px-0! text-left hover:bg-transparent! hover:text-inherit;
+}

@@ -1,0 +1,210 @@
+/* 样式入口：按顺序加载主题、配色、外观、尺寸、语义工具类和组件样式，并在这里登记 Tailwind 主题 token 与基础层 */
+@layer theme, base, xyflow, components, utilities;
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+@import 'vue-sonner/style.css';
+
+@import './theme.css';
+@import './colors.css';
+@import './appearance.css';
+@import './size.css';
+@import './utilities.css';
+@import './components.css';
+
+/* 浅色作用域内不应用 dark:，再次嵌套的深色区域仅使用颜色变量 */
+@custom-variant dark (&:is(.dark *):not(:is(.theme-scope:not(.dark) *)));
+
+/* 系统字体栈作为默认值和缺字回退，用户选择的本机字体由根节点变量提供 */
+@theme {
+  --font-system:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sans: var(--app-font-family, var(--font-system));
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-table-surface: var(--data-table-surface, var(--background));
+  --color-table-surface-hover: color-mix(in oklab, var(--muted) 50%, var(--color-table-surface));
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --color-logo-primary: var(--logo-primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-subtle: var(--success-subtle);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-subtle: var(--info-subtle);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --animate-collapsible-down: collapsible-down 0.2s ease-out;
+  --animate-collapsible-up: collapsible-up 0.2s ease-out;
+  /* 短暂等待不显示，超过 200ms 再淡入，避免快速完成时闪烁 */
+  --animate-delayed-fade-in: delayed-fade-in 0.15s ease-out 0.2s both;
+  /* 身份切换遮罩里圆点从起点头像移向终点头像 */
+  --animate-identity-transfer: identity-transfer 1.2s ease-in-out infinite;
+  /* 表格重新加载时顶部进度条来回扫过 */
+  --animate-progress-indeterminate: progress-indeterminate 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  /* 骨架条上的光泽从左扫到右 */
+  --animate-skeleton-shimmer: skeleton-shimmer 1.4s ease-in-out infinite;
+
+  /* 后台页面统一使用的尺寸 */
+  --spacing-control-tight: calc(var(--spacing) * 7);
+  --spacing-control: calc(var(--spacing) * 8);
+  --spacing-control-spacious: calc(var(--spacing) * 9);
+  --spacing-control-prominent: calc(var(--spacing) * 10);
+  /* 页面间距使用 tight/base/loose/shell 四档，随 appSize 缩放，场景取值见 docs/conventions/spacing.md */
+  --spacing-tight: calc(var(--spacing) * 2);
+  --spacing-base: calc(var(--spacing) * 4);
+  --spacing-loose: calc(var(--spacing) * 6);
+  --spacing-shell: calc(var(--spacing) * 8);
+
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--reka-collapsible-content-height);
+    }
+  }
+  @keyframes collapsible-up {
+    from {
+      height: var(--reka-collapsible-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes delayed-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+  @keyframes skeleton-shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  @keyframes identity-transfer {
+    0% {
+      left: 0;
+      opacity: 0;
+    }
+    20%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  /* 偏粗方案沿用现有字重工具类，指标数字保持 700 */
+  html[data-font-weight-mode='heavier'] {
+    --font-weight-normal: 500;
+    --font-weight-medium: 600;
+    --font-weight-semibold: 700;
+    --font-weight-bold: 700;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* 数字全局等宽：金额、时间、计数上下对齐，切换时不跳动；业务代码不再单独写 tabular-nums */
+  body {
+    @apply bg-background font-normal text-foreground;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 全局滚动条 */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in oklab, var(--border) 80%, transparent);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent);
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  button:not(:disabled):not([data-disabled]),
+  [role='button']:not([data-disabled]),
+  [role='option']:not([data-disabled]),
+  [role='menuitem']:not([data-disabled]),
+  [role='tab']:not([data-disabled]),
+  [role='radio']:not([data-disabled]),
+  [role='checkbox']:not([data-disabled]),
+  a[href]:not([aria-disabled='true']),
+  label[for] {
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "deptKey": "dept-hq-exec",
+    "positionKeys": ["pos-gm", "pos-sys-admin", "pos-staff"]
+  },
+  {
+    "deptKey": "dept-hq-hr",
+    "positionKeys": ["pos-hrbp", "pos-staff"]
+  },
+  {
+    "deptKey": "dept-hq-finance",
+    "positionKeys": ["pos-staff"]
+  },
+  {
+    "deptKey": "dept-hq-product",
+    "positionKeys": ["pos-pm", "pos-staff"]
+  },
+  {
+    "deptKey": "dept-hq-rd",
+    "positionKeys": ["pos-tech-dir", "pos-qa-mgr", "pos-qa", "pos-staff"]
+  },
+  {
+    "deptKey": "dept-hq-rd-backend",
+    "positionKeys": ["pos-backend", "pos-staff"]
+  },
+  {
+    "deptKey": "dept-hq-rd-frontend",
+    "positionKeys": ["pos-frontend", "pos-staff"]
+  },
+  {
+    "deptKey": "dept-south-ops",
+    "positionKeys": ["pos-ops-dir", "pos-staff"]
+  },
+  {
+    "deptKey": "dept-south-cs",
+    "positionKeys": ["pos-staff"]
+  }
+]

@@ -1,0 +1,4 @@
+import { ANNOUNCEMENT_STATUS } from '../generated'
+
+/** 可以再次发布的状态 */
+export const ANNOUNCEMENT_REPUBLISH_STATUSES = Object.freeze([ANNOUNCEMENT_STATUS.EXPIRED, ANNOUNCEMENT_STATUS.WITHDRAWN])

@@ -1,0 +1,39 @@
+{
+  "name": "@panova/ui",
+  "type": "module",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "exports": {
+    "./components/ui/sheet/*": "./src/components/ui/sheet/*",
+    "./components/ui/*": "./src/components/ui/*/index.ts",
+    "./components/ui-ext/*": "./src/components/ui-ext/*/index.ts",
+    "./composables/*": "./src/composables/*.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./styles/*": "./src/styles/*"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@lucide/vue": "catalog:",
+    "@panova/utils": "workspace:*",
+    "@unovis/vue": "catalog:",
+    "@vueuse/core": "catalog:",
+    "class-variance-authority": "catalog:",
+    "clsx": "catalog:",
+    "es-toolkit": "catalog:",
+    "reka-ui": "catalog:",
+    "tailwind-merge": "catalog:",
+    "tw-animate-css": "catalog:",
+    "vue": "catalog:",
+    "vue-draggable-plus": "catalog:",
+    "vue-i18n": "catalog:",
+    "vue-sonner": "catalog:"
+  },
+  "devDependencies": {
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

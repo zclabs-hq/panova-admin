@@ -1,0 +1,267 @@
+[
+  {
+    "_key": "tenant-demo-role-order-managed",
+    "name": "业务主管",
+    "code": "DEMO_ORDER_MANAGED_DEPT",
+    "description": "查询本人负责部门及其下级部门的订单",
+    "sort": 10,
+    "status": 1,
+    "dataScopeType": "MANAGED_DEPT_AND_CHILD",
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SalesOrder#sls:order:create",
+      "SalesOrder#sls:order:update",
+      "SalesOrder#sls:order:delete",
+      "SalesOrder#sls:order:audit",
+      "SalesOrder#sls:order:export",
+      "SalesOrder#sls:order:export-data",
+      "SalesOrder#sys:business-file:view,sys:business-file:upload,sys:business-file:delete",
+      "SalesOrder#log:operation-history:view",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-sales-mgr",
+      "user-demo-cs"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-dept",
+    "name": "部门业务员",
+    "code": "DEMO_ORDER_DEPT",
+    "description": "查询所属部门的订单",
+    "sort": 20,
+    "status": 1,
+    "dataScopeType": "DEPT",
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SalesOrder#sls:order:create",
+      "SalesOrder#sls:order:update",
+      "SalesOrder#sls:order:delete",
+      "SalesOrder#sls:order:audit",
+      "SalesOrder#sls:order:export",
+      "SalesOrder#sls:order:export-data",
+      "SalesOrder#sys:business-file:view,sys:business-file:upload,sys:business-file:delete",
+      "SalesOrder#log:operation-history:view",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-sales"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-dept-child",
+    "name": "区域业务主管",
+    "code": "DEMO_ORDER_DEPT_CHILD",
+    "description": "查询所属部门及其下级部门的订单",
+    "sort": 30,
+    "status": 1,
+    "dataScopeType": "DEPT_AND_CHILD",
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SalesOrder#sls:order:create",
+      "SalesOrder#sls:order:update",
+      "SalesOrder#sls:order:delete",
+      "SalesOrder#sls:order:audit",
+      "SalesOrder#sls:order:export",
+      "SalesOrder#sls:order:export-data",
+      "SalesOrder#sys:business-file:view,sys:business-file:upload,sys:business-file:delete",
+      "SalesOrder#log:operation-history:view",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-south"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-self",
+    "name": "业务员",
+    "code": "DEMO_ORDER_SELF",
+    "description": "查询本人创建的订单",
+    "sort": 40,
+    "status": 1,
+    "dataScopeType": "SELF",
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SalesOrder#sls:order:create",
+      "SalesOrder#sls:order:update",
+      "SalesOrder#sls:order:delete",
+      "SalesOrder#sls:order:audit",
+      "SalesOrder#sls:order:export",
+      "SalesOrder#sls:order:export-data",
+      "SalesOrder#sys:business-file:view,sys:business-file:upload,sys:business-file:delete",
+      "SalesOrder#log:operation-history:view",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-self"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-org",
+    "name": "子公司业务专员",
+    "code": "DEMO_ORDER_ORG",
+    "description": "查询所属组织的订单",
+    "sort": 50,
+    "status": 1,
+    "dataScopeType": "ORG",
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SalesOrder#sls:order:create",
+      "SalesOrder#sls:order:update",
+      "SalesOrder#sls:order:delete",
+      "SalesOrder#sls:order:audit",
+      "SalesOrder#sls:order:export",
+      "SalesOrder#sls:order:export-data",
+      "SalesOrder#sys:business-file:view,sys:business-file:upload,sys:business-file:delete",
+      "SalesOrder#log:operation-history:view",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-branch"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-org-child",
+    "name": "总部业务主管",
+    "code": "DEMO_ORDER_ORG_CHILD",
+    "description": "查询所属组织及其下级组织的订单",
+    "sort": 60,
+    "status": 1,
+    "dataScopeType": "ORG_AND_CHILD",
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-hq"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-child-org",
+    "name": "子公司业务督导",
+    "code": "DEMO_ORDER_CHILD_ORG",
+    "description": "查询所属组织下级组织的订单，不含所属组织",
+    "sort": 70,
+    "status": 1,
+    "dataScopeType": "CHILD_ORG",
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-child-org"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-sample",
+    "name": "样品业务专员",
+    "code": "DEMO_ORDER_SAMPLE",
+    "description": "仅查询单据类型为 SAMPLE 的样品订单",
+    "sort": 80,
+    "status": 1,
+    "dataScopeType": "CUSTOM_FILTER",
+    "dataScopeFilter": {
+      "nodeType": "GROUP",
+      "logic": "AND",
+      "children": [
+        {
+          "nodeType": "RULE",
+          "fieldKey": "billType",
+          "operator": "EQ",
+          "value": "SAMPLE"
+        }
+      ]
+    },
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-sample"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-named",
+    "name": "业务协作专员",
+    "code": "DEMO_ORDER_NAMED",
+    "description": "仅查询张晨（demo_sales）创建的订单",
+    "sort": 90,
+    "status": 1,
+    "dataScopeType": "CUSTOM_USER",
+    "dataScopeUserKeys": [
+      "user-demo-sales"
+    ],
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SalesOrder#sls:order:detail",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-named"
+    ],
+    "resourceCode": "sales.order"
+  },
+  {
+    "_key": "tenant-demo-role-order-none",
+    "name": "实习业务员",
+    "code": "DEMO_ORDER_NONE",
+    "description": "可进入订单页面，尚未授予订单数据范围",
+    "sort": 100,
+    "status": 1,
+    "dataScopeType": "NONE",
+    "menuRefs": [
+      "SalesOrder",
+      "SalesOrder#sls:order:page",
+      "SystemOrg#sys:org:tree",
+      "SystemOrg#sys:dept:tree"
+    ],
+    "tenantKey": "tenant-demo",
+    "userKeys": [
+      "user-demo-none"
+    ],
+    "resourceCode": "sales.order"
+  }
+]

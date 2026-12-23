@@ -1,0 +1,6 @@
+export { default as PreferenceFieldRow } from './components/PreferenceFieldRow.vue'
+export { default as AppearanceSection } from './components/sections/AppearanceSection.vue'
+export { default as LayoutSection } from './components/sections/LayoutSection.vue'
+export { default as NavigationSection } from './components/sections/NavigationSection.vue'
+export { default as TopbarSection } from './components/sections/TopbarSection.vue'
+export { PREFERENCE_SECTIONS } from './sections'

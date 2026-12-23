@@ -1,0 +1,59 @@
+{
+  "css.customData": [],
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  // TailwindCSS —— 对 shadcn-vue 生成的 UI 组件禁用所有 IntelliSense（含 lint）
+  "tailwindCSS.files.exclude": [
+    "**/.git/**",
+    "**/node_modules/**",
+    "**/.hg/**",
+    "**/.svn/**",
+    "**/src/components/ui/**"
+  ],
+  // Lint —— oxlint + ESLint
+  // 关闭 formatOnSave（避免与 ESLint 冲突），仅依赖 codeActionsOnSave 的 auto-fix
+  // 参考：antfu/eslint-config + oxc 官方推荐配置
+  "editor.defaultFormatter": "dbaeumer.vscode-eslint",
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit",
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "never"
+  },
+  "eslint.validate": ["javascript", "typescript", "vue", "json", "jsonc"],
+  // Oxc —— IDE 实时反馈；CLI 规则读取 .oxlintrc.json
+  "oxc.configPath": ".oxlintrc.json",
+  "oxc.lint.run": "onType",
+  // 注册 oxlint 配置的 JSON Schema
+  "json.schemas": [
+    {
+      "fileMatch": [".oxlintrc.json", ".oxlintrc"],
+      "url": "./node_modules/oxlint/configuration_schema.json"
+    }
+  ],
+  // 搜索排除
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/pnpm-lock.yaml": true
+  },
+  // I18n Ally
+  "i18n-ally.localesPaths": [
+    "packages/framework/src/locales/langs",
+    "plugins/open/src/locales",
+    "plugins/job/src/locales",
+    "plugins/playground/src/locales",
+    "plugins/sales/src/locales",
+    "plugins/workflow/src/locales"
+  ],
+  "i18n-ally.pathMatcher": "{locale}.ts",
+  "i18n-ally.sourceLanguage": "zh-CN",
+  "i18n-ally.displayLanguage": "zh-CN",
+  "i18n-ally.keystyle": "nested",
+  "i18n-ally.enabledParsers": ["ts"],
+  "i18n-ally.enabledFrameworks": ["vue"]
+}

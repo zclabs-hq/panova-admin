@@ -1,0 +1,45 @@
+{
+  "name": "@panova/admin",
+  "type": "module",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "dev": "vite",
+    "dev:https": "DEV_HTTPS=true vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@lucide/vue": "catalog:",
+    "@panova/framework": "workspace:*",
+    "@panova/kit": "workspace:*",
+    "@panova/rich-text": "workspace:*",
+    "@panova/ui": "workspace:*",
+    "@panova/utils": "workspace:*",
+    "@tanstack/vue-form": "catalog:",
+    "@tanstack/vue-query": "catalog:",
+    "@unovis/ts": "catalog:",
+    "@unovis/vue": "catalog:",
+    "@vueuse/core": "catalog:",
+    "es-toolkit": "catalog:",
+    "klona": "catalog:",
+    "pinia": "catalog:",
+    "prettier": "catalog:",
+    "vue": "catalog:",
+    "vue-i18n": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@panova/file-viewer": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-basic-ssl": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

@@ -1,0 +1,36 @@
+@reference '@panova/ui/styles/globals.css';
+
+.pdf-shell .pdfViewer {
+  padding-block: var(--spacing-tight);
+  padding-inline: 0;
+}
+
+.pdf-shell .pdf-page-button {
+  @apply rounded-md border-0 bg-transparent text-foreground shadow-none;
+}
+
+.pdf-shell .pdf-page-button:not(.pdf-page-button--with-thumbnail) {
+  @apply row gap-tight px-tight py-1;
+}
+
+.pdf-shell .pdf-page-thumb:not(.pdf-page-thumb--thumbnail) {
+  @apply row-center surface-raised box-border h-auto w-control-spacious shrink-0 rounded-sm text-label-muted;
+  aspect-ratio: 210 / 297;
+}
+
+.pdf-shell .pdf-page-button:hover:not(.pdf-page-button--active) {
+  @apply bg-accent text-accent-foreground;
+}
+
+.pdf-shell .pdf-page-button.pdf-page-button--active {
+  @apply bg-selection font-medium text-selection-foreground;
+}
+
+.pdf-page-button--active .pdf-page-thumb:not(.pdf-page-thumb--thumbnail) {
+  @apply text-selection-foreground;
+}
+
+.pdf-shell .pdf-page-button:focus-visible {
+  outline: 2px solid var(--ring);
+}
+

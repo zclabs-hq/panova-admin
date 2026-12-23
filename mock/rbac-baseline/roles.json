@@ -1,0 +1,38 @@
+[
+  {
+    "_key": "role-common-user",
+    "name": "普通用户",
+    "code": "COMMON_USER",
+    "description": "提供数据概览与个人中心的基础功能，新用户默认绑定",
+    "sort": 10,
+    "status": 1,
+    "builtin": 1
+  },
+  {
+    "_key": "role-iam-admin",
+    "name": "权限管理员",
+    "code": "IAM_ADMIN",
+    "description": "维护平台用户、角色及角色授权，查看菜单目录和任务调度目录",
+    "sort": 20,
+    "status": 1,
+    "builtin": 0
+  },
+  {
+    "_key": "role-tenant-ops",
+    "name": "租户运营",
+    "code": "TENANT_OPS",
+    "description": "维护租户、成员及菜单开通范围，执行租户代入操作",
+    "sort": 30,
+    "status": 1,
+    "builtin": 0
+  },
+  {
+    "_key": "role-auditor",
+    "name": "审计员",
+    "code": "AUDITOR",
+    "description": "查询平台用户、角色、登录会话与日志，不开放日志正文和异常堆栈",
+    "sort": 40,
+    "status": 1,
+    "builtin": 0
+  }
+]

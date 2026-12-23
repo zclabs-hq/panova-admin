@@ -1,0 +1,5 @@
+{
+  "ignore": {
+    "typescript": "大版本升级需等待 vue-tsc 与 Vite 生态稳定后再手动评估"
+  }
+}

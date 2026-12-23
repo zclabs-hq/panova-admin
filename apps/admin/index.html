@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- script-src 只额外放行企业微信、飞书、钉钉和微信登录 SDK 文件，不放行整个域名；升级 SDK 版本时同步修改 packages/framework/src/composables/business/useOAuthQrEmbed.ts -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://wwcdn.weixin.qq.com/node/open/js/wecom-jssdk-2.3.4.js https://lf-package-cn.feishucdn.com/obj/feishu-static/lark/passport/qrcode/LarkSSOSDKWebQRCode-1.0.3.js https://g.alicdn.com/dingding/h5-dingtalk-login/0.21.0/ddlogin.js https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxLogin.js; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' ws: wss:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=5" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 手机状态栏取页面底色，取值同 src/styles/colors.css 默认配色的 --background；进入应用后由 useTheme 按当前主题改写 -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111113" />
+    <title>Panova Admin</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

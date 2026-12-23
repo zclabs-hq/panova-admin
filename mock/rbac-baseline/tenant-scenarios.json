@@ -1,0 +1,983 @@
+[
+  {
+    "_key": "scenario-demo",
+    "tenantKey": "tenant-demo",
+    "operatorKey": "user-tester",
+    "orgs": [
+      {
+        "_key": "tenant-demo-org",
+        "parentKey": null,
+        "orgType": 1,
+        "name": "演示商贸有限公司",
+        "code": "DEMO_COMPANY",
+        "abbr": "演示商贸",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-org-south",
+        "parentKey": "tenant-demo-org",
+        "orgType": 2,
+        "name": "演示供应链有限公司",
+        "code": "DEMO_SUPPLY",
+        "abbr": "演示供应链",
+        "sort": 10,
+        "status": 1
+      }
+    ],
+    "depts": [
+      {
+        "_key": "tenant-demo-dept-exec",
+        "orgKey": "tenant-demo-org",
+        "parentKey": null,
+        "name": "综合管理部",
+        "code": "DEMO_EXEC",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-dept-rd",
+        "orgKey": "tenant-demo-org",
+        "parentKey": null,
+        "name": "信息技术部",
+        "code": "DEMO_RD",
+        "sort": 20,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-dept-sales",
+        "orgKey": "tenant-demo-org",
+        "parentKey": null,
+        "name": "销售部",
+        "code": "DEMO_SALES",
+        "sort": 30,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-dept-south-sales",
+        "orgKey": "tenant-demo-org",
+        "parentKey": "tenant-demo-dept-sales",
+        "name": "华南销售组",
+        "code": "DEMO_SOUTH_SALES",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-dept-cs",
+        "orgKey": "tenant-demo-org",
+        "parentKey": null,
+        "name": "客户服务部",
+        "code": "DEMO_CS",
+        "sort": 40,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-dept-south-biz",
+        "orgKey": "tenant-demo-org-south",
+        "parentKey": null,
+        "name": "供应链业务部",
+        "code": "DEMO_SUPPLY_BIZ",
+        "sort": 10,
+        "status": 1
+      }
+    ],
+    "positions": [
+      {
+        "_key": "tenant-demo-pos-owner",
+        "orgKey": "tenant-demo-org",
+        "name": "总经理",
+        "code": "DEMO_TENANT_OWNER",
+        "abbr": "总经理",
+        "description": "负责公司经营与日常管理",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-pos-staff",
+        "orgKey": "tenant-demo-org",
+        "name": "综合专员",
+        "code": "DEMO_STAFF",
+        "abbr": "综合专员",
+        "description": "负责日常事务与业务协调",
+        "sort": 20,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-pos-dev",
+        "orgKey": "tenant-demo-org",
+        "name": "软件工程师",
+        "code": "DEMO_DEV",
+        "abbr": "软件工程师",
+        "description": "负责内部业务系统的开发与维护",
+        "sort": 30,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-pos-sales-mgr",
+        "orgKey": "tenant-demo-org",
+        "name": "销售经理",
+        "code": "DEMO_SALES_MGR",
+        "abbr": "销售经理",
+        "description": "负责销售团队管理与客户业务",
+        "sort": 40,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-pos-sales",
+        "orgKey": "tenant-demo-org",
+        "name": "销售专员",
+        "code": "DEMO_SALES",
+        "abbr": "销售专员",
+        "description": "负责客户开发与订单跟进",
+        "sort": 50,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-pos-cs",
+        "orgKey": "tenant-demo-org",
+        "name": "客服专员",
+        "code": "DEMO_CS",
+        "abbr": "客服专员",
+        "description": "负责客户咨询与售后服务",
+        "sort": 60,
+        "status": 1
+      },
+      {
+        "_key": "tenant-demo-pos-branch",
+        "orgKey": "tenant-demo-org-south",
+        "name": "供应链专员",
+        "code": "DEMO_BRANCH",
+        "abbr": "供应链专员",
+        "description": "负责供应链订单跟进与交付协调",
+        "sort": 10,
+        "status": 1
+      }
+    ],
+    "deptPositionAssignments": [
+      {
+        "deptKey": "tenant-demo-dept-exec",
+        "positionKeys": ["tenant-demo-pos-owner", "tenant-demo-pos-staff"]
+      },
+      {
+        "deptKey": "tenant-demo-dept-rd",
+        "positionKeys": ["tenant-demo-pos-dev"]
+      },
+      {
+        "deptKey": "tenant-demo-dept-sales",
+        "positionKeys": ["tenant-demo-pos-sales-mgr", "tenant-demo-pos-sales"]
+      },
+      {
+        "deptKey": "tenant-demo-dept-south-sales",
+        "positionKeys": ["tenant-demo-pos-sales"]
+      },
+      {
+        "deptKey": "tenant-demo-dept-cs",
+        "positionKeys": ["tenant-demo-pos-cs"]
+      },
+      {
+        "deptKey": "tenant-demo-dept-south-biz",
+        "positionKeys": ["tenant-demo-pos-branch"]
+      }
+    ],
+    "members": [
+      {
+        "userKey": "user-tester",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-demo-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-demo-dept-exec",
+              "primaryFlag": 1,
+              "principalFlag": 1
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-demo-pos-owner",
+              "deptKey": "tenant-demo-dept-exec",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-sales-mgr",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1, "principalFlag": 1 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-sales-mgr", "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-sales",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-sales", "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-south",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-south-sales", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-sales", "deptKey": "tenant-demo-dept-south-sales", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-cs",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [
+            { "deptKey": "tenant-demo-dept-exec", "primaryFlag": 1, "principalFlag": 0 },
+            { "deptKey": "tenant-demo-dept-cs", "primaryFlag": 0, "principalFlag": 1 }
+          ],
+          "positions": [
+            { "positionKey": "tenant-demo-pos-staff", "deptKey": "tenant-demo-dept-exec", "primaryFlag": 1 },
+            { "positionKey": "tenant-demo-pos-cs", "deptKey": "tenant-demo-dept-cs", "primaryFlag": 1 }
+          ]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-self",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-sales", "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-branch",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org-south", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-south-biz", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-branch", "deptKey": "tenant-demo-dept-south-biz", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-hq",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-exec", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-staff", "deptKey": "tenant-demo-dept-exec", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-child-org",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-exec", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-staff", "deptKey": "tenant-demo-dept-exec", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-sample",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-sales", "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-named",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-cs", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-cs", "deptKey": "tenant-demo-dept-cs", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-demo-none",
+        "context": {
+          "orgs": [{ "orgKey": "tenant-demo-org", "primaryFlag": 1 }],
+          "depts": [{ "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1, "principalFlag": 0 }],
+          "positions": [{ "positionKey": "tenant-demo-pos-sales", "deptKey": "tenant-demo-dept-sales", "primaryFlag": 1 }]
+        },
+        "roleKeys": []
+      }
+    ]
+  },
+  {
+    "_key": "scenario-yunlan",
+    "tenantKey": "tenant-yunlan",
+    "operatorKey": "user-yunlan-admin",
+    "orgs": [
+      {
+        "_key": "tenant-yunlan-org",
+        "parentKey": null,
+        "orgType": 1,
+        "name": "云岚科技有限公司",
+        "code": "YUNLAN_COMPANY",
+        "abbr": "云岚科技",
+        "sort": 10,
+        "status": 1
+      }
+    ],
+    "depts": [
+      {
+        "_key": "tenant-yunlan-dept-exec",
+        "orgKey": "tenant-yunlan-org",
+        "parentKey": null,
+        "name": "综合管理部",
+        "code": "YUNLAN_EXEC",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-yunlan-dept-rd",
+        "orgKey": "tenant-yunlan-org",
+        "parentKey": null,
+        "name": "技术研发部",
+        "code": "YUNLAN_RD",
+        "sort": 20,
+        "status": 1
+      }
+    ],
+    "positions": [
+      {
+        "_key": "tenant-yunlan-pos-owner",
+        "orgKey": "tenant-yunlan-org",
+        "name": "总经理",
+        "code": "YUNLAN_TENANT_OWNER",
+        "abbr": "总经理",
+        "description": "负责公司经营与日常管理",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-yunlan-pos-rd-lead",
+        "orgKey": "tenant-yunlan-org",
+        "name": "研发经理",
+        "code": "YUNLAN_RD_LEAD",
+        "abbr": "研发经理",
+        "description": "负责研发计划与团队管理",
+        "sort": 20,
+        "status": 1
+      },
+      {
+        "_key": "tenant-yunlan-pos-cloud-eng",
+        "orgKey": "tenant-yunlan-org",
+        "name": "云平台工程师",
+        "code": "YUNLAN_CLOUD_ENG",
+        "abbr": "云平台工程师",
+        "description": "负责云平台开发与运行维护",
+        "sort": 30,
+        "status": 1
+      }
+    ],
+    "deptPositionAssignments": [
+      {
+        "deptKey": "tenant-yunlan-dept-exec",
+        "positionKeys": ["tenant-yunlan-pos-owner"]
+      },
+      {
+        "deptKey": "tenant-yunlan-dept-rd",
+        "positionKeys": ["tenant-yunlan-pos-rd-lead", "tenant-yunlan-pos-cloud-eng"]
+      }
+    ],
+    "roles": [
+      {
+        "_key": "tenant-yunlan-role-rd-manager",
+        "name": "研发主管",
+        "code": "YUNLAN_RD_MANAGER",
+        "description": "可查看成员并维护组织与岗位信息的研发负责人",
+        "sort": 10,
+        "status": 1,
+        "menuRefs": [
+          "Dashboard",
+          "Profile",
+          "Profile#sys:user:me:profile",
+          "Profile#sys:user:me:password",
+          "Profile#sys:user:me:org:primary",
+          "Profile#sys:user:me:position:primary",
+          "SystemUser",
+          "SystemUser#sys:user:page",
+          "SystemUser#sys:user:context:detail",
+          "SystemUser#sys:user:context:options",
+          "SystemOrg",
+          "SystemOrg#sys:org:tree",
+          "SystemOrg#sys:dept:tree",
+          "SystemPosition",
+          "SystemPosition#sys:position:page"
+        ]
+      },
+      {
+        "_key": "tenant-yunlan-role-cloud-ops",
+        "name": "云平台运维员",
+        "code": "YUNLAN_CLOUD_OPS",
+        "description": "访问数据概览和个人中心，不开放成员及组织管理",
+        "sort": 20,
+        "status": 1,
+        "menuRefs": [
+          "Dashboard",
+          "Profile",
+          "Profile#sys:user:me:profile",
+          "Profile#sys:user:me:password",
+          "Profile#sys:user:me:org:primary",
+          "Profile#sys:user:me:position:primary"
+        ]
+      }
+    ],
+    "members": [
+      {
+        "userKey": "user-yunlan-admin",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-yunlan-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-yunlan-dept-exec",
+              "primaryFlag": 1,
+              "principalFlag": 1
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-yunlan-pos-owner",
+              "deptKey": "tenant-yunlan-dept-exec",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-multi-member",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-yunlan-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-yunlan-dept-rd",
+              "primaryFlag": 1,
+              "principalFlag": 1
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-yunlan-pos-rd-lead",
+              "deptKey": "tenant-yunlan-dept-rd",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": ["tenant-yunlan-role-rd-manager"]
+      },
+      {
+        "userKey": "user-multi-ops",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-yunlan-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-yunlan-dept-rd",
+              "primaryFlag": 1,
+              "principalFlag": 0
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-yunlan-pos-cloud-eng",
+              "deptKey": "tenant-yunlan-dept-rd",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": ["tenant-yunlan-role-cloud-ops"]
+      }
+    ]
+  },
+  {
+    "_key": "scenario-shurui",
+    "tenantKey": "tenant-shurui",
+    "operatorKey": "user-shurui-admin",
+    "orgs": [
+      {
+        "_key": "tenant-shurui-org",
+        "parentKey": null,
+        "orgType": 1,
+        "name": "数睿数据有限公司",
+        "code": "SHURUI_COMPANY",
+        "abbr": "数睿数据",
+        "sort": 10,
+        "status": 1
+      }
+    ],
+    "depts": [
+      {
+        "_key": "tenant-shurui-dept-exec",
+        "orgKey": "tenant-shurui-org",
+        "parentKey": null,
+        "name": "综合管理部",
+        "code": "SHURUI_EXEC",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-shurui-dept-data",
+        "orgKey": "tenant-shurui-org",
+        "parentKey": null,
+        "name": "数据服务部",
+        "code": "SHURUI_DATA_DEPT",
+        "sort": 20,
+        "status": 1
+      }
+    ],
+    "positions": [
+      {
+        "_key": "tenant-shurui-pos-owner",
+        "orgKey": "tenant-shurui-org",
+        "name": "总经理",
+        "code": "SHURUI_TENANT_OWNER",
+        "abbr": "总经理",
+        "description": "负责公司经营与日常管理",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-shurui-pos-analyst",
+        "orgKey": "tenant-shurui-org",
+        "name": "数据分析师",
+        "code": "SHURUI_ANALYST",
+        "abbr": "数据分析师",
+        "description": "负责业务数据分析与报表维护",
+        "sort": 20,
+        "status": 1
+      }
+    ],
+    "deptPositionAssignments": [
+      {
+        "deptKey": "tenant-shurui-dept-exec",
+        "positionKeys": ["tenant-shurui-pos-owner"]
+      },
+      {
+        "deptKey": "tenant-shurui-dept-data",
+        "positionKeys": ["tenant-shurui-pos-analyst"]
+      }
+    ],
+    "roles": [
+      {
+        "_key": "tenant-shurui-role-analyst",
+        "name": "数据分析师",
+        "code": "SHURUI_DATA_ANALYST",
+        "description": "拥有基础工作台、个人中心与组织只读能力",
+        "sort": 10,
+        "status": 1,
+        "menuRefs": [
+          "Dashboard",
+          "Profile",
+          "Profile#sys:user:me:profile",
+          "Profile#sys:user:me:password",
+          "Profile#sys:user:me:org:primary",
+          "Profile#sys:user:me:position:primary",
+          "SystemOrg",
+          "SystemOrg#sys:org:tree",
+          "SystemOrg#sys:dept:tree",
+          "SystemPosition",
+          "SystemPosition#sys:position:page"
+        ]
+      }
+    ],
+    "members": [
+      {
+        "userKey": "user-shurui-admin",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-shurui-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-shurui-dept-exec",
+              "primaryFlag": 1,
+              "principalFlag": 1
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-shurui-pos-owner",
+              "deptKey": "tenant-shurui-dept-exec",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-multi-member",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-shurui-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-shurui-dept-data",
+              "primaryFlag": 1,
+              "principalFlag": 0
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-shurui-pos-analyst",
+              "deptKey": "tenant-shurui-dept-data",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": ["tenant-shurui-role-analyst"]
+      }
+    ]
+  },
+  {
+    "_key": "scenario-lianmai",
+    "tenantKey": "tenant-lianmai",
+    "operatorKey": "user-lianmai-admin",
+    "orgs": [
+      {
+        "_key": "tenant-lianmai-org",
+        "parentKey": null,
+        "orgType": 1,
+        "name": "联脉物联有限公司",
+        "code": "LIANMAI_COMPANY",
+        "abbr": "联脉物联",
+        "sort": 10,
+        "status": 1
+      }
+    ],
+    "depts": [
+      {
+        "_key": "tenant-lianmai-dept-exec",
+        "orgKey": "tenant-lianmai-org",
+        "parentKey": null,
+        "name": "综合管理部",
+        "code": "LIANMAI_EXEC",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-lianmai-dept-hw",
+        "orgKey": "tenant-lianmai-org",
+        "parentKey": null,
+        "name": "硬件研发部",
+        "code": "LIANMAI_HW",
+        "sort": 20,
+        "status": 1
+      },
+      {
+        "_key": "tenant-lianmai-dept-ops",
+        "orgKey": "tenant-lianmai-org",
+        "parentKey": null,
+        "name": "设备运维部",
+        "code": "LIANMAI_OPS",
+        "sort": 30,
+        "status": 1
+      }
+    ],
+    "positions": [
+      {
+        "_key": "tenant-lianmai-pos-owner",
+        "orgKey": "tenant-lianmai-org",
+        "name": "总经理",
+        "code": "LIANMAI_TENANT_OWNER",
+        "abbr": "总经理",
+        "description": "负责公司经营与日常管理",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-lianmai-pos-hw-eng",
+        "orgKey": "tenant-lianmai-org",
+        "name": "硬件工程师",
+        "code": "LIANMAI_HW_ENG",
+        "abbr": "硬件工程师",
+        "description": "负责电子设备的硬件研发",
+        "sort": 20,
+        "status": 1
+      },
+      {
+        "_key": "tenant-lianmai-pos-ops-eng",
+        "orgKey": "tenant-lianmai-org",
+        "name": "设备运维工程师",
+        "code": "LIANMAI_OPS_ENG",
+        "abbr": "设备运维",
+        "description": "负责设备部署、巡检与维护",
+        "sort": 30,
+        "status": 1
+      }
+    ],
+    "deptPositionAssignments": [
+      {
+        "deptKey": "tenant-lianmai-dept-exec",
+        "positionKeys": ["tenant-lianmai-pos-owner"]
+      },
+      {
+        "deptKey": "tenant-lianmai-dept-hw",
+        "positionKeys": ["tenant-lianmai-pos-hw-eng"]
+      },
+      {
+        "deptKey": "tenant-lianmai-dept-ops",
+        "positionKeys": ["tenant-lianmai-pos-ops-eng"]
+      }
+    ],
+    "roles": [
+      {
+        "_key": "tenant-lianmai-role-device-manager",
+        "name": "设备管理员",
+        "code": "LIANMAI_DEVICE_MANAGER",
+        "description": "可查看成员并维护组织与岗位信息的运维负责人",
+        "sort": 10,
+        "status": 1,
+        "menuRefs": [
+          "Dashboard",
+          "Profile",
+          "Profile#sys:user:me:profile",
+          "Profile#sys:user:me:password",
+          "Profile#sys:user:me:org:primary",
+          "Profile#sys:user:me:position:primary",
+          "SystemUser",
+          "SystemUser#sys:user:page",
+          "SystemUser#sys:user:context:detail",
+          "SystemUser#sys:user:context:options",
+          "SystemOrg",
+          "SystemOrg#sys:org:tree",
+          "SystemOrg#sys:dept:tree",
+          "SystemPosition",
+          "SystemPosition#sys:position:page"
+        ]
+      }
+    ],
+    "members": [
+      {
+        "userKey": "user-lianmai-admin",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-lianmai-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-lianmai-dept-exec",
+              "primaryFlag": 1,
+              "principalFlag": 1
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-lianmai-pos-owner",
+              "deptKey": "tenant-lianmai-dept-exec",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-multi-ops",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-lianmai-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-lianmai-dept-ops",
+              "primaryFlag": 1,
+              "principalFlag": 1
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-lianmai-pos-ops-eng",
+              "deptKey": "tenant-lianmai-dept-ops",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": ["tenant-lianmai-role-device-manager"]
+      }
+    ]
+  },
+  {
+    "_key": "scenario-yudun",
+    "tenantKey": "tenant-yudun",
+    "operatorKey": "user-yudun-admin",
+    "orgs": [
+      {
+        "_key": "tenant-yudun-org",
+        "parentKey": null,
+        "orgType": 1,
+        "name": "御盾安全有限公司",
+        "code": "YUDUN_COMPANY",
+        "abbr": "御盾安全",
+        "sort": 10,
+        "status": 1
+      }
+    ],
+    "depts": [
+      {
+        "_key": "tenant-yudun-dept-exec",
+        "orgKey": "tenant-yudun-org",
+        "parentKey": null,
+        "name": "综合管理部",
+        "code": "YUDUN_EXEC",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-yudun-dept-svc",
+        "orgKey": "tenant-yudun-org",
+        "parentKey": null,
+        "name": "安全服务部",
+        "code": "YUDUN_SVC",
+        "sort": 20,
+        "status": 1
+      }
+    ],
+    "positions": [
+      {
+        "_key": "tenant-yudun-pos-owner",
+        "orgKey": "tenant-yudun-org",
+        "name": "总经理",
+        "code": "YUDUN_TENANT_OWNER",
+        "abbr": "总经理",
+        "description": "负责公司经营与日常管理",
+        "sort": 10,
+        "status": 1
+      },
+      {
+        "_key": "tenant-yudun-pos-sec-eng",
+        "orgKey": "tenant-yudun-org",
+        "name": "安全工程师",
+        "code": "YUDUN_SEC_ENG",
+        "abbr": "安全工程师",
+        "description": "负责安全巡检与技术服务",
+        "sort": 20,
+        "status": 1
+      }
+    ],
+    "deptPositionAssignments": [
+      {
+        "deptKey": "tenant-yudun-dept-exec",
+        "positionKeys": ["tenant-yudun-pos-owner"]
+      },
+      {
+        "deptKey": "tenant-yudun-dept-svc",
+        "positionKeys": ["tenant-yudun-pos-sec-eng"]
+      }
+    ],
+    "roles": [
+      {
+        "_key": "tenant-yudun-role-sec-operator",
+        "name": "安全运营专员",
+        "code": "YUDUN_SEC_OPERATOR",
+        "description": "拥有基础工作台、个人中心与组织只读能力",
+        "sort": 10,
+        "status": 1,
+        "menuRefs": [
+          "Dashboard",
+          "Profile",
+          "Profile#sys:user:me:profile",
+          "Profile#sys:user:me:password",
+          "Profile#sys:user:me:org:primary",
+          "Profile#sys:user:me:position:primary",
+          "SystemOrg",
+          "SystemOrg#sys:org:tree",
+          "SystemOrg#sys:dept:tree",
+          "SystemPosition",
+          "SystemPosition#sys:position:page"
+        ]
+      }
+    ],
+    "members": [
+      {
+        "userKey": "user-yudun-admin",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-yudun-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-yudun-dept-exec",
+              "primaryFlag": 1,
+              "principalFlag": 1
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-yudun-pos-owner",
+              "deptKey": "tenant-yudun-dept-exec",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": []
+      },
+      {
+        "userKey": "user-multi-ops",
+        "context": {
+          "orgs": [
+            {
+              "orgKey": "tenant-yudun-org",
+              "primaryFlag": 1
+            }
+          ],
+          "depts": [
+            {
+              "deptKey": "tenant-yudun-dept-svc",
+              "primaryFlag": 1,
+              "principalFlag": 0
+            }
+          ],
+          "positions": [
+            {
+              "positionKey": "tenant-yudun-pos-sec-eng",
+              "deptKey": "tenant-yudun-dept-svc",
+              "primaryFlag": 1
+            }
+          ]
+        },
+        "roleKeys": ["tenant-yudun-role-sec-operator"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,66 @@
+@reference '@panova/ui/styles/globals.css';
+
+/* 这些控件在 File Viewer 的 Shadow DOM 中，单据正文另有独立的 iframe */
+.html-viewer {
+  position: relative;
+}
+
+:is(.html-viewer, .panova-html-toolbar-slot) .html-viewer-toolbar {
+  gap: var(--spacing-tight);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.panova-html-tab-list {
+  @apply tabs-list-compact row-inline shrink-0 rounded-lg bg-muted text-muted-foreground;
+  box-sizing: border-box;
+}
+
+.html-viewer-toolbar .panova-html-tab-list button {
+  font: inherit;
+  @apply tabs-trigger-compact row-inline shrink-0 justify-center rounded-md border-0 font-medium whitespace-nowrap;
+}
+
+.panova-html-tab-list [aria-selected='true'] {
+  @apply bg-background text-foreground;
+}
+
+:host(.dark) .panova-html-tab-list [aria-selected='true'] {
+  @apply bg-input/30;
+}
+
+.panova-html-theme-button {
+  @apply row-inline size-control-tight shrink-0 cursor-pointer justify-center rounded-md border-0 bg-transparent p-0 text-foreground hover:bg-accent hover:text-accent-foreground;
+}
+
+.panova-html-theme-button svg {
+  @apply size-4;
+}
+
+.panova-html-tab-list button:focus-visible,
+.panova-html-theme-button:focus-visible {
+  outline: 2px solid var(--ring);
+}
+
+.html-viewer-toolbar .html-viewer-hint {
+  flex: 1 1 auto;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+}
+
+.panova-html-toolbar-slot[data-hide-hint] .html-viewer-hint {
+  display: none;
+}
+
+.panova-html-search-layer {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+}
+
+@media print {
+  .panova-html-search-layer {
+    display: none;
+  }
+}

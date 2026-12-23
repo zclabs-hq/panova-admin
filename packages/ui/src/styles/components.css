@@ -1,0 +1,367 @@
+/* 组件及第三方库的专用样式，通用语义类放在 utilities.css */
+
+/* ---------- 录入控件 ---------- */
+
+/* 基础输入框在小屏使用 text-base，这里固定为 text-sm，与选择器和按钮一致
+   规则不在 layer 内，优先级高于工具类；调用方需要其他字号时加 `!` */
+:is([data-slot='input'], [data-slot='textarea'], [data-slot='input-group-control']) {
+  @apply text-sm;
+}
+
+/* 自定义下拉和日期触发器用 data-placeholder 标记空值；SelectTrigger 与原生输入框的占位色由组件自带 */
+:is([role='combobox'], button[data-form-control])[data-placeholder] {
+  @apply text-muted-foreground;
+}
+
+/* 录入控件统一不画装饰阴影，只保留边框和焦点环；复合控件在外框标记 data-form-control */
+:is(input, textarea, [data-slot='input-group'], [role='combobox'], [data-form-control]) {
+  @apply shadow-none;
+}
+
+/* 组合控件只把键盘焦点交给 InputGroup；文本输入沿用生成层既有规则 */
+[data-slot='input-group']:has([data-group-focus]:focus-visible) {
+  @apply border-ring ring-[2px] ring-ring/50;
+}
+
+/* 日期选择器嵌入 InputGroup 时去掉重复边框，并覆盖按钮样式，保持普通输入框的字重 */
+@utility input-group-picker-trigger {
+  @apply h-full! w-full min-w-0 justify-start rounded-none! border-0! bg-transparent! p-0! text-left font-normal! has-[>svg]:p-0! hover:bg-transparent! focus-visible:ring-0! dark:bg-transparent! dark:hover:bg-transparent!;
+}
+
+/* ---------- Tabs ---------- */
+
+/* 页签选中项只靠底色区分，不画生成层自带的 shadow-sm；规则不在 layer 内，优先级高于工具类 */
+[data-slot='tabs-trigger'][data-state='active'] {
+  @apply shadow-none;
+}
+
+/* 页签与输入框同高，内边距统一为 p-1，按钮填满扣除内边距后的空间 */
+@utility tabs-list-compact {
+  @apply h-control! gap-1 p-1!;
+}
+
+@utility tabs-trigger-compact {
+  @apply h-full! min-h-0 gap-1! px-2.5! py-0! text-sm;
+}
+
+@utility tabs-content-fill {
+  @apply mt-0! col min-h-0 overflow-hidden data-[state=active]:flex-1;
+}
+
+/* ---------- Card ---------- */
+
+/* 卡片靠边框分隔，不画生成层自带的 shadow-sm；规则不在 layer 内，优先级高于工具类 */
+[data-slot='card'] {
+  @apply shadow-none;
+}
+
+/* ---------- Dialog ---------- */
+
+/* 弹窗关闭按钮使用固定尺寸并居中，避免图标看起来偏下；同时覆盖未带 data-slot 的 SheetContent 和 DialogScrollContent 关闭按钮 */
+@utility dialog-close-trigger {
+  [data-slot='dialog-close'],
+  & > button.absolute.top-4.right-4 {
+    @apply absolute! top-3! right-3! row-center size-control rounded-sm p-0! text-muted-foreground opacity-100 transition-all hover:bg-accent hover:text-foreground focus:ring-0 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-ring;
+  }
+
+  [data-slot='dialog-close'] svg,
+  & > button.absolute.top-4.right-4 svg {
+    @apply size-5!;
+  }
+}
+
+/* 命令面板和工具栏弹窗：让关闭按钮与顶部输入框上下居中 */
+@utility dialog-close-toolbar {
+  [data-slot='command-input-wrapper'] {
+    @apply h-control-spacious pr-10;
+  }
+
+  [data-slot='dialog-close'] {
+    top: calc(var(--spacing-control-spacious) / 2) !important;
+    transform: translateY(-50%) !important;
+  }
+}
+
+/* ---------- DataTable ---------- */
+
+/* 展开行内的子表共用外层留白和内层圆角底色 */
+@utility expanded-table-panel {
+  @apply bg-muted/30 p-tight;
+
+  & > .data-table-root {
+    @apply rounded-md bg-background p-tight;
+  }
+}
+
+/* 展开行单元格：默认带柔和底色和内边距；内含子表格面板时交由子面板控制背景与留白 */
+@utility expanded-row-cell {
+  @apply bg-muted/30 p-tight!;
+
+  &:has(> .expanded-table-panel) {
+    @apply bg-transparent p-0!;
+  }
+}
+
+/* 固定列边线 */
+@utility sticky-cell-left {
+  box-shadow: inset -1px 0 0 0 var(--border);
+}
+
+@utility sticky-cell-right {
+  box-shadow: inset 1px 0 0 0 var(--border);
+}
+
+@utility sticky-cell-striped {
+  background-color: color-mix(in oklab, var(--muted) 30%, var(--color-table-surface));
+}
+
+/* 普通筛选字段默认占两列；降低默认规则的优先级，让字段自身的 col-span 可以覆盖 */
+@utility table-filter-grid {
+  @apply grid min-w-0 grid-cols-12 gap-tight;
+
+  :where(& > *) {
+    @apply col-span-12 md:col-span-6 xl:col-span-2;
+  }
+}
+
+/* 表格行内文字操作按钮 */
+@utility table-action {
+  @apply table-action-state h-control-tight! gap-1;
+}
+
+/* ---------- Transfer ---------- */
+
+/* Transfer 与 TreeTransfer 共用的双栏容器和栏头 */
+@utility transfer-column {
+  @apply col overflow-hidden rounded-md surface-raised;
+}
+
+@utility transfer-column-header {
+  @apply col shrink-0 gap-tight border-b surface-subtle p-tight;
+}
+
+@utility transfer-toolbar-action {
+  @apply h-control-tight! px-tight! text-xs!;
+}
+
+/* ---------- 导航 ---------- */
+
+/* 导航共用颜色职责：中性悬停、浅主色选中；保留原有尺寸与字重 */
+@utility sidebar-nav-row {
+  @apply h-control-spacious! w-full cursor-pointer gap-tight px-tight text-left;
+  @apply data-[active=true]:bg-selection! data-[active=true]:text-selection-foreground!;
+
+  &[data-active='true'] > svg {
+    color: var(--selection-foreground);
+  }
+
+  /* `ui/sidebar` 只截断最后一个 span，目录和外链行的文字后面还有图标，不补的话侧栏调窄时文字会换行 */
+  & > span {
+    @apply min-w-0 truncate;
+  }
+}
+
+/* 导航文字层次；悬停、按下和选中继续沿用组件状态；侧栏行的颜色跟着变量走，深色主题和深色导航区域里变量就是侧栏文字色 */
+.sidebar-nav-row:not([data-active='true']):not(:hover):not(:active) {
+  color: var(--navigation-foreground);
+
+  > svg {
+    color: var(--navigation-foreground);
+  }
+}
+
+/* 侧栏子菜单的纵向折叠过渡（Vue Transition name="collapse"） */
+.collapse-enter-active,
+.collapse-leave-active {
+  overflow: hidden;
+  transition:
+    height 200ms ease,
+    opacity 200ms ease;
+}
+.collapse-enter-from,
+.collapse-leave-to {
+  opacity: 0;
+}
+
+/* 折叠仍立即反馈展开状态，只省略用户明确减少的位移动画 */
+@media (prefers-reduced-motion: reduce) {
+  .collapse-enter-active,
+  .collapse-leave-active {
+    transition: none;
+  }
+}
+
+/* ---------- Sonner 通知 ---------- */
+
+/* 通知统一使用中性背景，状态颜色只放在图标上 */
+.toaster [data-sonner-toast] {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow:
+    0 1px 2px 0 oklch(0 0 0 / 0.04),
+    0 4px 12px -2px oklch(0 0 0 / 0.08) !important;
+}
+
+.dark .toaster [data-sonner-toast] {
+  box-shadow: 0 0 0 1px var(--border) !important;
+}
+
+.toaster [data-sonner-toast] [data-description] {
+  color: var(--muted-foreground) !important;
+}
+
+.toaster [data-sonner-toast] [data-close-button] {
+  background: var(--muted) !important;
+  border-color: transparent !important;
+  color: var(--muted-foreground) !important;
+}
+.toaster [data-sonner-toast] [data-close-button]:hover {
+  background: color-mix(in oklab, var(--foreground) 12%, transparent) !important;
+  color: var(--foreground) !important;
+}
+
+.toaster [data-sonner-toast][data-type='success'] [data-icon] {
+  color: var(--success) !important;
+}
+
+.toaster [data-sonner-toast][data-type='info'] [data-icon] {
+  color: var(--info) !important;
+}
+
+.toaster [data-sonner-toast][data-type='warning'] [data-icon] {
+  color: var(--warning) !important;
+}
+
+.toaster [data-sonner-toast][data-type='error'] [data-icon] {
+  color: var(--destructive) !important;
+}
+
+.toaster [data-sonner-toast][data-type='loading'] [data-icon],
+.toaster [data-sonner-toast][data-type='default'] [data-icon] {
+  color: var(--muted-foreground) !important;
+}
+
+/* ---------- Button ---------- */
+
+/* 深色下 destructive 按钮使用前景 token 保证对比度，并恢复悬停反馈 */
+[data-slot='button'][data-variant='destructive'] {
+  @variant dark {
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+
+    &:hover {
+      background-color: color-mix(in oklab, var(--destructive) 88%, var(--background));
+    }
+  }
+}
+
+/* 覆盖生成层 ghost 按钮的暗色半透明悬停底色：常规悬停用纯色 accent，关闭悬停底色时保持透明 */
+[data-slot='button'][data-variant='ghost'] {
+  @variant dark {
+    &[class~='hover:bg-accent']:hover {
+      background-color: var(--accent);
+    }
+
+    &[class~='hover:bg-transparent']:hover {
+      background-color: transparent;
+    }
+  }
+}
+
+/* 文字链接按钮设 p-0 时，清掉小号按钮自带的 has-[>svg]:px-2.5，避免带图标链接出现多余左右内边距 */
+[data-slot='button'][data-variant='link'][class~='p-0'] {
+  padding: 0;
+}
+
+/* 小号按钮默认图标与文字间距统一为 tight，仍允许显式 gap-* 覆盖 */
+[data-slot='button'][data-size='sm'][class~='gap-1.5'] {
+  gap: var(--spacing-tight);
+}
+
+/* ---------- Command, Tooltip & Slider ---------- */
+
+/* 弹层内紧凑型 Command 搜索框，统一输入框容器高度与内边距 */
+@utility command-input-compact {
+  [data-slot='command-input-wrapper'] {
+    @apply h-control gap-tight px-tight;
+  }
+}
+
+/* Tooltip 为反色背景，内部次要文字直接跟随反色文字，避免深底灰字对比度不足 */
+[data-slot='tooltip-content'] {
+  --muted-foreground: var(--background);
+}
+
+/* CommandInput 默认 h-10 py-3 会超出紧凑 wrapper 并裁切文字，统一铺满高度并去掉上下内边距 */
+[data-slot='command-input'] {
+  @apply h-full py-0;
+}
+
+/* SliderThumb 在深色模式下跟随主题背景色，避免硬编码白色滑块刺眼 */
+[data-slot='slider-thumb'] {
+  @apply bg-background;
+}
+
+/* ---------- Unovis 图表 ---------- */
+
+/* 与 `@unovis/vue` 主入口运行时注入的容器样式相同；构建时该入口按无副作用处理（见 vite.config.ts），不再注入 */
+.unovis-xy-container,
+.unovis-single-container {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+/* 后台导览浮层使用当前主题的字体、底色和按钮配色 */
+.driver-popover.panova-tour {
+  font-family: var(--font-sans);
+  max-width: min(22rem, calc(100vw - var(--spacing-base) * 2));
+  min-width: min(16rem, calc(100vw - var(--spacing-base) * 2));
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+.panova-tour .driver-popover-title {
+  padding-inline-end: var(--spacing-loose);
+  font-size: var(--text-base);
+}
+
+.panova-tour .driver-popover-description,
+.panova-tour .driver-popover-progress-text,
+.panova-tour .driver-popover-close-btn {
+  color: var(--muted-foreground);
+}
+
+.panova-tour .driver-popover-navigation-btns {
+  flex-wrap: wrap;
+  gap: var(--spacing-tight);
+}
+
+.panova-tour .driver-popover-navigation-btns button {
+  margin-inline-start: 0;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border-color: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.panova-tour .driver-popover-navigation-btns .driver-popover-next-btn {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.panova-tour .driver-popover-footer-btn:focus-visible,
+.panova-tour .driver-popover-close-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.panova-tour .driver-popover-arrow-side-left { border-left-color: var(--popover); }
+.panova-tour .driver-popover-arrow-side-right { border-right-color: var(--popover); }
+.panova-tour .driver-popover-arrow-side-top { border-top-color: var(--popover); }
+.panova-tour .driver-popover-arrow-side-bottom { border-bottom-color: var(--popover); }

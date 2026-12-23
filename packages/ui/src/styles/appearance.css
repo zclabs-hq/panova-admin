@@ -1,0 +1,25 @@
+/* 根元素统一覆盖正文、图片和 Portal，两个开关同时开启时组合滤镜 */
+:root.grayscale-mode {
+  filter: grayscale(1);
+}
+
+:root.color-weak {
+  filter: invert(80%);
+}
+
+:root.grayscale-mode.color-weak {
+  filter: grayscale(1) invert(80%);
+}
+
+/* 配色色块只补充页面尚未启用的反色，避免重复应用 */
+:root:not(.color-weak) .theme-scope.color-weak {
+  filter: invert(80%);
+}
+
+.status-indicator {
+  display: none;
+}
+
+.color-weak .status-indicator {
+  display: inline-block;
+}

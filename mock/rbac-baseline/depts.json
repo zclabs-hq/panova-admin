@@ -1,0 +1,83 @@
+[
+  {
+    "_key": "dept-hq-exec",
+    "orgKey": "org-hq",
+    "parentKey": null,
+    "name": "综合管理部",
+    "code": "HQ_EXEC",
+    "sort": 10,
+    "status": 1
+  },
+  {
+    "_key": "dept-hq-hr",
+    "orgKey": "org-hq",
+    "parentKey": null,
+    "name": "人力资源部",
+    "code": "HQ_HR",
+    "sort": 20,
+    "status": 1
+  },
+  {
+    "_key": "dept-hq-finance",
+    "orgKey": "org-hq",
+    "parentKey": null,
+    "name": "财务部",
+    "code": "HQ_FIN",
+    "sort": 30,
+    "status": 1
+  },
+  {
+    "_key": "dept-hq-product",
+    "orgKey": "org-hq",
+    "parentKey": null,
+    "name": "产品管理部",
+    "code": "HQ_PRODUCT",
+    "sort": 40,
+    "status": 1
+  },
+  {
+    "_key": "dept-hq-rd",
+    "orgKey": "org-hq",
+    "parentKey": null,
+    "name": "技术研发部",
+    "code": "HQ_RD",
+    "sort": 50,
+    "status": 1
+  },
+  {
+    "_key": "dept-hq-rd-backend",
+    "orgKey": "org-hq",
+    "parentKey": "dept-hq-rd",
+    "name": "后端开发组",
+    "code": "HQ_RD_BE",
+    "sort": 10,
+    "status": 1
+  },
+  {
+    "_key": "dept-hq-rd-frontend",
+    "orgKey": "org-hq",
+    "parentKey": "dept-hq-rd",
+    "name": "前端开发组",
+    "code": "HQ_RD_FE",
+    "sort": 20,
+    "status": 1
+  },
+  {
+    "_key": "dept-south-ops",
+    "orgKey": "org-south",
+    "parentKey": null,
+    "name": "运营管理部",
+    "code": "SOUTH_OPS",
+    "sort": 10,
+    "status": 1
+  },
+  {
+    "_key": "dept-south-cs",
+    "orgKey": "org-south",
+    "parentKey": null,
+    "name": "客户服务部",
+    "code": "SOUTH_CS",
+    "sort": 20,
+    "status": 1
+  }
+]

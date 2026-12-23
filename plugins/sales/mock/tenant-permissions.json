@@ -1,0 +1,13 @@
+[
+  {
+    "method": "PUT",
+    "path": "/sys/role/data-rule",
+    "permission": "sys:role:data-rule:assign"
+  },
+  {
+    "method": "POST",
+    "path": "/sls/order",
+    "permission": "sls:order:create",
+    "crudPrefix": "sls:order"
+  }
+]

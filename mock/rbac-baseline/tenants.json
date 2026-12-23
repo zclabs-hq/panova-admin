@@ -1,0 +1,49 @@
+[
+  {
+    "_key": "tenant-demo",
+    "name": "演示商贸",
+    "fullName": "演示商贸有限公司",
+    "code": "DEMO",
+    "ownerKey": "user-tester",
+    "description": "商贸业务示例，包含母公司、供应链子公司及分级订单权限",
+    "planCode": "enterprise"
+  },
+  {
+    "_key": "tenant-yunlan",
+    "name": "云岚科技",
+    "fullName": "云岚科技有限公司",
+    "code": "YUNLAN_CLOUD",
+    "ownerKey": "user-yunlan-admin",
+    "description": "云服务业务示例，区分研发管理与基础运维权限",
+    "planCode": "pro"
+  },
+  {
+    "_key": "tenant-shurui",
+    "name": "数睿数据",
+    "fullName": "数睿数据有限公司",
+    "code": "SHURUI_DATA",
+    "ownerKey": "user-shurui-admin",
+    "description": "数据服务业务示例，展示跨租户成员的只读工作区",
+    "expiredDate": "2027-12-31",
+    "planCode": "standard"
+  },
+  {
+    "_key": "tenant-lianmai",
+    "name": "联脉物联",
+    "fullName": "联脉物联有限公司",
+    "code": "LIANMAI_IOT",
+    "ownerKey": "user-lianmai-admin",
+    "description": "电子设备业务示例，包含硬件研发与设备运维部门",
+    "planCode": "pro"
+  },
+  {
+    "_key": "tenant-yudun",
+    "name": "御盾安全",
+    "fullName": "御盾安全有限公司",
+    "code": "YUDUN_SEC",
+    "ownerKey": "user-yudun-admin",
+    "description": "安全服务业务示例，展示跨租户成员的基础查询权限",
+    "expiredDate": "2027-06-30",
+    "planCode": "standard"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "_key": "file-template-packing-list-html",
+    "businessModule": "sales",
+    "businessType": "order",
+    "templateType": "DOCUMENT",
+    "code": "packing-list",
+    "locale": "zh-CN",
+    "name": "装箱单",
+    "fileFormat": "HTML",
+    "status": 1,
+    "html": "<h1>装箱单</h1>\n<p>销售单号　{{order.billNo}}</p>\n<table><thead><tr><th>组织</th><th>部门</th><th>单据类型</th><th>单据状态</th></tr></thead><tbody><tr><td>{{order.orgName}}</td><td>{{order.deptName}}</td><td>{{order.billType}}</td><td>{{order.status}}</td></tr></tbody></table>\n{{#if custom.packingNote}}<h2>装箱要求</h2><p>{{custom.packingNote}}</p>{{/if}}\n{{#if order.remark}}<h2>订单备注</h2><p>{{order.remark}}</p>{{/if}}"
+  },
+  {
+    "_key": "file-template-packing-list-xlsx",
+    "businessModule": "sales",
+    "businessType": "order",
+    "templateType": "DOCUMENT",
+    "code": "packing-list",
+    "locale": "zh-CN",
+    "name": "装箱单",
+    "fileFormat": "XLSX",
+    "fileName": "packing-list.xlsx",
+    "status": 1
+  },
+  {
+    "_key": "file-template-packing-list-docx",
+    "businessModule": "sales",
+    "businessType": "order",
+    "templateType": "DOCUMENT",
+    "code": "packing-list",
+    "locale": "zh-CN",
+    "name": "装箱单",
+    "fileFormat": "DOCX",
+    "fileName": "packing-list.docx",
+    "archiveFile": 1,
+    "status": 1
+  },
+  {
+    "_key": "file-template-packing-list-pdf",
+    "businessModule": "sales",
+    "businessType": "order",
+    "templateType": "DOCUMENT",
+    "code": "packing-list",
+    "locale": "zh-CN",
+    "name": "装箱单",
+    "fileFormat": "PDF",
+    "source": "HTML",
+    "status": 1
+  },
+  {
+    "_key": "file-template-order-list-xlsx",
+    "businessModule": "sales",
+    "businessType": "order",
+    "templateType": "DATASET",
+    "code": "order-list",
+    "locale": "zh-CN",
+    "name": "订单列表",
+    "fileFormat": "XLSX",
+    "fileName": "order-list.xlsx",
+    "timeField": "createdAt",
+    "maxSpanDays": 90,
+    "status": 1
+  },
+  {
+    "_key": "file-template-order-import",
+    "businessModule": "sales",
+    "businessType": "order",
+    "templateType": "IMPORT",
+    "code": "e2e-order-import",
+    "locale": "zh-CN",
+    "name": "E2E 订单导入",
+    "purpose": "order.create",
+    "allowedFormats": ["XLSX"],
+    "maxFiles": null,
+    "maxFileMb": 10,
+    "maxRows": 5000,
+    "headerRow": 1,
+    "fileName": "order-import-template.xlsx",
+    "status": 1
+  }
+]

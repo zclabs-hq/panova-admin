@@ -1,0 +1,49 @@
+[
+  {
+    "_key": "msg-platform-welcome",
+    "title": "欢迎使用 Panova 消息中心",
+    "content": "<p>消息中心已开通。业务提醒、公告发布提醒和手动通知都会出现在右上角的消息列表中，可在个人中心调整接收偏好。</p>",
+    "channels": ["IN_APP"],
+    "receiverRules": [{ "mode": "INCLUDE", "type": "ORG", "keys": ["org-group"], "includeChild": true }]
+  },
+  {
+    "_key": "msg-platform-rd-meeting",
+    "title": "技术研发部周会改到周四下午",
+    "content": "<p>本周技术研发部周会改到<strong>周四 14:00</strong>，地点不变。后端组和前端组请提前整理本周进展。</p>",
+    "channels": ["IN_APP"],
+    "receiverRules": [{ "mode": "INCLUDE", "type": "DEPT", "keys": ["dept-hq-rd"], "includeChild": true }]
+  },
+  {
+    "_key": "msg-platform-permission-review",
+    "title": "月度账号权限复核提醒",
+    "content": "<p>请在本周内完成平台账号的月度权限复核，重点检查离岗人员的角色授权和长期未登录的账号。</p>",
+    "channels": ["IN_APP"],
+    "receiverRules": [{ "mode": "INCLUDE", "type": "USER", "keys": ["user-iam", "user-auditor"] }],
+    "sendAfterDays": 3
+  },
+  {
+    "_key": "msg-demo-sales-meeting",
+    "tenantKey": "tenant-demo",
+    "title": "销售部月度复盘会通知",
+    "content": "<p>销售部月度复盘会定于本周五 15:00 召开，请各组准备本月签约额、回款和重点客户进展。</p>",
+    "channels": ["IN_APP"],
+    "receiverRules": [{ "mode": "INCLUDE", "type": "DEPT", "keys": ["tenant-demo-dept-sales"], "includeChild": true }]
+  },
+  {
+    "_key": "msg-demo-cs-escalation",
+    "tenantKey": "tenant-demo",
+    "title": "重点客户投诉跟进",
+    "content": "<p>华东区一位重点客户反馈到货延迟，请客户服务部今天内回访，并与销售部确认补发时间。</p>",
+    "channels": ["IN_APP"],
+    "receiverRules": [{ "mode": "INCLUDE", "type": "USER", "keys": ["user-demo-cs", "user-demo-sales-mgr"] }]
+  },
+  {
+    "_key": "msg-demo-maintenance",
+    "tenantKey": "tenant-demo",
+    "title": "周六晚间系统停机维护",
+    "content": "<p>系统将于本周六 22:00 至 23:00 停机维护，期间无法登录和提交订单，请提前保存未完成的单据。</p>",
+    "channels": ["IN_APP"],
+    "receiverRules": [{ "mode": "INCLUDE", "type": "ORG", "keys": ["tenant-demo-org"], "includeChild": true }],
+    "sendAfterDays": 2
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "_key": "order-so-hq-001",
+    "tenantKey": "tenant-demo",
+    "creatorKey": "user-demo-sales",
+    "orgKey": "tenant-demo-org",
+    "deptKey": "tenant-demo-dept-sales",
+    "billType": "STANDARD",
+    "amount": 12800
+  },
+  {
+    "_key": "order-so-hq-002",
+    "tenantKey": "tenant-demo",
+    "creatorKey": "user-demo-sales",
+    "orgKey": "tenant-demo-org",
+    "deptKey": "tenant-demo-dept-sales",
+    "billType": "SAMPLE",
+    "amount": 860
+  },
+  {
+    "_key": "order-so-south-001",
+    "tenantKey": "tenant-demo",
+    "creatorKey": "user-demo-south",
+    "orgKey": "tenant-demo-org",
+    "deptKey": "tenant-demo-dept-south-sales",
+    "billType": "STANDARD",
+    "amount": 5600
+  },
+  {
+    "_key": "order-so-cs-001",
+    "tenantKey": "tenant-demo",
+    "creatorKey": "user-demo-cs",
+    "orgKey": "tenant-demo-org",
+    "deptKey": "tenant-demo-dept-cs",
+    "billType": "AFTER_SALE",
+    "amount": 3200
+  },
+  {
+    "_key": "order-so-mgr-001",
+    "tenantKey": "tenant-demo",
+    "creatorKey": "user-demo-sales-mgr",
+    "orgKey": "tenant-demo-org",
+    "deptKey": "tenant-demo-dept-sales",
+    "billType": "STANDARD",
+    "amount": 18700
+  },
+  {
+    "_key": "order-so-self-001",
+    "tenantKey": "tenant-demo",
+    "creatorKey": "user-demo-self",
+    "orgKey": "tenant-demo-org",
+    "deptKey": "tenant-demo-dept-sales",
+    "billType": "STANDARD",
+    "amount": 4100
+  },
+  {
+    "_key": "order-so-br-001",
+    "tenantKey": "tenant-demo",
+    "creatorKey": "user-demo-branch",
+    "orgKey": "tenant-demo-org-south",
+    "deptKey": "tenant-demo-dept-south-biz",
+    "billType": "STANDARD",
+    "amount": 9300
+  },
+  {
+    "_key": "order-so-exec-001",
+    "tenantKey": "tenant-demo",
+    "creatorKey": "user-tester",
+    "orgKey": "tenant-demo-org",
+    "deptKey": "tenant-demo-dept-exec",
+    "billType": "STANDARD",
+    "amount": 22000
+  },
+  {
+    "_key": "order-so-yl-001",
+    "tenantKey": "tenant-yunlan",
+    "creatorKey": "user-yunlan-admin",
+    "orgKey": "tenant-yunlan-org",
+    "deptKey": "tenant-yunlan-dept-exec",
+    "billType": "STANDARD",
+    "amount": 15000
+  },
+  {
+    "_key": "order-so-yl-002",
+    "tenantKey": "tenant-yunlan",
+    "creatorKey": "user-yunlan-admin",
+    "orgKey": "tenant-yunlan-org",
+    "deptKey": "tenant-yunlan-dept-exec",
+    "billType": "SAMPLE",
+    "amount": 1200
+  }
+]

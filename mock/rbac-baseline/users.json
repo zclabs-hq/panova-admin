@@ -1,0 +1,235 @@
+[
+  {
+    "_key": "user-admin",
+    "account": "admin",
+    "password": "Admin@123456",
+    "realName": "系统管理员",
+    "nickname": "管理员",
+    "email": "admin@example.com",
+    "phone": "13800000001",
+    "status": 1,
+    "roleKeys": [],
+    "orgKey": "org-hq",
+    "deptKey": "dept-hq-exec",
+    "positionKey": "pos-sys-admin"
+  },
+  {
+    "_key": "user-iam",
+    "account": "iam_admin",
+    "password": "Admin@123456",
+    "realName": "周明",
+    "nickname": "周明",
+    "email": "zhou.ming@example.com",
+    "status": 1,
+    "roleKeys": ["role-iam-admin"],
+    "orgKey": "org-hq",
+    "deptKey": "dept-hq-rd",
+    "positionKey": "pos-tech-dir"
+  },
+  {
+    "_key": "user-tenant-ops",
+    "account": "tenant_ops",
+    "password": "Admin@123456",
+    "realName": "吴敏",
+    "nickname": "吴敏",
+    "email": "wu.min@example.com",
+    "status": 1,
+    "roleKeys": ["role-tenant-ops"],
+    "orgKey": "org-south",
+    "deptKey": "dept-south-cs",
+    "positionKey": "pos-staff"
+  },
+  {
+    "_key": "user-auditor",
+    "account": "auditor",
+    "password": "Admin@123456",
+    "realName": "郑昊",
+    "nickname": "郑昊",
+    "email": "zheng.hao@example.com",
+    "status": 1,
+    "roleKeys": ["role-auditor"],
+    "orgKey": "org-hq",
+    "deptKey": "dept-hq-finance",
+    "positionKey": "pos-staff"
+  },
+  {
+    "_key": "user-tester",
+    "account": "tester",
+    "password": "Admin@123456",
+    "realName": "陈启明",
+    "nickname": "陈启明",
+    "email": "tester@example.com",
+    "phone": "13800000010",
+    "status": 1
+  },
+  {
+    "_key": "user-yunlan-admin",
+    "account": "yunlan_admin",
+    "password": "Admin@123456",
+    "realName": "许文博",
+    "nickname": "许文博",
+    "email": "yunlan.admin@example.com",
+    "phone": "13800000011",
+    "status": 1
+  },
+  {
+    "_key": "user-shurui-admin",
+    "account": "shurui_admin",
+    "password": "Admin@123456",
+    "realName": "林晓岚",
+    "nickname": "林晓岚",
+    "email": "shurui.admin@example.com",
+    "phone": "13800000012",
+    "status": 1
+  },
+  {
+    "_key": "user-lianmai-admin",
+    "account": "lianmai_admin",
+    "password": "Admin@123456",
+    "realName": "邵景行",
+    "nickname": "邵景行",
+    "email": "lianmai.admin@example.com",
+    "phone": "13800000013",
+    "status": 1
+  },
+  {
+    "_key": "user-yudun-admin",
+    "account": "yudun_admin",
+    "password": "Admin@123456",
+    "realName": "顾知远",
+    "nickname": "顾知远",
+    "email": "yudun.admin@example.com",
+    "phone": "13800000014",
+    "status": 1
+  },
+  {
+    "_key": "user-multi-member",
+    "account": "multi_member",
+    "password": "Admin@123456",
+    "realName": "沈亦辰",
+    "nickname": "沈亦辰",
+    "email": "multi.member@example.com",
+    "phone": "13800000088",
+    "status": 1
+  },
+  {
+    "_key": "user-multi-ops",
+    "account": "multi_ops",
+    "password": "Admin@123456",
+    "realName": "韩思远",
+    "nickname": "韩思远",
+    "email": "multi.ops@example.com",
+    "phone": "13800000099",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-sales-mgr",
+    "account": "demo_sales_mgr",
+    "password": "Admin@123456",
+    "realName": "陆嘉宁",
+    "nickname": "陆嘉宁",
+    "email": "demo.sales.mgr@example.com",
+    "phone": "13800000021",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-sales",
+    "account": "demo_sales",
+    "password": "Admin@123456",
+    "realName": "张晨",
+    "nickname": "张晨",
+    "email": "demo.sales@example.com",
+    "phone": "13800000022",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-south",
+    "account": "demo_south",
+    "password": "Admin@123456",
+    "realName": "李若涵",
+    "nickname": "李若涵",
+    "email": "demo.south@example.com",
+    "phone": "13800000023",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-cs",
+    "account": "demo_cs",
+    "password": "Admin@123456",
+    "realName": "何雨晴",
+    "nickname": "何雨晴",
+    "email": "demo.cs@example.com",
+    "phone": "13800000024",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-self",
+    "account": "demo_self",
+    "password": "Admin@123456",
+    "realName": "宋子安",
+    "nickname": "宋子安",
+    "email": "demo.self@example.com",
+    "phone": "13800000025",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-branch",
+    "account": "demo_branch",
+    "password": "Admin@123456",
+    "realName": "周景川",
+    "nickname": "周景川",
+    "email": "demo.branch@example.com",
+    "phone": "13800000026",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-hq",
+    "account": "demo_hq",
+    "password": "Admin@123456",
+    "realName": "唐书言",
+    "nickname": "唐书言",
+    "email": "demo.hq@example.com",
+    "phone": "13800000027",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-child-org",
+    "account": "demo_child_org",
+    "password": "Admin@123456",
+    "realName": "程思齐",
+    "nickname": "程思齐",
+    "email": "demo.child.org@example.com",
+    "phone": "13800000028",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-sample",
+    "account": "demo_sample",
+    "password": "Admin@123456",
+    "realName": "叶舒宁",
+    "nickname": "叶舒宁",
+    "email": "demo.sample@example.com",
+    "phone": "13800000029",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-named",
+    "account": "demo_named",
+    "password": "Admin@123456",
+    "realName": "苏锦程",
+    "nickname": "苏锦程",
+    "email": "demo.named@example.com",
+    "phone": "13800000030",
+    "status": 1
+  },
+  {
+    "_key": "user-demo-none",
+    "account": "demo_none",
+    "password": "Admin@123456",
+    "realName": "方予安",
+    "nickname": "方予安",
+    "email": "demo.none@example.com",
+    "phone": "13800000031",
+    "status": 1
+  }
+]

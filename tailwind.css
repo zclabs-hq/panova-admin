@@ -1,0 +1,7 @@
+/* 只扫描页面入口和工作区源码，避免遍历依赖和缓存 */
+@import './packages/ui/src/styles/globals.css';
+
+@source './apps/*/index.html';
+@source './apps/*/src/**/*';
+@source './packages/*/src/**/*';
+@source './plugins/*/src/**/*';

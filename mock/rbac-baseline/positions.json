@@ -1,0 +1,112 @@
+[
+  {
+    "_key": "pos-gm",
+    "orgKey": "org-hq",
+    "name": "总经理",
+    "code": "POSITION_GM",
+    "abbr": "总经理",
+    "description": "负责公司经营与日常管理",
+    "sort": 10,
+    "status": 1
+  },
+  {
+    "_key": "pos-tech-dir",
+    "orgKey": "org-hq",
+    "name": "技术总监",
+    "code": "POSITION_TECH_DIR",
+    "abbr": "技术总监",
+    "description": "负责技术规划与研发团队管理",
+    "sort": 20,
+    "status": 1
+  },
+  {
+    "_key": "pos-pm",
+    "orgKey": "org-hq",
+    "name": "产品经理",
+    "code": "POSITION_PM",
+    "abbr": "产品经理",
+    "description": "负责产品规划与需求管理",
+    "sort": 30,
+    "status": 1
+  },
+  {
+    "_key": "pos-backend",
+    "orgKey": "org-hq",
+    "name": "后端工程师",
+    "code": "POSITION_BACKEND",
+    "abbr": "后端工程师",
+    "description": "负责服务端开发与维护",
+    "sort": 40,
+    "status": 1
+  },
+  {
+    "_key": "pos-frontend",
+    "orgKey": "org-hq",
+    "name": "前端工程师",
+    "code": "POSITION_FRONTEND",
+    "abbr": "前端工程师",
+    "description": "负责前端开发与维护",
+    "sort": 50,
+    "status": 1
+  },
+  {
+    "_key": "pos-hrbp",
+    "orgKey": "org-hq",
+    "name": "人事经理",
+    "code": "POSITION_HRBP",
+    "abbr": "HRBP",
+    "description": "负责业务团队的人力资源支持",
+    "sort": 60,
+    "status": 1
+  },
+  {
+    "_key": "pos-qa-mgr",
+    "orgKey": "org-hq",
+    "name": "测试经理",
+    "code": "POSITION_QA_MANAGER",
+    "abbr": "测试经理",
+    "description": "负责软件测试与质量管理",
+    "sort": 70,
+    "status": 1
+  },
+  {
+    "_key": "pos-qa",
+    "orgKey": "org-hq",
+    "name": "测试工程师",
+    "code": "POSITION_QA_ENGINEER",
+    "abbr": "测试工程师",
+    "description": "负责软件测试与缺陷跟踪",
+    "sort": 80,
+    "status": 1
+  },
+  {
+    "_key": "pos-ops-dir",
+    "orgKey": "org-south",
+    "name": "运营总监",
+    "code": "POSITION_OPS_DIR",
+    "abbr": "运营总监",
+    "description": "负责区域运营与服务协调",
+    "sort": 90,
+    "status": 1
+  },
+  {
+    "_key": "pos-staff",
+    "orgKey": "org-hq",
+    "name": "综合专员",
+    "code": "POSITION_STAFF",
+    "abbr": "综合专员",
+    "description": "负责所在部门的日常事务与业务支持",
+    "sort": 100,
+    "status": 1
+  },
+  {
+    "_key": "pos-sys-admin",
+    "orgKey": "org-hq",
+    "name": "系统管理员",
+    "code": "POSITION_SYS_ADMIN",
+    "abbr": "系统管理员",
+    "description": "负责平台配置与系统维护",
+    "sort": 110,
+    "status": 1
+  }
+]

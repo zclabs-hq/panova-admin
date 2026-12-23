@@ -1,0 +1,31 @@
+/* 界面与状态颜色定义在 colors.css；这里定义派生颜色与经典蓝的交互颜色 */
+:root {
+  --radius: 0.625rem;
+}
+
+:root,
+.theme-scope {
+  --logo-primary: color-mix(in oklab, var(--primary) 75%, var(--foreground));
+  --success-subtle: color-mix(in oklab, var(--success) 10%, transparent);
+  --info-subtle: color-mix(in oklab, var(--info) 10%, transparent);
+  --warning-subtle: color-mix(in oklab, var(--warning) 10%, transparent);
+  --destructive-subtle: color-mix(in oklab, var(--destructive) 10%, transparent);
+}
+
+/* 深色下这三个变量回到配色自身的值：导航文字沿用侧栏文字色，主色悬停和文字色沿用主色
+ * 明暗区域嵌套时，变量按最近的 .theme-scope 继承；仅排除 `.dark *` 无法区分内层浅色区域 */
+:root.dark,
+.theme-scope.dark {
+  --navigation-foreground: var(--sidebar-foreground);
+  --primary-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+  --primary-text: var(--primary);
+}
+
+/* 经典蓝保留原主色；浅色下主按钮悬停加深，保证白字对比度，文字色略深 */
+.scheme-classic-blue [class~='hover:bg-primary/90']:hover {
+  background-color: var(--primary-hover);
+}
+
+.scheme-classic-blue .text-primary {
+  color: var(--primary-text);
+}

@@ -1,0 +1,8 @@
+/* 官方 iframe 不继承父页面变量，使用浏览器语义色并保留授权反馈 */
+:root { color-scheme: light; --background: transparent; --foreground: CanvasText; --muted-foreground: GrayText; }
+body { margin: 0; background: var(--background); color: var(--foreground); }
+.impowerBox .title { display: none; }
+.impowerBox .qrcode { width: 200px; margin-top: 8px; }
+.impowerBox .info { width: 280px; margin-top: 12px; }
+.impowerBox .status { color: var(--foreground); text-align: center; }
+.impowerBox .status_txt p { color: var(--muted-foreground); }

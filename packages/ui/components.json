@@ -1,0 +1,22 @@
+{
+  "$schema": "https://shadcn-vue.com/schema.json",
+  "style": "new-york",
+  "typescript": true,
+  "tailwind": {
+    "config": "tailwind.config.ts",
+    "css": "src/styles/globals.css",
+    "baseColor": "stone",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "rtl": false,
+  "aliases": {
+    "components": "@panova/ui/components",
+    "utils": "@panova/ui/lib/cn",
+    "ui": "@panova/ui/components/ui",
+    "lib": "@panova/ui/lib",
+    "composables": "@panova/utils/composables"
+  },
+  "registries": {}
+}

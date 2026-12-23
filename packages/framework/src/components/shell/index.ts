@@ -1,0 +1,6 @@
+export { default as CommandMenu } from './components/command/CommandMenu.vue'
+export { default as IdentitySwitchOverlay } from './components/guards/IdentitySwitchOverlay.vue'
+export { default as PasswordExpiryGuard } from './components/guards/PasswordExpiryGuard.vue'
+export { default as TaskDetailSheet } from './components/header/background-task/TaskDetailSheet.vue'
+export { default as ShellLayout } from './components/layout/ShellLayout.vue'
+export { useAppUpdateNotice } from './composables/useAppUpdateNotice'

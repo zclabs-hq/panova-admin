@@ -1,0 +1,25 @@
+{
+  "name": "@panova/utils",
+  "type": "module",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "exports": {
+    "./composables/*": "./src/composables/*.ts",
+    "./typings/*": "./src/typings/*.d.ts",
+    "./*": "./src/lib/*.ts"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "catalog:",
+    "@vueuse/core": "catalog:",
+    "es-toolkit": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

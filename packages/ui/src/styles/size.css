@@ -1,0 +1,16 @@
+/* 调整根字号，让所有使用 `rem` 的尺寸一起缩放；默认 14px 即标准档 md */
+html {
+  font-size: 14px;
+}
+html.size-xs {
+  font-size: 12px;
+}
+html.size-sm {
+  font-size: 13px;
+}
+html.size-lg {
+  font-size: 16px;
+}
+html.size-xl {
+  font-size: 18px;
+}

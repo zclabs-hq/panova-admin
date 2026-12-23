@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    /* 基础编译目标 */
+    "target": "ESNext",
+
+    /* Vue & JSX/TSX 支持 */
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "useDefineForClassFields": true,
+    "rootDir": ".",
+
+    /* 模块与路径别名：paths 必须直接写在根 tsconfig，i18n-ally / ESLint 读根配置解析 `@/` */
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@/*": ["./apps/admin/src/*"]
+    },
+
+    /* 严格的类型检查 */
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
+  },
+  /* 包含需要编译的文件范围 */
+  "include": [
+    "apps/*/src/**/*.ts",
+    "apps/*/src/**/*.d.ts",
+    "apps/*/src/**/*.tsx",
+    "apps/*/src/**/*.vue",
+    "apps/*/vite.config.ts",
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.d.ts",
+    "packages/*/src/**/*.tsx",
+    "packages/*/src/**/*.vue",
+    "packages/*/vite.config.ts",
+    "plugins/*/src/**/*.ts",
+    "plugins/*/src/**/*.d.ts",
+    "plugins/*/src/**/*.tsx",
+    "plugins/*/src/**/*.vue",
+    "plugins/*/vite.config.ts",
+    "scripts/**/*.ts",
+    "types/**/*.d.ts"
+  ],
+  /* 排除不需要编译的目录 */
+  "exclude": ["node_modules", "**/node_modules", "dist", "**/*.js"]
+}

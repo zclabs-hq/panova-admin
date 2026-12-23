@@ -1,0 +1,54 @@
+{
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn",
+    "pedantic": "off",
+    "style": "off",
+    "restriction": "off",
+    "nursery": "off"
+  },
+  "ignorePatterns": [
+    "dist",
+    "**/dist/**",
+    "node_modules",
+    "**/node_modules/**",
+    "public",
+    "**/public/**",
+    ".agents/**",
+    ".claude/**",
+    ".windsurf/**",
+    "**/src/components/ui/**",
+    "*.d.ts"
+  ],
+  "rules": {
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "import/no-unassigned-import": "off",
+    "import/no-named-as-default": "off",
+    "oxc/no-map-spread": "off"
+  },
+  "overrides": [
+    {
+      "files": ["vite.config.ts", "**/vite.config.ts", "*.config.ts", "**/*.config.ts", "*.config.js", "**/*.config.js"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["scripts/rbac-replay/**", "plugins/*/mock/rbac-replay.mjs"],
+      "rules": {
+        "no-console": "off",
+        "no-underscore-dangle": "off",
+        "no-await-in-loop": "off",
+        "unicorn/consistent-function-scoping": "off"
+      }
+    },
+    {
+      "files": ["**/src/lib/auth-credentials.ts"],
+      "rules": {
+        "unicorn/require-post-message-target-origin": "off"
+      }
+    }
+  ]
+}

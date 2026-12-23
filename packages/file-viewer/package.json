@@ -1,0 +1,33 @@
+{
+  "name": "@panova/file-viewer",
+  "type": "module",
+  "version": "1.0.0-alpha.1",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "exports": {
+    ".": "./src/index.ts",
+    "./vite": "./src/vite.ts"
+  },
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@file-viewer/core": "catalog:",
+    "@file-viewer/renderer-pdf": "catalog:",
+    "@file-viewer/renderer-spreadsheet": "catalog:",
+    "@file-viewer/renderer-text": "catalog:",
+    "@file-viewer/renderer-word": "catalog:",
+    "@file-viewer/vite-plugin": "catalog:",
+    "@file-viewer/vue3": "catalog:",
+    "@lucide/vue": "catalog:",
+    "@panova/ui": "workspace:*",
+    "es-toolkit": "catalog:",
+    "vue": "catalog:",
+    "vue-i18n": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}
