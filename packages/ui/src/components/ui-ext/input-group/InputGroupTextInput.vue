@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { InputGroupAddon, InputGroupInput } from '@panova/ui/components/ui/input-group'
+import { useInputGroupLabel } from '@panova/ui/composables/useInputGroupLabel'
 import { cn } from '@panova/ui/lib/cn'
 import { isNotNil } from 'es-toolkit'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { ClearTrigger } from '../clearable'
 
 // 输入框组内的无边框输入：在 InputGroupInput 上补前缀插槽和清除按钮，回车触发搜索
@@ -41,6 +43,11 @@ defineSlots<{
 /** 当前搜索文本 */
 const modelValue = defineModel<string | number>({ default: '' })
 
+const { t } = useI18n()
+
+/** 输入框的读屏名称，独立于占位提示 */
+const groupLabel = useInputGroupLabel()
+
 /** 有内容且可编辑时才显示清除按钮 */
 const showClear = computed(() => {
   if (!props.clearable || props.disabled || props.readonly)
@@ -66,7 +73,8 @@ function handleClear() {
   <InputGroupInput
     v-model="modelValue"
     v-bind="$attrs"
-    :placeholder="props.placeholder"
+    :aria-label="groupLabel"
+    :placeholder="props.placeholder ?? t('fields.inputPrompt')"
     :disabled="props.disabled"
     :readonly="props.readonly"
     :class="cn('text-sm', props.inputClass)"

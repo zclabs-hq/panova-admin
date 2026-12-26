@@ -23,8 +23,7 @@ interface FormOverlayEmit {
 }
 
 /**
- * 没有说明文字时使用标题，保证屏幕阅读器能读到内容
- * 没有按钮文案时使用全局默认文案
+ * 避免读屏时重复播报标题，缺省的按钮文案使用全局翻译
  *
  * @param props 组件接收到的属性
  * @returns 弹窗最终显示的说明、取消按钮和确认按钮文案
@@ -32,8 +31,9 @@ interface FormOverlayEmit {
 export function useOverlayTexts(props: OverlayTextProps) {
   const { t } = useI18n()
 
-  // 调用方传空字符串也按未配置处理：说明退回标题，按钮文案退回通用翻译
-  const description = computed(() => props.description || (props.title ?? ''))
+  const description = computed(() => props.description === props.title
+    ? ''
+    : (props.description ?? ''))
 
   const cancelText = computed(() => props.cancelText || t('common.cancel'))
 

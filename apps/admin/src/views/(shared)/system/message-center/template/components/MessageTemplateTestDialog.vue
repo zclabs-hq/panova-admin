@@ -116,7 +116,6 @@ function changeAddressChannel(index: number, value: unknown) {
             v-bind="control"
             :model-value="props.test.sceneCode.value"
             :options="props.test.sceneOptions.value"
-            :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageTemplate.test.scene') })"
             @update:model-value="(v) => props.test.setSceneCode(String(v ?? ''))"
           />
         </FormField>
@@ -146,7 +145,6 @@ function changeAddressChannel(index: number, value: unknown) {
             :options="props.test.userOptions.value"
             clearable
             :loading="props.test.loading.value"
-            :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageTemplate.test.users') })"
             @update:model-value="(v) => props.test.setUserIds(v.map(String).slice(0, TEMPLATE_TEST_RECEIVER_MAX))"
           />
         </FormField>

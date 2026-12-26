@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { CalendarIcon } from '@lucide/vue'
 import { Button } from '@panova/ui/components/ui/button'
+import { useInputGroupLabel } from '@panova/ui/composables/useInputGroupLabel'
 import { cn } from '@panova/ui/lib/cn'
 
 // 日期类选择器的触发按钮；id、aria-* 等属性由调用方原样传给按钮
@@ -20,11 +21,15 @@ const props = withDefaults(defineProps<{
   variant: 'default',
   disabled: false,
 })
+
+/** 组内日期按钮沿用左侧标题 */
+const groupLabel = useInputGroupLabel()
 </script>
 
 <template>
   <Button
     data-form-control
+    :aria-label="props.variant === 'group' ? groupLabel : undefined"
     :data-placeholder="props.empty ? '' : undefined"
     :data-group-focus="props.variant === 'group' ? '' : undefined"
     type="button"

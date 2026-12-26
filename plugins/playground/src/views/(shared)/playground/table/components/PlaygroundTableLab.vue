@@ -13,6 +13,7 @@ import {
 import { PageMain } from '@panova/framework/components/page'
 import { formatDateTime } from '@panova/framework/lib/dayjs'
 import { OperationLogPeek, OperationLogSheet } from '@panova/framework/mechanisms/operation-log'
+import { OptionSelect } from '@panova/ui/components/ui-ext/select'
 import { Button } from '@panova/ui/components/ui/button'
 import {
   Card,
@@ -26,13 +27,12 @@ import {
   ContextMenuSeparator,
 } from '@panova/ui/components/ui/context-menu'
 import { Label } from '@panova/ui/components/ui/label'
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@panova/ui/components/ui/select'
 import { Slider } from '@panova/ui/components/ui/slider'
 import { Switch } from '@panova/ui/components/ui/switch'
 import { Tabs, TabsList, TabsTrigger } from '@panova/ui/components/ui/tabs'
 import { cn } from '@panova/ui/lib/cn'
 import { BADGE_BASE_CLASS } from '@panova/ui/lib/tone'
-import { proxyRefs } from 'vue'
+import { computed, proxyRefs } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePlaygroundTable } from '../composables/usePlaygroundTable'
 import operationLog from '../operation-log'
@@ -54,6 +54,12 @@ const { t } = useI18n()
 
 /** 将演示状态中的 ref 解包，模板通过 ctx 直接读取属性和调用方法 */
 const ctx = proxyRefs(usePlaygroundTable())
+
+/** 页大小选择和表格分页共用同一组选项 */
+const pageSizes = computed(() => pageSizeOptions.map(value => ({
+  value,
+  label: t('dataTable.pageSize', { size: value }),
+})))
 </script>
 
 <template>
@@ -116,44 +122,25 @@ const ctx = proxyRefs(usePlaygroundTable())
             <div class="grid gap-tight sm:grid-cols-2 xl:grid-cols-1">
               <div class="col gap-tight">
                 <Label class="text-xs leading-normal text-muted-foreground">{{ t('page.playground.table.groupBy') }}</Label>
-                <Select v-model="ctx.groupBy">
-                  <SelectTrigger size="sm" class="w-full">
-                    <SelectValue :placeholder="t('fields.selectPlaceholder', { label: t('page.playground.table.groupBy') })" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup class="option-list">
-                      <SelectItem
-                        v-for="option in groupByOptions"
-                        :key="option.value"
-                        :value="option.value"
-                        class="select-option-state"
-                      >
-                        {{ option.label }}
-                      </SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                <OptionSelect
+                  :model-value="ctx.groupBy"
+                  :aria-label="t('page.playground.table.groupBy')"
+                  :options="groupByOptions"
+                  search-mode="none"
+                  @update:model-value="value => ctx.groupBy = value || ctx.groupBy"
+                />
               </div>
 
               <div class="col gap-tight">
                 <Label class="text-xs leading-normal text-muted-foreground">{{ t('page.playground.table.pageSize') }}</Label>
-                <Select v-model="ctx.pageSize">
-                  <SelectTrigger size="sm" class="w-full" :disabled="!ctx.isPagination">
-                    <SelectValue :placeholder="t('fields.selectPlaceholder', { label: t('page.playground.table.pageSize') })" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup class="option-list">
-                      <SelectItem
-                        v-for="option in pageSizeOptions"
-                        :key="option"
-                        :value="option"
-                        class="select-option-state"
-                      >
-                        {{ option }} / 页
-                      </SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                <OptionSelect
+                  :model-value="ctx.pageSize"
+                  :aria-label="t('page.playground.table.pageSize')"
+                  :options="pageSizes"
+                  :disabled="!ctx.isPagination"
+                  search-mode="none"
+                  @update:model-value="value => ctx.pageSize = value || ctx.pageSize"
+                />
               </div>
             </div>
 

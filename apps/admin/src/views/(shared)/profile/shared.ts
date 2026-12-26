@@ -3,7 +3,7 @@ import type { AuthDeptSummary, AuthUserProfileResult, ContactIdentityType, Curre
 import { IDENTITY_STATUS, IDENTITY_TYPE, isEnabled, isLoginSessionActive, LOGIN_DEVICE, OAUTH_IDENTITY_TYPES, USER_GENDER, WORKSPACE_TYPE } from '@panova/framework/enums'
 import { fromNow } from '@panova/framework/lib/dayjs'
 import { findPrimary } from '@panova/framework/lib/form'
-import { EMPTY_VALUE_PLACEHOLDER, joinDisplayParts } from '@panova/utils/display'
+import { EMPTY_VALUE_PLACEHOLDER, formatIpRegion, joinDisplayParts } from '@panova/utils/display'
 import { getKeys } from '@panova/utils/object'
 import { isOneOf } from '@panova/utils/value'
 import { z } from 'zod'
@@ -483,20 +483,6 @@ export function formatProfileSessionTitle(
 export const PROFILE_SESSION_SKELETON_COUNT = 3
 
 /**
- * 整理 IP 归属地文本，去掉竖线分隔符以便展示
- *
- * @param region 后端返回的原始归属地（如“中国|浙江|杭州|电信”）
- * @returns 空格分隔的归属地文案；缺失时为空字符串
- */
-export function formatProfileSessionRegion(region: Nullish<string>): string {
-  const normalized = region?.trim() ?? ''
-
-  return normalized.length > 0
-    ? normalized.split('|').filter(Boolean).join(' ')
-    : ''
-}
-
-/**
  * 生成设备活跃时间、IP 与归属地的副标题，相对时间随界面语言切换
  *
  * @param session 登录会话，用到 IP、归属地、活跃时间和状态
@@ -515,7 +501,7 @@ export function formatProfileSessionMeta(
 
   const ip = session.clientIp?.trim() ?? ''
 
-  const region = formatProfileSessionRegion(session.clientRegion)
+  const region = formatIpRegion(session.clientRegion)
 
   if (isLoginSessionActive(session.status)) {
     const activeLabel = `${t('page.profile.lastActiveLabel')} ${relative}`

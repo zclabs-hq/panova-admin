@@ -3,9 +3,10 @@ import type { AcceptableValue } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import type { SelectOption } from '../select'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@panova/ui/components/ui/select'
+import { INPUT_GROUP_LABEL_KEY, useInputGroupLabel } from '@panova/ui/composables/useInputGroupLabel'
 import { cn } from '@panova/ui/lib/cn'
 import { isPresent } from '@panova/utils/value'
-import { computed } from 'vue'
+import { computed, inject, watchSyncEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ClearableControl } from '../clearable'
 
@@ -43,8 +44,13 @@ type ModelValue = Nullish<OptionValue | ''>
 
 const { t } = useI18n()
 
+/** 左侧按钮说明操作，选中项的名称留给右侧输入框 */
+const groupLabel = useInputGroupLabel(() => props.variant === 'field'
+  ? t('advancedFilter.selectField')
+  : undefined)
+
 /** 调用方未提供占位文字时使用通用选择提示 */
-const effectivePlaceholder = computed(() => props.placeholder ?? t('common.select'))
+const effectivePlaceholder = computed(() => props.placeholder ?? t('fields.selectPrompt'))
 
 /** 根据布局角色设置宽度类；必须落在真正参与 InputGroup flex 的那一层 */
 const variantClass = computed(() => (props.variant === 'field'
@@ -66,15 +72,28 @@ const currentKey = computed(() => isPresent(props.modelValue)
   ? optionKey(props.modelValue)
   : undefined)
 
-/** 当前选项的文案，未选择或找不到选项时为空 */
+/** 选中项的文案，同时供左侧字段选择器和右侧输入框使用 */
 const currentLabel = computed(() => {
   const key = currentKey.value
 
-  if (!key)
-    return ''
-
-  return props.options.find(option => optionKey(option.value) === key)?.label ?? ''
+  return key === undefined
+    ? undefined
+    : props.options.find(option => optionKey(option.value) === key)?.label
 })
+
+/** 只有左侧字段选择器向同组控件提供名称，普通筛选项不参与 */
+const group = inject(INPUT_GROUP_LABEL_KEY, undefined)
+
+if (group) {
+  watchSyncEffect((onCleanup) => {
+    if (props.variant !== 'field')
+      return
+    group.fieldLabel.value = currentLabel.value
+    onCleanup(() => {
+      group.fieldLabel.value = undefined
+    })
+  })
+}
 
 /** 有实际选中值且未禁用时才显示清除按钮 */
 const showClear = computed(() => {
@@ -112,6 +131,7 @@ function handleUpdate(value: AcceptableValue) {
       >
         <SelectTrigger
           v-bind="$attrs"
+          :aria-label="groupLabel"
           data-group-focus
           size="sm"
           class="h-control w-full min-w-0 rounded-none border-0 bg-transparent px-tight outline-none hover:bg-transparent focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent"

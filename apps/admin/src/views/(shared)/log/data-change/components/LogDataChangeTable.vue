@@ -45,6 +45,7 @@ const table = computed(() => props.ctx.table)
       />
     </template>
     <DataTableTable
+      fill-column="traceId"
       :table="table.table"
       :loading="table.loading.value"
       @refresh="table.refresh"

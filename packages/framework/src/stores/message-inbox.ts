@@ -97,6 +97,9 @@ export const useMessageInboxStore = defineStore('message-inbox', () => {
   /** 连接已建立且仍在读取，断开、超限或未登录时为 false */
   const connected = shallowRef(false)
 
+  /** 只有服务端明确拒绝超额连接时，才提供手动重连入口 */
+  const connectionLimited = shallowRef(false)
+
   /** 连接断开后重新连上的通知，本次 start 的首次连接不通知 */
   const reconnected = createEventHook<void>()
 
@@ -276,6 +279,8 @@ export const useMessageInboxStore = defineStore('message-inbox', () => {
     // 1. 读取服务端提示，首次连接跳过重复查询，重连成功后补查
     try {
       reason = await fetchMessageInboxStream((name, data) => {
+        if (controller !== current || current.signal.aborted)
+          return
         if (name === TASK_EVENT) {
           void taskChanged.trigger(data)
           return
@@ -298,19 +303,15 @@ export const useMessageInboxStore = defineStore('message-inbox', () => {
     catch {
       reason = 'failed'
     }
-    // 已被替换的连接结束时，新连接可能已经建立，不能改动状态
-    if (controller === current) {
-      connected.value = false
-    }
-
-    // 2. 检查连接结束原因，已取消或被替换的连接不再重连
-    // 首次连接没建立成功时，下一次连接的提示仍需触发补查
-    skipConnectSignal = false
+    // 2. 已取消或被替换的连接不能修改新连接的状态
     if (current.signal.aborted || controller !== current) {
       return
     }
+    connected.value = false
+    skipConnectSignal = false
     if (reason === 'limited') {
-      // 超限只停止重连，保留概况轮询；刷新页面或切换身份后再尝试
+      // 保留定时补查，等用户释放名额后主动重连
+      connectionLimited.value = true
       return
     }
     if (reason === 'unauthorized') {
@@ -325,6 +326,15 @@ export const useMessageInboxStore = defineStore('message-inbox', () => {
       }
     }, retryDelay)
     retryDelay = Math.min(retryDelay * 2, RETRY_MAX_MS)
+  }
+
+  /** 只重试被限额拒绝的连接，保留未读数和补查状态 */
+  function retryConnection() {
+    if (!controller || !connectionLimited.value)
+      return
+
+    connectionLimited.value = false
+    void connect(controller)
   }
 
   /** 按当前登录身份建立连接，已有连接先关闭 */
@@ -359,6 +369,7 @@ export const useMessageInboxStore = defineStore('message-inbox', () => {
     // 3. 清空当前身份的未读数、待办数、任务数、弹窗和横幅，还没返回的概况作废
     summaryGuard.invalidate()
     connected.value = false
+    connectionLimited.value = false
     counts.value = emptyCounts()
     todoCount.value = 0
     activeTaskCount.value = 0
@@ -383,6 +394,8 @@ export const useMessageInboxStore = defineStore('message-inbox', () => {
     todoCount,
     activeTaskCount,
     connected,
+    connectionLimited,
+    retryConnection,
     messageRevision,
     todoRevision,
     announcementRevision,

@@ -9,7 +9,7 @@ import { formatCompactDateTime } from '@panova/framework/lib/dayjs'
 import { NoticeBar } from '@panova/ui/components/ui-ext/notice-bar'
 import { cn } from '@panova/ui/lib/cn'
 import { BADGE_BASE_CLASS } from '@panova/ui/lib/tone'
-import { toDisplayText } from '@panova/utils/display'
+import { formatIpRegion, toDisplayText } from '@panova/utils/display'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useWorkspaceDashboardOverview } from '../composables/useWorkspaceDashboardOverview'
@@ -90,7 +90,7 @@ const passwordSecurity = computed(() => overviewQuery.data.value?.passwordSecuri
             <span class="truncate text-sm font-medium">
               {{ toDisplayText(record.clientIp) }}
               <span v-if="record.clientRegion" class="text-caption-muted">
-                ({{ record.clientRegion }})
+                ({{ formatIpRegion(record.clientRegion) }})
               </span>
             </span>
             <span class="truncate text-caption-muted">

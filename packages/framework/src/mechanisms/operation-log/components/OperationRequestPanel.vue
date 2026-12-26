@@ -10,7 +10,7 @@ import { Button } from '@panova/ui/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@panova/ui/components/ui/collapsible'
 import { cn } from '@panova/ui/lib/cn'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
-import { EMPTY_VALUE_PLACEHOLDER, toDisplayText } from '@panova/utils/display'
+import { EMPTY_VALUE_PLACEHOLDER, formatIpRegion, toDisplayText } from '@panova/utils/display'
 import { isPresent } from '@panova/utils/value'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -73,7 +73,7 @@ const rows = computed(() => {
     {
       key: 'region',
       label: t('page.operationLog.request.region'),
-      value: toDisplayText(value.clientRegion),
+      value: toDisplayText(formatIpRegion(value.clientRegion)),
     },
   ]
 

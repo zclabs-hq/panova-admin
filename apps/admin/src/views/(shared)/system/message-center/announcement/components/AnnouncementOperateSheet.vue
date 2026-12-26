@@ -11,13 +11,12 @@ import { ReceiverRuleList } from '@panova/framework/mechanisms/receiver-rule'
 import { useAuthStore } from '@panova/framework/stores/auth'
 import { RichTextEditor } from '@panova/rich-text'
 import { ActionIconButton } from '@panova/ui/components/ui-ext/action-icon-button'
-import { TextInput } from '@panova/ui/components/ui-ext/input'
+import { Textarea, TextInput } from '@panova/ui/components/ui-ext/input'
 import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { NoticeBar } from '@panova/ui/components/ui-ext/notice-bar'
 import { OptionSelect } from '@panova/ui/components/ui-ext/select'
 import { Button } from '@panova/ui/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@panova/ui/components/ui/collapsible'
-import { Textarea } from '@panova/ui/components/ui/textarea'
 import { toast } from '@panova/ui/lib/toast'
 import { isEnumValue } from '@panova/utils/value'
 import { revalidateLogic, useForm } from '@tanstack/vue-form'
@@ -282,7 +281,6 @@ function handleSubmit(action: AnnouncementSaveAction) {
                   v-bind="control"
                   :model-value="field.state.value"
                   :maxlength="ANNOUNCEMENT_TITLE_MAX"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('page.system.announcement.field.title') })"
                   @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                   @blur="field.handleBlur"
                 />

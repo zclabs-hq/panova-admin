@@ -138,7 +138,6 @@ const title = computed(() =>
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.label') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -158,7 +157,6 @@ const title = computed(() =>
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.value') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />

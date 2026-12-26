@@ -2,8 +2,7 @@
 import type { UseDictReturn } from '@panova/framework/composables/useDict'
 import type { UseSalesOrderPageReturn } from '../composables/useSalesOrderPage'
 import { DataTableFilter } from '@panova/framework/components/data-table'
-import { InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { toInputString } from '@panova/utils/value'
 import { useI18n } from 'vue-i18n'
 
@@ -63,22 +62,17 @@ async function handleReset() {
     @search="handleSearch"
     @reset="handleReset"
   >
-    <InputGroup class="xl:col-span-3">
-      <InputGroupLabel>{{ t('fields.billNo') }}</InputGroupLabel>
+    <InputGroup :label="t('fields.billNo')">
       <InputGroupTextInput
         :model-value="toInputString(searchParams.billNo)"
-        :placeholder="t('fields.inputPlaceholder', { label: t('fields.billNo') })"
         @update:model-value="(value) => handleBillNoChange(toInputString(value))"
         @enter="handleSearch"
       />
     </InputGroup>
-    <InputGroup v-if="!props.hideBillType">
-      <InputGroupLabel>{{ t('fields.billType') }}</InputGroupLabel>
+    <InputGroup v-if="!props.hideBillType" :label="t('fields.billType')">
       <InputGroupSelect
-        :aria-label="t('fields.billType')"
         :model-value="searchParams.billType"
         :options="props.billTypeDict.options.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('fields.billType') })"
         @update:model-value="handleBillTypeChange"
       />
     </InputGroup>

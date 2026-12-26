@@ -55,7 +55,7 @@ const keyword = props.ctx.table.bindSearchField('keyword')
         v-model:search="keyword"
         :table="table.table"
         :loading="loading"
-        :search-placeholder="t('fields.inputPlaceholder', { label: t('page.system.loginSession.keyword') })"
+        :search-label="t('page.system.loginSession.keyword')"
         @search="table.search"
         @refresh="table.refresh"
       >

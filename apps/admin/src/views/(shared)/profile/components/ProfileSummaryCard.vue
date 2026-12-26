@@ -109,7 +109,7 @@ const todos = computed(() => props.ctx.pendingContacts.value.map(item => ({
           </p>
         </div>
         <Avatar class="absolute top-13 left-base size-14 rounded-xl border-2 border-background bg-primary">
-          <AvatarImage :src="props.ctx.user.value?.avatar ?? ''" :alt="name" />
+          <AvatarImage v-if="props.ctx.user.value?.avatar?.trim()" :src="props.ctx.user.value.avatar" :alt="name" />
           <AvatarFallback class="rounded-xl bg-primary text-xl font-semibold text-primary-foreground">
             {{ avatarFallback }}
           </AvatarFallback>

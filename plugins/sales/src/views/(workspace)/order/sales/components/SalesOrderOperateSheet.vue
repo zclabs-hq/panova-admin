@@ -228,7 +228,6 @@ const title = computed(() =>
                   v-bind="control"
                   :model-value="field.state.value"
                   :disabled="isReadOnly('remark')"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.remark') })"
                   @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                 />
               </FormField>

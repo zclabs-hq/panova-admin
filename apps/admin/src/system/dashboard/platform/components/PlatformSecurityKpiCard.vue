@@ -21,6 +21,8 @@ const overviewQuery = usePlatformDashboardOverview()
 const stats = computed(() => {
   const overview = overviewQuery.data.value
 
+  const failures = overview?.todayLoginFailureCount ?? 0
+
   return [
     {
       key: 'sessions',
@@ -31,7 +33,12 @@ const stats = computed(() => {
       key: 'logins',
       label: t('page.platformDashboard.todayLogins'),
       value: (overview?.todayLoginCount ?? 0).toLocaleString(),
-      hint: t('page.platformDashboard.todayLoginFailures', { count: overview?.todayLoginFailureCount ?? 0 }),
+      warning: failures > 0
+        ? {
+            value: failures.toLocaleString(),
+            label: t('page.platformDashboard.todayLoginFailures', { count: failures }),
+          }
+        : undefined,
     },
     {
       key: 'apis',

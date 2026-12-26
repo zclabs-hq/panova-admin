@@ -4,8 +4,6 @@ import type { FormDialogWidth } from '../composables/useFormOverlay'
 import { X } from '@lucide/vue'
 import { provideContentReady } from '@panova/framework/components/feedback'
 import { ActionIconButton } from '@panova/ui/components/ui-ext/action-icon-button'
-import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
-import { Button } from '@panova/ui/components/ui/button'
 import {
   Dialog,
   DialogClose,
@@ -15,7 +13,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@panova/ui/components/ui/dialog'
+} from '@panova/ui/components/ui-ext/dialog'
+import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
+import { Button } from '@panova/ui/components/ui/button'
 import { cn } from '@panova/ui/lib/cn'
 import { computed, toRef } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -146,7 +146,7 @@ const { ready } = provideContentReady(toRef(props, 'open'))
             <DialogTitle class="text-lg leading-snug">
               {{ props.title }}
             </DialogTitle>
-            <DialogDescription :class="props.description.length === 0 && !$slots.description ? 'sr-only' : ''">
+            <DialogDescription :class="!description && !$slots.description ? 'sr-only' : ''">
               <slot name="description">
                 {{ description }}
               </slot>

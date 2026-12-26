@@ -33,7 +33,7 @@ const tip = computed(() => {
 <template>
   <Tooltip>
     <TooltipTrigger as-child>
-      <SidebarTrigger :data-tour="isMobile ? TOUR_ANCHOR.MOBILE_MENU : undefined" class="size-control" />
+      <SidebarTrigger :aria-label="tip" :data-tour="isMobile ? TOUR_ANCHOR.MOBILE_MENU : undefined" class="size-control" />
     </TooltipTrigger>
     <TooltipContent :side="props.tooltipSide">
       {{ tip }}

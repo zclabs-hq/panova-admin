@@ -108,7 +108,6 @@ const openModel = computed({
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.departmentName') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                   @blur="field.handleBlur"
                 />
@@ -122,7 +121,6 @@ const openModel = computed({
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.departmentCode') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                   @blur="field.handleBlur"
                 />

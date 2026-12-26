@@ -174,7 +174,7 @@ function updateEntry(index: number, patch: Partial<DictExtraEntry>) {
           v-if="entry.key.trim() === 'color'"
           :model-value="entry.value"
           :options="toneOptionsList[index]"
-          :placeholder="t('fields.selectPlaceholder', { label: t('page.system.dict.extraField.color') })"
+          :aria-label="t('page.system.dict.extraField.color')"
           :disabled="disabled"
           @update:model-value="(v) => updateEntry(index, { value: v == null ? '' : String(v) })"
         >

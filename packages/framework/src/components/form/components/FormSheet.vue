@@ -142,13 +142,11 @@ watch(() => props.open, (open) => {
   <Sheet :open="openModel" @update:open="handleOpenChange">
     <SheetContent
       :class="cn(
-        'col gap-0 p-0',
-        $slots['header-actions'] ? '[&>button.absolute.top-4.right-4]:hidden' : 'dialog-close-trigger',
+        'col gap-0 p-0 [&>button.absolute.top-4.right-4]:hidden',
         widthClass,
       )"
     >
-      <!-- 有标题栏操作时，关闭按钮放进同一行 -->
-      <SheetHeader :class="cn(OVERLAY_HEADER_CLASS, !$slots['header-actions'] && 'pr-12')">
+      <SheetHeader :class="OVERLAY_HEADER_CLASS">
         <div :class="props.inlineDescription ? 'row min-w-0 flex-wrap gap-x-base gap-y-tight' : 'flex items-start justify-between gap-base'">
           <div :class="props.inlineDescription ? 'row min-w-0 flex-auto flex-wrap gap-x-base gap-y-tight' : 'col min-w-0 flex-1 gap-tight'">
             <SheetTitle
@@ -161,12 +159,11 @@ watch(() => props.open, (open) => {
               <!-- 标题旁的补充标记，例如来源徽标 -->
               <slot name="after-title" />
             </SheetTitle>
-            <SheetDescription :class="cn(props.inlineDescription && 'min-w-0 break-words', props.description.length === 0 && 'sr-only')">
+            <SheetDescription :class="cn(props.inlineDescription && 'min-w-0 break-words', !description && 'sr-only')">
               {{ description }}
             </SheetDescription>
           </div>
           <div
-            v-if="$slots['header-actions']"
             :class="props.inlineDescription ? 'ml-auto row shrink-0 gap-1' : 'row-inline shrink-0 gap-1'"
           >
             <slot name="header-actions" />

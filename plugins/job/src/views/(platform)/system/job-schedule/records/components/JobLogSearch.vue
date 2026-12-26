@@ -4,8 +4,7 @@ import type { UseJobLogPageReturn } from '../composables/useJobLogPage'
 import { DataTableFilter } from '@panova/framework/components/data-table'
 import { FormDateRangePicker } from '@panova/framework/components/form'
 import { useDict } from '@panova/framework/composables/useDict'
-import { InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { useI18n } from 'vue-i18n'
 import { JOB_DICT_TYPE } from '#/enums'
 
@@ -39,47 +38,35 @@ function updateDraft(patch: JobLogSearchParams) {
 
 <template>
   <DataTableFilter @search="props.ctx.handleSearch" @reset="props.ctx.handleReset">
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.job.executor') }}</InputGroupLabel>
+    <InputGroup :label="t('page.job.executor')">
       <InputGroupSelect
         :model-value="searchParams.jobGroup"
         :options="props.ctx.scope.options.value"
         :clearable="false"
         :disabled="props.ctx.scope.loading.value || !props.ctx.scope.canQuery.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.job.executor') })"
-        :aria-label="t('page.job.executor')"
         @update:model-value="value => updateDraft({ jobGroup: Number(value) })"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.job.task') }}</InputGroupLabel>
+    <InputGroup :label="t('page.job.task')">
       <InputGroupTextInput
         :model-value="searchParams.jobId ?? ''"
         type="number"
-        :aria-label="t('page.job.task')"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.job.task') })"
         @update:model-value="value => updateDraft({ jobId: value ? Number(value) : undefined })"
         @enter="props.ctx.handleSearch"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('common.status') }}</InputGroupLabel>
+    <InputGroup :label="t('common.status')">
       <InputGroupSelect
         :model-value="searchParams.logStatus"
         :options="logStatusDict.options.value"
-        :aria-label="t('common.status')"
-        :placeholder="t('fields.selectPlaceholder', { label: t('common.status') })"
         @update:model-value="value => updateDraft({ logStatus: value ? Number(value) : undefined })"
       />
     </InputGroup>
-    <InputGroup class="xl:col-span-3">
-      <InputGroupLabel>{{ t('page.job.triggerTime') }}</InputGroupLabel>
+    <InputGroup :label="t('page.job.triggerTime')" class="xl:col-span-3">
       <FormDateRangePicker
         :model-value="props.ctx.timeRange.value"
         value-kind="DATETIME"
         variant="group"
-        :aria-label="t('page.job.triggerTime')"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.job.triggerTime') })"
         @update:model-value="props.ctx.setTimeRange"
       />
     </InputGroup>

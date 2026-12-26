@@ -11,7 +11,7 @@ import {
   ChartTooltipContent,
   componentToString,
 } from '@panova/ui/components/ui/chart'
-import { createTickFormatter, formatCompact, indexAccessor } from '@panova/ui/lib/chart'
+import { createTickFormatter, formatCompact, indexAccessor, useDashboardChartDuration } from '@panova/ui/lib/chart'
 import { VisArea, VisAxis, VisLine, VisXYContainer } from '@unovis/vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -24,6 +24,9 @@ defineOptions({ name: 'PlatformApiTrendCard' })
 defineProps<DashboardWidgetProps>()
 
 const { t } = useI18n()
+
+/** 图表过渡时长，单位为毫秒 */
+const chartDuration = useDashboardChartDuration()
 
 /** 共享平台概览查询 */
 const overviewQuery = usePlatformDashboardOverview()
@@ -79,7 +82,7 @@ const formatDateTick = createTickFormatter(() => points.value, point => point.da
       role="img"
       :aria-label="t('page.platformDashboard.widgetApiTrendTitle')"
     >
-      <VisXYContainer :data="points" :margin="{ left: 8, right: 16 }">
+      <VisXYContainer :duration="chartDuration" :data="points" :margin="{ left: 8, right: 16 }">
         <VisArea
           :x="indexAccessor"
           :y="seriesValues"

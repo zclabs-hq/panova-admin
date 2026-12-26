@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import type { Ref } from 'vue'
 import { TriangleExclamationPoint } from '@lucide/vue'
-import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
-import { Button } from '@panova/ui/components/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -10,7 +8,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@panova/ui/components/ui/dialog'
+} from '@panova/ui/components/ui-ext/dialog'
+import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
+import { Button } from '@panova/ui/components/ui/button'
 import { cn } from '@panova/ui/lib/cn'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { computed } from 'vue'

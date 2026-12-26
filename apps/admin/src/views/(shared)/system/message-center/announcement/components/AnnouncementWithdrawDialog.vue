@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { UseAnnouncementWithdrawReturn } from '../composables/useAnnouncementWithdraw'
 import { FormDialog, FormField } from '@panova/framework/components/form'
-import { Textarea } from '@panova/ui/components/ui/textarea'
+import { Textarea } from '@panova/ui/components/ui-ext/input'
 import { useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { WITHDRAW_REASON_MAX } from '../composables/useAnnouncementWithdraw'

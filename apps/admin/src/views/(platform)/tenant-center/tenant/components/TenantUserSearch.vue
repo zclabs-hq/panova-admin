@@ -3,8 +3,7 @@ import type { UseTenantUserTabReturn } from '../composables/useTenantUserTab'
 import type { TenantUserSearchField } from '../table/tenant-user-field-search'
 import { DataTableFilter } from '@panova/framework/components/data-table'
 import { toStatusSearchValue } from '@panova/framework/lib/form'
-import { InputGroupDivider, InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupDivider, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { toTenantUserFieldQuery } from '../table/tenant-user-field-search'
@@ -27,14 +26,6 @@ const { searchParams } = props.ctx.table
 /** 字段选择和值输入的页面状态 */
 const { searchField, searchValue } = props.ctx
 
-/** 搜索字段对应的显示名称 */
-const fieldLabelMap = {
-  account: 'fields.account',
-  nickname: 'fields.nickname',
-  realName: 'fields.realName',
-  phone: 'fields.phone',
-} satisfies Record<TenantUserSearchField, string>
-
 /** 根据当前语言生成租户成员可搜索字段的下拉选项 */
 const fieldOptions = computed((): { value: TenantUserSearchField, label: string }[] => [
   {
@@ -54,13 +45,6 @@ const fieldOptions = computed((): { value: TenantUserSearchField, label: string 
     label: t('fields.phone'),
   },
 ])
-
-/** 根据当前搜索字段生成关键词输入框提示 */
-const placeholder = computed(() =>
-  t('fields.inputPlaceholder', {
-    label: t(fieldLabelMap[searchField.value]),
-  }),
-)
 
 /**
  * 更新租户成员的启用状态筛选条件
@@ -102,11 +86,10 @@ async function handleReset() {
     @reset="handleReset"
   >
     <!-- 字段搜索：左侧选择字段，右侧输入关键词 -->
-    <InputGroup class="xl:col-span-4">
+    <InputGroup>
       <InputGroupSelect
         v-model="searchField"
         variant="field"
-        :aria-label="t('advancedFilter.selectField')"
         :options="fieldOptions"
         :clearable="false"
       />
@@ -114,17 +97,13 @@ async function handleReset() {
       <InputGroupTextInput
         v-model="searchValue"
         input-class="pl-tight"
-        :placeholder="placeholder"
         @enter="handleSearch"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('common.status') }}</InputGroupLabel>
+    <InputGroup :label="t('common.status')">
       <InputGroupSelect
-        :aria-label="t('common.status')"
         :model-value="searchParams.status"
         :options="props.ctx.statusDict.options.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('common.status') })"
         @update:model-value="handleStatusChange"
       />
     </InputGroup>

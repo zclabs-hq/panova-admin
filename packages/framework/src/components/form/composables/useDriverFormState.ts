@@ -1,7 +1,6 @@
 import type { DriverConfigField } from '@panova/framework/lib/form'
 import { createDriverConfig } from '@panova/framework/lib/form'
 import { computed, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
 
 /** 驱动字段约束 */
 export interface DriverFormField extends DriverConfigField {
@@ -38,8 +37,6 @@ export interface UseDriverFormStateOptions<
   clearedSecrets: () => readonly string[]
   /** 已保存记录包含的密钥字段键 */
   savedSecretKeys: () => readonly string[]
-  /** 获取驱动字段的展示名称 */
-  fieldLabel: (provider: string, field: NoInfer<TField>) => string
   /** 更新选中的驱动标识 */
   setProvider: (provider: string) => void
   /** 更新整组驱动配置项 */
@@ -60,8 +57,6 @@ export function useDriverFormState<
   TField extends DriverFormField,
   TDriver extends DriverFormDescriptor<TField>,
 >(options: UseDriverFormStateOptions<TField, TDriver>) {
-  const { t } = useI18n()
-
   /** 抽屉开关双向绑定 */
   const sheetOpen = computed({
     get: options.open,
@@ -147,21 +142,6 @@ export function useDriverFormState<
   }
 
   /**
-   * 生成配置项输入占位提示
-   *
-   * @param field 配置项
-   * @returns 占位文案
-   */
-  function fieldPlaceholder(field: TField): string {
-    if (keepsSecret(field)) {
-      return t('fields.secretKept')
-    }
-    return t('fields.inputPlaceholder', {
-      label: options.fieldLabel(options.provider(), field),
-    })
-  }
-
-  /**
    * 勾选或取消清除已保存的可选密钥；勾选时清空已输入的新值，否则后端按新值保存
    *
    * @param key 密钥配置键
@@ -184,7 +164,6 @@ export function useDriverFormState<
     driverFields,
     keepsSecret,
     canClearSecret,
-    fieldPlaceholder,
     handleProviderChange,
     handleClearSecret,
   }

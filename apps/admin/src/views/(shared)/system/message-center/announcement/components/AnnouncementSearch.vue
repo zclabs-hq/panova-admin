@@ -4,8 +4,7 @@ import type { UseAnnouncementPageReturn } from '../composables/useAnnouncementPa
 import { DataTableFilter } from '@panova/framework/components/data-table'
 import { useDict } from '@panova/framework/composables/useDict'
 import { ANNOUNCEMENT_STATUS, DICT_TYPE } from '@panova/framework/enums'
-import { InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { isEnumValue } from '@panova/utils/value'
 import { useI18n } from 'vue-i18n'
 
@@ -91,41 +90,31 @@ async function handleReset() {
 
 <template>
   <DataTableFilter @search="handleSearch" @reset="handleReset">
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.system.announcement.column.title') }}</InputGroupLabel>
+    <InputGroup :label="t('page.system.announcement.column.title')">
       <InputGroupTextInput
         :model-value="searchParams.title ?? ''"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.system.announcement.column.title') })"
         @update:model-value="(v) => handleTextChange('title', String(v ?? ''))"
         @enter="handleSearch"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.system.announcement.column.no') }}</InputGroupLabel>
+    <InputGroup :label="t('page.system.announcement.column.no')">
       <InputGroupTextInput
         :model-value="searchParams.announcementNo ?? ''"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.system.announcement.column.no') })"
         @update:model-value="(v) => handleTextChange('announcementNo', String(v ?? ''))"
         @enter="handleSearch"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.system.announcement.column.section') }}</InputGroupLabel>
+    <InputGroup :label="t('page.system.announcement.column.section')">
       <InputGroupSelect
-        :aria-label="t('page.system.announcement.column.section')"
         :model-value="searchParams.sectionCode"
         :options="sections.options.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.system.announcement.column.section') })"
         @update:model-value="handleSectionChange"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('common.status') }}</InputGroupLabel>
+    <InputGroup :label="t('common.status')">
       <InputGroupSelect
-        :aria-label="t('common.status')"
         :model-value="searchParams.status"
         :options="props.ctx.statusOptions.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('common.status') })"
         @update:model-value="handleStatusChange"
       />
     </InputGroup>

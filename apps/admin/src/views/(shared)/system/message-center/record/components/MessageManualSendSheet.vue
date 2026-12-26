@@ -160,7 +160,6 @@ function updateParam(params: ManualSmsParam[], index: number, patch: Partial<Man
                   v-bind="control"
                   :model-value="field.state.value"
                   :maxlength="MANUAL_TITLE_MAX"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('page.system.messageRecord.manual.field.title') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -279,7 +278,6 @@ function updateParam(params: ManualSmsParam[], index: number, patch: Partial<Man
                       v-bind="control"
                       :model-value="field.state.value"
                       :maxlength="SMS_PROVIDER_FIELD_MAX"
-                      :placeholder="t('fields.inputPlaceholder', { label: t('page.system.messageTemplate.field.signName') })"
                       @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                       @blur="field.handleBlur"
                     />

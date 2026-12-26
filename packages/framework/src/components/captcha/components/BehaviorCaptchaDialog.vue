@@ -9,7 +9,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@panova/ui/components/ui/dialog'
+} from '@panova/ui/components/ui-ext/dialog'
 import { toast } from '@panova/ui/lib/toast'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { useMediaQuery } from '@vueuse/core'

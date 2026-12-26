@@ -10,9 +10,8 @@ import { DICT_TYPE } from '@panova/framework/enums'
 import { fieldErrors, focusFirstInvalidField, toDynamicSchema } from '@panova/framework/lib/form'
 import { ReceiverRuleList } from '@panova/framework/mechanisms/receiver-rule'
 import { useAuthStore } from '@panova/framework/stores/auth'
-import { TextInput } from '@panova/ui/components/ui-ext/input'
+import { Textarea, TextInput } from '@panova/ui/components/ui-ext/input'
 import { Button } from '@panova/ui/components/ui/button'
-import { Textarea } from '@panova/ui/components/ui/textarea'
 import { BADGE_BASE_CLASS } from '@panova/ui/lib/tone'
 import { revalidateLogic, useForm } from '@tanstack/vue-form'
 import { computed, useId, watch } from 'vue'
@@ -172,7 +171,6 @@ const description = computed(() => t('page.system.messageScene.sheetDescription'
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('page.system.messageScene.form.name') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />

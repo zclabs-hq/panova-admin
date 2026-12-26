@@ -17,6 +17,7 @@ import { Button } from '@panova/ui/components/ui/button'
 import { DropdownMenuItem } from '@panova/ui/components/ui/dropdown-menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@panova/ui/components/ui/popover'
 import { Separator } from '@panova/ui/components/ui/separator'
+import { useFieldPlaceholder } from '@panova/ui/composables/useFieldPlaceholder'
 import { cn } from '@panova/ui/lib/cn'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { computed, shallowRef } from 'vue'
@@ -64,7 +65,6 @@ const props = withDefaults(defineProps<{
 }>(), {
   modelValue: undefined,
   valueKind: 'DATE',
-  placeholder: '',
   disabled: false,
   clearable: true,
   variant: 'default',
@@ -137,6 +137,9 @@ const PRESET_LABEL_KEYS: Readonly<Record<LocalDateRangePreset, string>> = Object
 
 const { t } = useI18n()
 
+/** 起止日期均为空时显示的提示 */
+const placeholder = useFieldPlaceholder('select', props)
+
 /** 弹层开关；选快捷项、日期模式选齐日期或清除时关闭 */
 const { state: open, setFalse: closePicker, setValue: setPickerOpen } = useBoolean()
 
@@ -177,7 +180,7 @@ const showClear = computed(() => props.clearable && !props.disabled && hasValue.
 /** 触发器显示文本：外部可能只传了一端，另一端显示省略号 */
 const displayValue = computed(() => {
   if (!hasValue.value) {
-    return props.placeholder || t('advancedFilter.selectDateRange')
+    return placeholder.value
   }
   return `${startText.value || '…'} ${t('advancedFilter.rangeSeparator')} ${endText.value || '…'}`
 })

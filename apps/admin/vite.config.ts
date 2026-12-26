@@ -182,7 +182,13 @@ export default defineConfig(({ mode }) => {
               // `@floating-ui` 是 reka-ui 弹层定位依赖，tiptap 也会用到；归入 UI 包，避免首屏为它加载整个编辑器包
               { name: 'vendor-ui', test: /node_modules[\\/](reka-ui|@floating-ui)[\\/]/, priority: 30 },
               { name: 'vendor-i18n', test: /node_modules[\\/](vue-i18n|@intlify)[\\/]/, priority: 30 },
-              { name: 'lucide-icons', test: /node_modules[\\/]@lucide[\\/]vue[\\/]/, priority: 30 },
+              // 常用图标合并为一个共享包，其余图标留给登录后加载的 lucide-icons
+              {
+                name: 'lucide-base',
+                test: /node_modules[\\/]@lucide[\\/]vue[\\/]/,
+                minShareCount: 2,
+                priority: 30,
+              },
               // 富文本编辑器只在消息模板等编辑页使用，单独打包后其他页面不加载
               { name: 'vendor-editor', test: /node_modules[\\/](@tiptap|prosemirror-[\w-]+|orderedmap|rope-sequence|w3c-keyname|linkifyjs)[\\/]/, priority: 30 },
               // 水印库在开启水印后才按需加载，单独打包，避免并入下方的 `vendor` 包后随首屏加载
@@ -204,7 +210,7 @@ export default defineConfig(({ mode }) => {
               ...createSharedSourceGroups(),
 
               // 剩余的 `node_modules` 依赖统一打进 `vendor` 包
-              { name: 'vendor', test: /node_modules[\\/]/, priority: 1 },
+              { name: 'vendor', test: /^(?!.*[\\/]@lucide[\\/]vue[\\/]).*node_modules[\\/]/, priority: 1 },
             ],
           },
         },

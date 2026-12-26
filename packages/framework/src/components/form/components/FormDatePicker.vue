@@ -5,9 +5,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@panova/ui/components/ui/popover'
+import { useFieldPlaceholder } from '@panova/ui/composables/useFieldPlaceholder'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { formatCalendarDate, parseCalendarDate } from '../utils/date-value'
 import FormCalendar from './FormCalendar.vue'
 import FormPickerTrigger from './FormPickerTrigger.vue'
@@ -18,7 +18,6 @@ defineOptions({ name: 'FormDatePicker', inheritAttrs: false })
 /** 表单只传日期文本，组件内部负责日历值转换 */
 const props = withDefaults(defineProps<Props>(), {
   modelValue: '',
-  placeholder: '',
   disabled: false,
   variant: 'default',
 })
@@ -39,7 +38,8 @@ interface Props {
   variant?: 'default' | 'group'
 }
 
-const { t } = useI18n()
+/** 未选择日期时显示的提示 */
+const placeholder = useFieldPlaceholder('select', props)
 
 /** 控制日历弹层的打开状态 */
 const { state: open, setFalse: closePicker, setValue: setPickerOpen } = useBoolean()
@@ -51,9 +51,7 @@ const selectedDate = computed(() => parseCalendarDate(props.modelValue))
 const displayValue = computed(() =>
   selectedDate.value
     ? formatCalendarDate(selectedDate.value)
-    : (props.placeholder || t('fields.selectPlaceholder', {
-        label: t('fields.date'),
-      })),
+    : placeholder.value,
 )
 
 /**

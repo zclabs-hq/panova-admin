@@ -234,6 +234,12 @@ export function createSharedSourceGroups(): CodeSplittingGroup[] {
       test: createSourceTest('', FILE_VIEWER_SRC_PATTERN),
       priority: 9,
     },
+    // 预览组件也在附件目录下，不能被普通附件操作提前加载
+    {
+      name: 'app-file-viewer',
+      test: createSourceTest('components/business-file/components/FileContentPreview\\.vue'),
+      priority: 10,
+    },
     // 验证码只有登录页用，附件和偏好设置只在业务页、个人中心和设置页用；单独成组后不再随外壳公共包进入首屏
     {
       name: 'app-captcha',

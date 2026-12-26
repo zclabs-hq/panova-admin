@@ -120,12 +120,10 @@ function accountUnavailable(channel: MESSAGE_CHANNEL): boolean {
  * @param channel 渠道
  * @returns 占位文字
  */
-function accountPlaceholder(channel: MESSAGE_CHANNEL): string {
-  if (channel === MESSAGE_CHANNEL.SMS) {
-    return t('fields.selectPlaceholder', {
-      label: t('page.system.messageScene.channelForm.account'),
-    })
-  }
+function accountPlaceholder(channel: MESSAGE_CHANNEL): string | undefined {
+  if (channel === MESSAGE_CHANNEL.SMS)
+    return undefined
+
   if (channel === MESSAGE_CHANNEL.EMAIL) {
     return t('page.system.messageScene.channelForm.useDefault')
   }

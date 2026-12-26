@@ -141,7 +141,6 @@ const openModel = computed({
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.name') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                   @blur="field.handleBlur"
                 />
@@ -161,7 +160,6 @@ const openModel = computed({
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.code') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                   @blur="field.handleBlur"
                 />
@@ -175,7 +173,6 @@ const openModel = computed({
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.abbr') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                 />
               </FormField>
@@ -203,7 +200,6 @@ const openModel = computed({
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.description') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                 />
               </FormField>
@@ -297,7 +293,6 @@ const openModel = computed({
                 <FormDatePicker
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.org.establishedDate') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                 />
               </FormField>

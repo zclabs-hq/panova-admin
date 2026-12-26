@@ -12,9 +12,8 @@ import { DICT_TYPE, MESSAGE_CHANNEL, MESSAGE_CHANNELS, MESSAGE_DELIVERY_STATUS }
 import { formatDateTime, formatDisplayDateTime, MONTH_DAY_MINUTE_FORMAT } from '@panova/framework/lib/dayjs'
 import { useAuthStore } from '@panova/framework/stores/auth'
 import { ActionIconButton } from '@panova/ui/components/ui-ext/action-icon-button'
-import { InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { PlainButton } from '@panova/ui/components/ui-ext/plain-button'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@panova/ui/components/ui/tooltip'
 import { cn } from '@panova/ui/lib/cn'
 import { joinDisplayParts, toDisplayText } from '@panova/utils/display'
@@ -410,32 +409,24 @@ const receiverRows = computed<ReceiverRow[]>(() => props.deliveries.rows.value.m
 
       <!-- 筛选：搜索接收人、渠道、状态、只看异常 -->
       <div class="row shrink-0 flex-wrap gap-tight">
-        <InputGroup class="min-w-60 flex-1">
-          <InputGroupLabel>{{ t('page.system.messageRecord.deliveries.receiver') }}</InputGroupLabel>
+        <InputGroup :label="t('page.system.messageRecord.deliveries.receiver')" class="min-w-60 flex-1">
           <InputGroupTextInput
             :model-value="props.deliveries.keyword.value"
             :placeholder="t('page.system.messageRecord.deliveries.keyword')"
-            :aria-label="t('page.system.messageRecord.deliveries.receiver')"
             @update:model-value="(v) => props.deliveries.setKeyword(String(v ?? ''))"
           />
         </InputGroup>
-        <InputGroup class="w-48 shrink-0">
-          <InputGroupLabel>{{ t('page.system.messageRecord.deliveries.channel') }}</InputGroupLabel>
+        <InputGroup :label="t('page.system.messageRecord.deliveries.channel')" class="w-48 shrink-0">
           <InputGroupSelect
             :model-value="props.deliveries.channel.value"
             :options="channelOptions"
-            :aria-label="t('page.system.messageRecord.deliveries.channel')"
-            :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageRecord.deliveries.channel') })"
             @update:model-value="changeChannel"
           />
         </InputGroup>
-        <InputGroup class="w-56 shrink-0">
-          <InputGroupLabel>{{ t('page.system.messageRecord.deliveries.status') }}</InputGroupLabel>
+        <InputGroup :label="t('page.system.messageRecord.deliveries.status')" class="w-56 shrink-0">
           <InputGroupSelect
             :model-value="props.deliveries.status.value"
             :options="statusOptions"
-            :aria-label="t('page.system.messageRecord.deliveries.status')"
-            :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageRecord.deliveries.status') })"
             @update:model-value="changeStatus"
           />
         </InputGroup>

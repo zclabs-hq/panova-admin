@@ -68,6 +68,11 @@ const { route } = useNavigation()
 /** 侧栏折叠状态决定目录采用内嵌还是悬浮导航；移动端是抽屉，忽略只渲染下级的设置 */
 const { state, isMobile } = useSidebar()
 
+/** 侧栏边缘的开关与顶栏按钮使用相同的操作名称 */
+const railLabel = computed(() => state.value === 'collapsed'
+  ? t('shell.sidebar.expand')
+  : t('shell.sidebar.collapse'))
+
 /** 导航样式取自应用外观设置 */
 const appStore = useAppStore()
 
@@ -213,6 +218,6 @@ const isCollapsed = computed(() => effectiveCollapsible.value === 'icon' && stat
         </SidebarGroup>
       </SidebarContent>
     </div>
-    <SidebarRail v-if="effectiveCollapsible === 'icon'" />
+    <SidebarRail v-if="effectiveCollapsible === 'icon'" :aria-label="railLabel" :title="railLabel" />
   </Sidebar>
 </template>

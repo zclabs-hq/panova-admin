@@ -10,7 +10,6 @@ defineOptions({ name: 'DataTableTextFilter' })
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: '',
-  placeholder: '',
   inputType: 'text',
 })
 

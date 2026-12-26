@@ -49,9 +49,11 @@ import { useMultiTabStore } from '@panova/framework/stores/multi-tab'
 import { buildMultiTabAuthScope } from '@panova/framework/stores/multi-tab-scope'
 import { useSystemSettingStore } from '@panova/framework/stores/system-setting'
 import { setEnabledBackendPlugins } from '@panova/kit'
+import { loadMenuIcons } from '@panova/ui/lib/icons'
 import { toast } from '@panova/ui/lib/toast'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { sha256 } from '@panova/utils/crypto'
+import { formatIpRegion } from '@panova/utils/display'
 import { CanceledError, isCancel } from 'axios'
 import { defineStore } from 'pinia'
 import { computed, h, ref, shallowRef } from 'vue'
@@ -464,7 +466,7 @@ export const useAuthStore = defineStore('auth', () => {
         },
         {
           label: t('auth.previousLoginRegion'),
-          value: previousLogin.loginRegion?.trim().replaceAll('|', ' '),
+          value: formatIpRegion(previousLogin.loginRegion),
         },
         {
           label: t('auth.previousLoginTime'),
@@ -488,9 +490,8 @@ export const useAuthStore = defineStore('auth', () => {
     })
 
     toast.success(t('auth.loginSuccess'), {
-      position: 'bottom-right',
-      duration: 8000,
-      closeButton: false,
+      position: 'top-right',
+      duration: 5000,
       description,
       classes: {
         icon: 'mt-0.5 self-start',
@@ -640,7 +641,10 @@ export const useAuthStore = defineStore('auth', () => {
 
     void dictOptionsPromise.catch(() => undefined)
 
-    const context = await fetchCurrentUserContext()
+    const [context] = await Promise.all([
+      fetchCurrentUserContext(),
+      loadMenuIcons(),
+    ])
 
     ensureCurrent()
     if (!context.capabilities)

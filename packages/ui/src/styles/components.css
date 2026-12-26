@@ -70,14 +70,18 @@
   }
 }
 
-/* 命令面板和工具栏弹窗：让关闭按钮与顶部输入框上下居中 */
+/* 菜单搜索框与列表保持相同的左右留白，关闭按钮与输入框垂直居中 */
 @utility dialog-close-toolbar {
   [data-slot='command-input-wrapper'] {
-    @apply h-control-spacious pr-10;
+    @apply h-control-prominent shrink-0 gap-tight pr-12 pl-base;
+  }
+
+  [data-slot='command-input-wrapper'] > svg {
+    @apply text-muted-foreground opacity-100;
   }
 
   [data-slot='dialog-close'] {
-    top: calc(var(--spacing-control-spacious) / 2) !important;
+    top: calc(var(--spacing-control-prominent) / 2) !important;
     transform: translateY(-50%) !important;
   }
 }
@@ -109,6 +113,15 @@
 
 @utility sticky-cell-right {
   box-shadow: inset 1px 0 0 0 var(--border);
+}
+
+/* 只在固定列遮住内容的一侧显示阴影，滚到边缘后恢复边线 */
+table[data-more-left] > * > tr > .sticky-cell-left {
+  box-shadow: inset -1px 0 var(--border), 6px 0 8px -6px color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+
+table[data-more-right] > * > tr > .sticky-cell-right {
+  box-shadow: inset 1px 0 var(--border), -6px 0 8px -6px color-mix(in oklab, var(--foreground) 18%, transparent);
 }
 
 @utility sticky-cell-striped {
@@ -243,6 +256,11 @@
 }
 
 /* ---------- Button ---------- */
+
+/* 主按钮按下时改变底色，文字和图标保持原位 */
+[data-slot='button'].bg-primary:not(:disabled):active {
+  background-color: color-mix(in oklab, var(--primary) 84%, var(--foreground));
+}
 
 /* 深色下 destructive 按钮使用前景 token 保证对比度，并恢复悬停反馈 */
 [data-slot='button'][data-variant='destructive'] {

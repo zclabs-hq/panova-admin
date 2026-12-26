@@ -199,7 +199,6 @@ function handleFieldTypeChange(value: unknown, onChange: (next: CUSTOM_FIELD_TYP
                   :model-value="field.state.value"
                   :options="props.entityOptions"
                   :disabled="isEdit"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.customField.entity') })"
                   @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                 />
               </FormField>
@@ -220,7 +219,6 @@ function handleFieldTypeChange(value: unknown, onChange: (next: CUSTOM_FIELD_TYP
                   v-bind="control"
                   :model-value="field.state.value"
                   :disabled="isEdit"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('page.system.customField.fieldKey') })"
                   @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                   @blur="field.handleBlur"
                 />
@@ -240,7 +238,6 @@ function handleFieldTypeChange(value: unknown, onChange: (next: CUSTOM_FIELD_TYP
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('page.system.customField.label') })"
                   @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                   @blur="field.handleBlur"
                 />
@@ -261,7 +258,6 @@ function handleFieldTypeChange(value: unknown, onChange: (next: CUSTOM_FIELD_TYP
                   v-bind="control"
                   :model-value="field.state.value"
                   :options="props.fieldTypeOptions"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.customField.fieldType') })"
                   @update:model-value="(v) => handleFieldTypeChange(v, field.handleChange)"
                 />
               </FormField>

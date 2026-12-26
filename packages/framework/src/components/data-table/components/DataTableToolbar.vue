@@ -38,7 +38,6 @@ const props = withDefaults(defineProps<Props>(), {
   showClearFilters: false,
   showToggleAllExpanded: false,
   showGlobalFilter: false,
-  searchPlaceholder: '',
   tableFilter: undefined,
 })
 
@@ -74,7 +73,9 @@ interface Props {
   showGlobalFilter?: boolean
   /** 自定义搜索词，传入后显示搜索框，筛选逻辑由页面负责 */
   search?: string
-  /** 搜索框的占位文案，自定义搜索和全局筛选共用；为空时用通用文案 */
+  /** 单字段搜索的字段名，用于输入提示和读屏名称 */
+  searchLabel?: string
+  /** 自定义搜索范围说明，优先于按字段名生成的提示 */
   searchPlaceholder?: string
   /** 自定义搜索框的最大字数，与后端查询参数的长度校验一致 */
   searchMaxlength?: number
@@ -214,12 +215,15 @@ const searchModel = computed({
 
 /** 服务端分页时，工具栏的本地筛选只能匹配当前页 */
 const searchPlaceholderText = computed(() => {
-  if (props.searchPlaceholder)
+  if (props.searchPlaceholder != null || props.searchLabel)
     return props.searchPlaceholder
   return props.search === undefined && props.table?.options.meta?.serverQuery
     ? t('dataTable.currentPageFilter')
     : t('dataTable.globalFilterPlaceholder')
 })
+
+/** 搜索按钮和输入框使用同一名称，显式隐藏占位文字时仍可读 */
+const searchLabel = computed(() => props.searchLabel || searchPlaceholderText.value || t('common.search'))
 
 /**
  * 输入法确认候选字时不提交查询
@@ -306,7 +310,7 @@ function handleToggleAllExpanded() {
           v-model="searchModel"
           :maxlength="props.searchMaxlength"
           :placeholder="searchPlaceholderText"
-          :aria-label="searchPlaceholderText"
+          :aria-label="searchLabel"
           enterkeyhint="search"
           @keydown.enter="handleSearchSubmit"
           @clear="handleClearSearch"
@@ -322,7 +326,7 @@ function handleToggleAllExpanded() {
           <Tooltip>
             <TooltipTrigger as-child>
               <ActionIconButton
-                :label="searchPlaceholderText"
+                :label="searchLabel"
                 :tight="false"
                 :tooltip="false"
                 variant="outline"
@@ -335,7 +339,7 @@ function handleToggleAllExpanded() {
                 <Search aria-hidden="true" />
               </ActionIconButton>
             </TooltipTrigger>
-            <TooltipContent>{{ searchPlaceholderText }}</TooltipContent>
+            <TooltipContent>{{ searchLabel }}</TooltipContent>
           </Tooltip>
         </span>
 

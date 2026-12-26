@@ -6,8 +6,7 @@ import { FormDateRangePicker } from '@panova/framework/components/form'
 import { useDict } from '@panova/framework/composables/useDict'
 import { LOG_RANGE_PRESET_KEYS } from '@panova/framework/constants'
 import { DICT_TYPE, LOG_LOGIN_ACTION, LOG_RESULT } from '@panova/framework/enums'
-import { InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { isEnumValue, isOneOf } from '@panova/utils/value'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -66,55 +65,40 @@ function handleResultChange(value: Nullable<string | number | boolean | ''>) {
 
 <template>
   <DataTableFilter @search="props.ctx.handleSearch" @reset="props.ctx.handleReset">
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.log.login.account') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.login.account')">
       <InputGroupTextInput
         :model-value="searchParams.account ?? ''"
-        :aria-label="t('page.log.login.account')"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.log.login.account') })"
         @update:model-value="value => props.ctx.updateSearchDraft({ account: String(value) })"
         @enter="props.ctx.handleSearch"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.log.loginAction.title') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.loginAction.title')">
       <InputGroupSelect
         :model-value="searchParams.action ?? ''"
         :options="actionDict.options.value"
-        :aria-label="t('page.log.loginAction.title')"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.log.loginAction.title') })"
         @update:model-value="handleActionChange"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.log.result.title') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.result.title')">
       <InputGroupSelect
         :model-value="searchParams.result"
         :options="resultOptions"
-        :aria-label="t('page.log.result.title')"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.log.result.title') })"
         @update:model-value="handleResultChange"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.log.traceId') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.traceId')">
       <InputGroupTextInput
         :model-value="searchParams.traceId ?? ''"
-        :aria-label="t('page.log.traceId')"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.log.traceId') })"
         @update:model-value="value => props.ctx.updateSearchDraft({ traceId: String(value) })"
         @enter="props.ctx.handleSearch"
       />
     </InputGroup>
-    <InputGroup class="xl:col-span-3">
-      <InputGroupLabel>{{ t('page.log.timeRange') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.timeRange')" class="xl:col-span-3">
       <FormDateRangePicker
         :model-value="props.ctx.timeRange.value"
         value-kind="DATETIME"
         variant="group"
         :preset-keys="[...LOG_RANGE_PRESET_KEYS]"
-        :aria-label="t('page.log.timeRange')"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.log.timeRange') })"
         @update:model-value="props.ctx.setTimeRange"
       />
     </InputGroup>

@@ -105,7 +105,7 @@ const needsVariable = computed(() =>
               :model-value="props.segment.format"
               :options="formatOptions"
               content-class="w-72 max-w-viewport-shell"
-              :placeholder="t('fields.selectPlaceholder', { label: t('page.system.codeRule.segment.format') })"
+              :aria-label="t('page.system.codeRule.segment.format')"
               @update:model-value="(v) => emit('change', { format: String(v ?? '') })"
             >
               <template v-if="props.weekly" #header>
@@ -162,7 +162,6 @@ const needsVariable = computed(() =>
               v-bind="control"
               :model-value="props.segment.variable"
               :options="props.variableOptions"
-              :placeholder="t('fields.selectPlaceholder', { label: t('page.system.codeRule.segment.variable') })"
               @update:model-value="(v) => emit('change', { variable: String(v ?? '') })"
             />
           </FormField>

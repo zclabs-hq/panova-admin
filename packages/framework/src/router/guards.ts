@@ -4,6 +4,7 @@ import { ROUTE_PATH } from '@panova/framework/constants'
 import { isRetryableRequestError } from '@panova/framework/service/request-error'
 import { restoreRememberedSession } from '@panova/framework/service/token-refresh'
 import { useAuthStore } from '@panova/framework/stores/auth'
+import { useMenuStore } from '@panova/framework/stores/menu'
 import { useMultiTabStore } from '@panova/framework/stores/multi-tab'
 import { useRouteLoadingStore } from '@panova/framework/stores/route-loading'
 import { isCancel } from 'axios'
@@ -249,8 +250,10 @@ export function setupRouterGuards(router: Router) {
 
   // 只有确认进入的路由才更新正式页签；失败或取消时保留原页面与缓存
   router.afterEach((to, from, failure) => {
-    if (!failure)
+    if (!failure) {
       useMultiTabStore().addTab(to, from)
+      useMenuStore().recordVisit(to.path)
+    }
 
     // 身份切换后的导航完成，页面已按新身份解析；重复导航说明目标是未被替换的静态页，同样可以重新渲染
     if (!failure || isNavigationFailure(failure, NavigationFailureType.duplicated))

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { UserSearchField } from '../shared/user-field-search'
-import { InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -31,13 +30,6 @@ const value = defineModel<string>('value', { default: '' })
 
 const { t } = useI18n()
 
-/** 搜索字段与语言键的对应关系 */
-const searchFieldLabelMap = {
-  account: 'fields.account',
-  realName: 'fields.realName',
-  phone: 'fields.phone',
-} satisfies Record<UserSearchField, string>
-
 /** 下拉选项，随界面语言切换同步更新 */
 const fieldOptions = computed((): { value: UserSearchField, label: string }[] => [
   {
@@ -53,13 +45,6 @@ const fieldOptions = computed((): { value: UserSearchField, label: string }[] =>
     label: t('fields.phone'),
   },
 ])
-
-/** 提示当前搜索字段的输入框占位文案 */
-const placeholder = computed(() =>
-  t('fields.inputPlaceholder', {
-    label: t(searchFieldLabelMap[field.value]),
-  }),
-)
 </script>
 
 <template>
@@ -67,14 +52,12 @@ const placeholder = computed(() =>
     <InputGroupSelect
       v-model="field"
       variant="field"
-      :aria-label="t('advancedFilter.selectField')"
       class="w-32"
       :options="fieldOptions"
       :clearable="false"
     />
     <InputGroupTextInput
       v-model="value"
-      :placeholder="placeholder"
       @enter="emit('enter')"
     />
   </InputGroup>

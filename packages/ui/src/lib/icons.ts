@@ -1,11 +1,23 @@
 import type { Component } from 'vue'
-import { Circle, icons } from '@lucide/vue'
+import { Circle } from '@lucide/vue'
 
 /** 菜单没有配置图标，或图标名称找不到时使用的默认图标 */
 const DEFAULT_ICON: Component = Circle
 
-/** Lucide 的标准图标表存入普通 `Map`，按名称查找时不会命中原型属性 */
-const LUCIDE_ICON_MAP = new Map<string, Component>(Object.entries(icons))
+/** 在登录后加载，登录页只引入实际使用的图标 */
+let iconMap: ReadonlyMap<string, Component> | undefined
+
+/** 生成菜单前准备完整的图标表，加载失败时菜单仍可使用默认图标 */
+export async function loadMenuIcons() {
+  if (iconMap)
+    return
+  try {
+    iconMap = (await import('./lucide-icons')).menuIcons
+  }
+  catch (error) {
+    console.warn('[icons] Failed to load menu icons', error)
+  }
+}
 
 /**
  * 按菜单保存的名称取 Lucide 图标
@@ -17,9 +29,9 @@ export function getIcon(name?: string): Component {
     return DEFAULT_ICON
 
   // 已保存的回收站菜单可能引用 Trash2，显示时使用 Trash 图标
-  if (name === 'Trash2')
-    return icons.Trash
-  return LUCIDE_ICON_MAP.get(name) ?? DEFAULT_ICON
+  return iconMap?.get(name === 'Trash2'
+    ? 'Trash'
+    : name) ?? DEFAULT_ICON
 }
 
 /** 图标列表展示的名称，按字母排序 */
@@ -30,8 +42,10 @@ let iconNames: Nullable<readonly string[]> = null
  * @returns 排序后的图标名称
  */
 export function listIconNames(): readonly string[] {
+  if (!iconMap)
+    return []
   iconNames ??= Object.freeze([
-    ...LUCIDE_ICON_MAP.keys(),
+    ...iconMap.keys(),
   ].toSorted())
   return iconNames
 }

@@ -5,8 +5,7 @@ import { FormDateRangePicker } from '@panova/framework/components/form'
 import { useDict } from '@panova/framework/composables/useDict'
 import { LOG_RANGE_PRESET_KEYS } from '@panova/framework/constants'
 import { DICT_TYPE, LOG_EXCEPTION_TYPE } from '@panova/framework/enums'
-import { InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { isEnumValue } from '@panova/utils/value'
 import { useI18n } from 'vue-i18n'
 
@@ -43,55 +42,40 @@ function handleExceptionTypeChange(value: Nullable<string | number | boolean | '
 
 <template>
   <DataTableFilter @search="props.ctx.handleSearch" @reset="props.ctx.handleReset">
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.log.exceptionType.title') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.exceptionType.title')">
       <InputGroupSelect
         :model-value="searchParams.exceptionType"
         :options="exceptionTypeDict.options.value"
-        :aria-label="t('page.log.exceptionType.title')"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.log.exceptionType.title') })"
         @update:model-value="handleExceptionTypeChange"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.log.exception.exceptionClass') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.exception.exceptionClass')">
       <InputGroupTextInput
         :model-value="searchParams.exceptionClass ?? ''"
-        :aria-label="t('page.log.exception.exceptionClass')"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.log.exception.exceptionClass') })"
         @update:model-value="value => props.ctx.updateSearchDraft({ exceptionClass: String(value) })"
         @enter="props.ctx.handleSearch"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.log.traceId') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.traceId')">
       <InputGroupTextInput
         :model-value="searchParams.traceId ?? ''"
-        :aria-label="t('page.log.traceId')"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.log.traceId') })"
         @update:model-value="value => props.ctx.updateSearchDraft({ traceId: String(value) })"
         @enter="props.ctx.handleSearch"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.log.exception.fingerprint') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.exception.fingerprint')">
       <InputGroupTextInput
         :model-value="searchParams.fingerprint ?? ''"
-        :aria-label="t('page.log.exception.fingerprint')"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.log.exception.fingerprint') })"
         @update:model-value="value => props.ctx.updateSearchDraft({ fingerprint: String(value) })"
         @enter="props.ctx.handleSearch"
       />
     </InputGroup>
-    <InputGroup class="xl:col-span-3">
-      <InputGroupLabel>{{ t('page.log.timeRange') }}</InputGroupLabel>
+    <InputGroup :label="t('page.log.timeRange')" class="xl:col-span-3">
       <FormDateRangePicker
         :model-value="props.ctx.timeRange.value"
         value-kind="DATETIME"
         variant="group"
         :preset-keys="[...LOG_RANGE_PRESET_KEYS]"
-        :aria-label="t('page.log.timeRange')"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.log.timeRange') })"
         @update:model-value="props.ctx.setTimeRange"
       />
     </InputGroup>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { Input as BaseInput } from '@panova/ui/components/ui/input'
+import { useFieldPlaceholder } from '@panova/ui/composables/useFieldPlaceholder'
 import { cn } from '@panova/ui/lib/cn'
 import { isNotNil } from 'es-toolkit'
 import { computed } from 'vue'
@@ -10,6 +11,8 @@ import { ClearableControl } from '../clearable'
 defineOptions({ name: 'TextInput', inheritAttrs: false })
 
 const props = withDefaults(defineProps<{
+  /** 自定义提示，未传时按字段名生成 */
+  placeholder?: string
   /** 原生输入类型；密码和文件输入不显示清除按钮 */
   type?: string
   /** 禁止输入与清除 */
@@ -45,6 +48,9 @@ defineSlots<{
 
 /** 当前输入值 */
 const modelValue = defineModel<string | number>({ default: '' })
+
+/** 输入框为空时显示的提示 */
+const placeholder = useFieldPlaceholder('input', props)
 
 /** 有内容且可以编辑时显示清除按钮；密码和文件输入使用浏览器原生按钮 */
 const showClear = computed(() => {
@@ -88,6 +94,7 @@ function handleClear() {
     <BaseInput
       v-bind="$attrs"
       v-model="modelValue"
+      :placeholder="placeholder"
       :type="props.type"
       :disabled="props.disabled"
       :readonly="props.readonly"

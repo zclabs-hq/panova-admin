@@ -52,7 +52,7 @@ export interface PlatformDashboardApiTrendPoint {
   date: string
   /** 当日接口请求数 */
   apiCount: number
-  /** 当日异常数 */
+  /** 当日系统异常数 */
   exceptionCount: number
 }
 
@@ -74,13 +74,13 @@ export interface PlatformDashboardOverviewResult {
   todayLoginFailureCount: number
   /** 今日接口请求总数 */
   todayApiCount: number
-  /** 今日异常总数 */
+  /** 今日系统异常数 */
   todayExceptionCount: number
   /** 近 30 天新增租户趋势 */
   tenantGrowthTrend: PlatformDashboardDailyCount[]
   /** 套餐租户占比 */
   planDistributions: PlatformDashboardPlanDistribution[]
-  /** 近 7 天接口与异常趋势 */
+  /** 近 7 天接口与系统异常趋势 */
   recentApiTrend: PlatformDashboardApiTrendPoint[]
 }
 

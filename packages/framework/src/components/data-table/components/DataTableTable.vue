@@ -6,7 +6,7 @@ import { LoadFailure, LoadingBar } from '@panova/framework/components/feedback'
 import { useRootFontSize } from '@panova/framework/composables/useTheme'
 import { TOUR_ANCHOR } from '@panova/framework/constants/tour'
 import { cn } from '@panova/ui/lib/cn'
-import { useElementSize } from '@vueuse/core'
+import { useElementSize, useScroll } from '@vueuse/core'
 import { defu } from 'defu'
 import { omit } from 'es-toolkit'
 import { computed, ref, toRef, useSlots, watch } from 'vue'
@@ -228,6 +228,14 @@ const columnLayout = computed(() => distributeColumnWidths(
   props.fillColumn,
 ))
 
+/** 列宽或可见范围变化后，即使没有滚动也要更新固定列的边缘提示 */
+const { arrivedState, measure } = useScroll(scrollRef)
+
+watch([
+  viewportWidth,
+  () => columnLayout.value.total,
+], measure, { flush: 'post' })
+
 /** 传给表格节点的宽高 CSS 变量 */
 const tableStyle = computed<CSSProperties & Record<`--${string}`, string>>(() => ({
   '--data-table-width': `${columnLayout.value.total}px`,
@@ -274,6 +282,8 @@ function handleRowDblclick(row: DataTableRowInstance<TRow>, event: MouseEvent) {
       v-on="keyboardListeners"
     >
       <table
+        :data-more-left="!arrivedState.left || undefined"
+        :data-more-right="!arrivedState.right || undefined"
         :style="tableStyle"
         :class="cn(
           'h-(--data-table-height) w-(--data-table-width) table-fixed caption-bottom border-separate border-spacing-0 text-sm',

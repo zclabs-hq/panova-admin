@@ -247,7 +247,7 @@ function addressText(item: ExternalAddressDraft): string {
               clearable
               :disabled="props.readonly"
               :aria-labelledby="labelId"
-              :placeholder="t('fields.selectPlaceholder', { label: targetLabel })"
+              :aria-label="targetLabel"
               @update:model-value="(v) => emit('change', { ids: v.map(String) })"
             />
 
@@ -258,7 +258,6 @@ function addressText(item: ExternalAddressDraft): string {
               :options="baseOptions"
               :disabled="props.readonly"
               :aria-label="baseLabel"
-              :placeholder="t('fields.selectPlaceholder', { label: baseLabel })"
               @update:model-value="(v) => emit('change', { base: toOptionalText(v) })"
             />
 
@@ -321,7 +320,6 @@ function addressText(item: ExternalAddressDraft): string {
               clearable
               :disabled="props.readonly"
               :aria-label="t('page.receiverRule.channels')"
-              :placeholder="t('fields.selectPlaceholder', { label: t('page.receiverRule.channels') })"
               @update:model-value="(v) => emit('change', { channels: v })"
             />
 

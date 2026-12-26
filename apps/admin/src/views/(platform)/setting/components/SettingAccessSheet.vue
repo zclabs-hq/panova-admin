@@ -79,6 +79,7 @@ const { t } = useI18n()
               >
                 <div class="w-full min-w-0">
                   <OptionSelect
+                    :aria-label="props.ctx.fieldLabel(setting.settingKey, field.fieldKey)"
                     :model-value="field.access"
                     :options="props.ctx.accessOptions.value"
                     search-mode="none"

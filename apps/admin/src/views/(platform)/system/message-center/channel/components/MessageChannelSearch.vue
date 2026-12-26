@@ -3,8 +3,7 @@ import type { UseMessageChannelPageReturn } from '../composables/useMessageChann
 import { DataTableFilter } from '@panova/framework/components/data-table'
 import { MESSAGE_CHANNELS } from '@panova/framework/enums'
 import { toStatusSearchValue } from '@panova/framework/lib/form'
-import { InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { isOneOf } from '@panova/utils/value'
 import { useI18n } from 'vue-i18n'
 
@@ -83,8 +82,7 @@ async function handleReset() {
 
 <template>
   <DataTableFilter @search="handleSearch" @reset="handleReset">
-    <InputGroup class="xl:col-span-3">
-      <InputGroupLabel>{{ t('file.keyword') }}</InputGroupLabel>
+    <InputGroup :label="t('file.keyword')">
       <InputGroupTextInput
         :model-value="searchParams.keyword ?? ''"
         :placeholder="t('page.system.messageChannel.searchPlaceholder')"
@@ -92,33 +90,24 @@ async function handleReset() {
         @enter="handleSearch"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.system.messageChannel.channelType') }}</InputGroupLabel>
+    <InputGroup :label="t('page.system.messageChannel.channelType')">
       <InputGroupSelect
-        :aria-label="t('page.system.messageChannel.channelType')"
         :model-value="searchParams.channelType"
         :options="props.ctx.channelTypeOptions.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageChannel.channelType') })"
         @update:model-value="handleChannelTypeChange"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('page.system.messageChannel.provider') }}</InputGroupLabel>
+    <InputGroup :label="t('page.system.messageChannel.provider')">
       <InputGroupSelect
-        :aria-label="t('page.system.messageChannel.provider')"
         :model-value="searchParams.provider"
         :options="props.ctx.providerOptions.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageChannel.provider') })"
         @update:model-value="handleProviderChange"
       />
     </InputGroup>
-    <InputGroup>
-      <InputGroupLabel>{{ t('common.status') }}</InputGroupLabel>
+    <InputGroup :label="t('common.status')">
       <InputGroupSelect
-        :aria-label="t('common.status')"
         :model-value="searchParams.status"
         :options="props.ctx.statusDict.options.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('common.status') })"
         @update:model-value="handleStatusChange"
       />
     </InputGroup>

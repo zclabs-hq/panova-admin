@@ -84,7 +84,6 @@ const driverForm = useDriverFormState({
   config: () => values.value.config,
   clearedSecrets: () => values.value.clearedSecrets,
   savedSecretKeys: () => formAction.value.row.value?.secretKeys ?? [],
-  fieldLabel: (provider, field) => props.ctx.fieldLabel(provider, field),
   setProvider: provider => form.setFieldValue('provider', provider),
   setConfig: config => form.setFieldValue('config', config),
   setConfigField: (key, value) => form.setFieldValue(`config.${key}`, value),
@@ -123,7 +122,6 @@ const title = computed(() => (editing.value
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.name') })"
                   @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                   @blur="field.handleBlur"
                 />
@@ -141,7 +139,6 @@ const title = computed(() => (editing.value
                   v-bind="control"
                   :model-value="field.state.value"
                   :disabled="editing"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fileStorage.code') })"
                   @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                   @blur="field.handleBlur"
                 />
@@ -174,7 +171,6 @@ const title = computed(() => (editing.value
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.remark') })"
                   @update:model-value="(v) => field.handleChange(String(v ?? ''))"
                 />
               </FormField>
@@ -199,7 +195,7 @@ const title = computed(() => (editing.value
                   :secret="item.secret"
                   :required="item.required"
                   :model-value="field.state.value ?? ''"
-                  :placeholder="driverForm.fieldPlaceholder(item)"
+                  :placeholder="driverForm.keepsSecret(item) ? t('fields.secretKept') : undefined"
                   :can-clear-secret="driverForm.canClearSecret(item)"
                   :cleared="values.clearedSecrets.includes(item.key)"
                   @update:model-value="field.handleChange"

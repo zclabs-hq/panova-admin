@@ -32,7 +32,7 @@ const avatarFallback = computed(() => getAvatarInitial(displayName.value))
   <!-- 用户头像加展示名、邮箱 -->
   <div class="row gap-tight text-left text-sm">
     <Avatar class="size-control rounded-lg">
-      <AvatarImage :src="authStore.userProfile?.avatar ?? ''" :alt="displayName" />
+      <AvatarImage v-if="authStore.userProfile?.avatar?.trim()" :src="authStore.userProfile.avatar" :alt="displayName" />
       <AvatarFallback class="rounded-lg">
         {{ avatarFallback }}
       </AvatarFallback>

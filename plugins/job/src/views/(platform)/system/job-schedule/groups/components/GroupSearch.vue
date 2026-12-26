@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { UseGroupPageReturn } from '../composables/useGroupPage'
 import { DataTableFilter } from '@panova/framework/components/data-table'
-import { InputGroupLabel, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { useI18n } from 'vue-i18n'
 
 // 执行器筛选区沿用 DataTable 的查询与重置布局
@@ -37,20 +36,16 @@ function handleTitleChange(value: string) {
 
 <template>
   <DataTableFilter @search="props.ctx.handleSearch" @reset="props.ctx.handleReset">
-    <InputGroup class="xl:col-span-3">
-      <InputGroupLabel>AppName</InputGroupLabel>
+    <InputGroup label="AppName">
       <InputGroupTextInput
         :model-value="searchParams.appname ?? ''"
-        :placeholder="t('fields.inputPlaceholder', { label: 'AppName' })"
         @update:model-value="v => handleAppnameChange(String(v ?? ''))"
         @enter="props.ctx.handleSearch"
       />
     </InputGroup>
-    <InputGroup class="xl:col-span-3">
-      <InputGroupLabel>{{ t('page.job.executor') }}</InputGroupLabel>
+    <InputGroup :label="t('page.job.executor')">
       <InputGroupTextInput
         :model-value="searchParams.name ?? ''"
-        :placeholder="t('fields.inputPlaceholder', { label: t('page.job.executor') })"
         @update:model-value="v => handleTitleChange(String(v ?? ''))"
         @enter="props.ctx.handleSearch"
       />

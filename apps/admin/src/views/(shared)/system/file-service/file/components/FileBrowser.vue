@@ -14,9 +14,8 @@ import {
 } from '@panova/framework/components/data-table'
 import { useAuthStore } from '@panova/framework/stores/auth'
 import { ActionIconButton } from '@panova/ui/components/ui-ext/action-icon-button'
-import { InputGroupLabel, InputGroupSelect } from '@panova/ui/components/ui-ext/input-group'
+import { InputGroup, InputGroupSelect } from '@panova/ui/components/ui-ext/input-group'
 import { Checkbox } from '@panova/ui/components/ui/checkbox'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@panova/ui/components/ui/tooltip'
 import { formatFileSize } from '@panova/utils/file'
 import { useI18n } from 'vue-i18n'
@@ -58,13 +57,10 @@ const keyword = table.bindSearchField('keyword')
         @refresh="ctx.refresh"
       >
         <template #actions>
-          <InputGroup class="w-56 max-w-full">
-            <InputGroupLabel>{{ t('file.source') }}</InputGroupLabel>
+          <InputGroup :label="t('file.source')" class="w-56 max-w-full">
             <InputGroupSelect
               :model-value="table.searchParams.value.businessSource"
               :options="ctx.sourceOptions.value"
-              :aria-label="t('file.source')"
-              :placeholder="t('fields.selectPlaceholder', { label: t('file.source') })"
               @update:model-value="value => table.updateSearchParams({ businessSource: String(value ?? '') })"
             />
           </InputGroup>

@@ -3,7 +3,7 @@ import type { SystemAppearanceSettingResult } from '@panova/framework/service/ap
 import type { UseSettingCenterReturn } from '../../composables/useSettingCenter'
 import { SettingField, SettingItemCard } from '@panova/framework/components/setting'
 import { SETTING_DEFINITION_TYPE } from '@panova/framework/enums'
-import { TextInput } from '@panova/ui/components/ui-ext/input'
+import { Textarea, TextInput } from '@panova/ui/components/ui-ext/input'
 import { Switch } from '@panova/ui/components/ui/switch'
 import { useI18n } from 'vue-i18n'
 
@@ -86,9 +86,10 @@ function updateAppearance<TKey extends keyof SystemAppearanceSettingResult>(
         :help="t('page.system.setting.meta.fieldDesc.system_appearance.copyrightText')"
         :when="props.ctx.draft.value.systemAppearance.showCopyright"
       >
-        <TextInput
+        <Textarea
           v-bind="control"
           class="w-full min-w-0"
+          rows="3"
           :model-value="props.ctx.draft.value.systemAppearance.copyrightText"
           :maxlength="128"
           :disabled="!editable"

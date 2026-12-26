@@ -60,7 +60,6 @@ const formId = useId()
               <TextInput
                 v-bind="control"
                 :model-value="field.state.value"
-                :placeholder="t('fields.inputPlaceholder', { label: t('fields.account') })"
                 :disabled="props.isEdit"
                 @update:model-value="(v) => field.handleChange(String(v))"
                 @blur="field.handleBlur"
@@ -93,7 +92,6 @@ const formId = useId()
               <TextInput
                 v-bind="control"
                 :model-value="field.state.value"
-                :placeholder="t('fields.inputPlaceholder', { label: t('fields.realName') })"
                 @update:model-value="(v) => field.handleChange(String(v))"
                 @blur="field.handleBlur"
               />
@@ -113,7 +111,6 @@ const formId = useId()
               <TextInput
                 v-bind="control"
                 :model-value="field.state.value"
-                :placeholder="t('fields.inputPlaceholder', { label: t('fields.nickname') })"
                 @update:model-value="(v) => field.handleChange(String(v))"
                 @blur="field.handleBlur"
               />
@@ -155,7 +152,6 @@ const formId = useId()
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.phone') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -181,7 +177,6 @@ const formId = useId()
                   v-bind="control"
                   type="email"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.email') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />

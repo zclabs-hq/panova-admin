@@ -226,7 +226,6 @@ function handleConfirmCounter() {
                   :options="sourceOptions"
                   :loading="props.ctx.lookups.sourceLoading.value"
                   search-mode="local"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.codeRule.form.sourceRule') })"
                   @update:model-value="(v) => handleSourceChange(String(v ?? ''))"
                 />
               </FormField>
@@ -248,7 +247,6 @@ function handleConfirmCounter() {
                     v-bind="control"
                     :model-value="field.state.value"
                     :disabled="!definitionEditable"
-                    :placeholder="t('fields.inputPlaceholder', { label: t('page.system.codeRule.form.ruleName') })"
                     @update:model-value="(v) => field.handleChange(String(v))"
                     @blur="field.handleBlur"
                   />
@@ -270,7 +268,6 @@ function handleConfirmCounter() {
                     v-bind="control"
                     :model-value="field.state.value"
                     :disabled="formAction.mode.value === 'edit'"
-                    :placeholder="t('fields.inputPlaceholder', { label: t('page.system.codeRule.form.ruleCode') })"
                     @update:model-value="(v) => field.handleChange(String(v))"
                     @blur="field.handleBlur"
                   />

@@ -1,4 +1,4 @@
-import { EMPTY_VALUE_PLACEHOLDER, joinDisplayParts } from '@panova/utils/display'
+import { EMPTY_VALUE_PLACEHOLDER, formatIpRegion, joinDisplayParts } from '@panova/utils/display'
 
 /**
  * 客户端 IP 与归属地按实际有值的部分组合，避免留下多余分隔符
@@ -8,6 +8,6 @@ import { EMPTY_VALUE_PLACEHOLDER, joinDisplayParts } from '@panova/utils/display
 export function formatLogClient(ip: Nullable<string>, region: Nullable<string>): string {
   return joinDisplayParts([
     ip?.trim(),
-    region?.trim(),
+    formatIpRegion(region),
   ]) || EMPTY_VALUE_PLACEHOLDER
 }

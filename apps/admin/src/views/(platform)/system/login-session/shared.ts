@@ -1,6 +1,6 @@
 import type { LoginSessionResult, LoginSessionStatusSearchValue } from '@panova/framework/service/api'
 import { LOGIN_SESSION_STATUS, WORKSPACE_TYPE } from '@panova/framework/enums'
-import { EMPTY_VALUE_PLACEHOLDER, getUserDisplayName, joinDisplayParts, toDisplayText } from '@panova/utils/display'
+import { EMPTY_VALUE_PLACEHOLDER, formatIpRegion, getUserDisplayName, joinDisplayParts, toDisplayText } from '@panova/utils/display'
 import { isEnumValue } from '@panova/utils/value'
 
 /**
@@ -25,7 +25,7 @@ export function formatLoginSessionClient(row: LoginSessionResult): string {
   return ip
     ? joinDisplayParts([
         ip,
-        row.clientRegion?.trim(),
+        formatIpRegion(row.clientRegion),
       ])
     : EMPTY_VALUE_PLACEHOLDER
 }

@@ -43,6 +43,11 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 
+/** 基础筛选左侧已有字段名，独立控件保留完整提示 */
+const selectPlaceholder = computed(() => props.variant === 'group'
+  ? t('fields.selectPrompt')
+  : undefined)
+
 /** 操作符决定输入单值、多值或区间，字段类型和选项来源决定具体控件 */
 const control = computed(() => getFilterValueControl(props.field, props.rule.operator))
 
@@ -100,7 +105,7 @@ const optionTriggerLabel = computed(() => {
     return selectedOptionLabel.value
   }
   return optionTriggerEmpty.value
-    ? t('fields.selectPlaceholder', { label: props.field.label })
+    ? undefined
     : t('advancedFilter.optionInvalid')
 })
 
@@ -241,7 +246,6 @@ watch(
       ? undefined
       : { start: String(rangeStart), end: String(rangeEnd) }"
     :aria-label="props.field.label"
-    :placeholder="t('fields.selectPlaceholder', { label: props.field.label })"
     @update:model-value="value => emit('change', value)"
   />
 
@@ -278,9 +282,10 @@ watch(
   <OptionSelect
     v-else-if="control === 'boolean'"
     :model-value="selectedOptionValue"
+    :aria-label="props.field.label"
     :options="booleanOptions"
     search-mode="none"
-    :placeholder="t('fields.selectPlaceholder', { label: props.field.label })"
+    :placeholder="selectPlaceholder"
     class="w-32"
     @update:model-value="value => emit('change', parseBooleanOption(value))"
   />
@@ -292,16 +297,17 @@ watch(
       ? selectedValues
       : selectedOptionValue"
     :options="props.options"
+    :aria-label="props.field.label"
     search-mode="local"
     :clearable="usesMultipleValues ? selectedValues.length > 0 : props.rule.value != null && props.rule.value !== ''"
-    :placeholder="t('fields.selectPlaceholder', { label: props.field.label })"
+    :placeholder="selectPlaceholder"
     :search-placeholder="t('advancedFilter.searchOptions')"
     content-class="min-w-64"
     :class="props.variant === 'group' ? 'min-w-0 flex-1' : 'lg:min-w-44'"
     @clear="handleOptionClear"
     @update:model-value="handleFilterOptionModel"
   >
-    <template #trigger="{ open }">
+    <template #trigger="{ open, placeholder }">
       <Button
         type="button"
         :data-group-focus="props.variant === 'group' ? '' : undefined"
@@ -315,7 +321,7 @@ watch(
           : 'w-full min-w-0 justify-between px-tight font-normal has-[>svg]:px-tight lg:min-w-44'"
       >
         <span class="truncate" :class="optionTriggerEmpty && 'text-muted-foreground'">
-          {{ optionTriggerLabel }}
+          {{ optionTriggerLabel ?? placeholder }}
         </span>
         <ChevronDown class="size-3.5 text-muted-foreground" aria-hidden="true" />
       </Button>
@@ -364,8 +370,8 @@ watch(
     v-else-if="control === 'datetime'"
     class="h-control min-w-0 lg:min-w-44"
     :variant="props.variant"
+    :aria-label="props.field.label"
     :model-value="String(scalarValue ?? '')"
-    :placeholder="t('fields.selectPlaceholder', { label: props.field.label })"
     @update:model-value="handleScalarChange"
   />
 
@@ -373,8 +379,8 @@ watch(
     v-else-if="control === 'date'"
     class="min-w-0 lg:min-w-44"
     :variant="props.variant"
+    :aria-label="props.field.label"
     :model-value="String(scalarValue ?? '')"
-    :placeholder="t('fields.selectPlaceholder', { label: props.field.label })"
     @update:model-value="handleScalarChange"
   />
 
@@ -386,7 +392,6 @@ watch(
     :model-value="scalarValue"
     :aria-label="props.field.label"
     :maxlength="props.field.valueKind === FILTER_VALUE_KIND.TEXT ? FILTER_TEXT_MAX_LENGTH : undefined"
-    :placeholder="t('fields.inputPlaceholder', { label: props.field.label })"
     @update:model-value="handleScalarChange"
   />
 </template>

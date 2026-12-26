@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { LayoutGrid, SearchX } from '@lucide/vue'
 import { useMenuLabel } from '@panova/framework/composables/useMenuLabel'
 import { useNavigation } from '@panova/framework/composables/useNavigation'
 import { useAppStore } from '@panova/framework/stores/app'
 import { useMenuStore } from '@panova/framework/stores/menu'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@panova/ui/components/ui-ext/dialog'
 import {
   Command,
   CommandEmpty,
@@ -11,17 +19,10 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
 } from '@panova/ui/components/ui/command'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@panova/ui/components/ui/dialog'
 import { BADGE_BASE_CLASS, TONE_CLASS } from '@panova/ui/lib/tone'
 import { flattenTree } from '@panova/utils/tree'
+import { groupBy } from 'es-toolkit'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -93,17 +94,28 @@ function flattenMenuItems(items: App.MenuEntry[]): SearchableMenuEntry[] {
   )
 }
 
-/** 按父菜单标题整理可搜索页面项 */
-const groupedItems = computed(() => {
+/** 最近访问的页面从下方目录中移除，同一页面只显示一次 */
+const menuItems = computed(() => {
   const flat = flattenMenuItems(menuStore.menuTree)
 
-  // 分组按菜单树遍历顺序首次出现的标题建立
-  const groups: Record<string, SearchableMenuEntry[]> = {}
+  const byPath = new Map(flat.map(item => [item.path, item]))
 
-  for (const item of flat) {
-    ;(groups[item.group] ??= []).push(item)
+  const recent: SearchableMenuEntry[] = []
+
+  for (const path of menuStore.recentPaths) {
+    const item = byPath.get(path)
+
+    if (item) {
+      recent.push(item)
+      byPath.delete(path)
+    }
   }
-  return groups
+
+  const groups = Object.entries(groupBy([
+    ...byPath.values(),
+  ], item => item.group))
+
+  return { recent, groups }
 })
 
 /**
@@ -118,43 +130,91 @@ function handleSelect(path: string) {
 
 <template>
   <Dialog v-model:open="open">
-    <DialogContent class="dialog-close-trigger dialog-close-toolbar col gap-0 overflow-hidden p-0 sm:max-w-2xl">
+    <DialogContent class="dialog-close-trigger dialog-close-toolbar col gap-0 overflow-hidden p-0 sm:max-w-xl">
       <DialogHeader class="sr-only">
         <DialogTitle>{{ t('common.commandPlaceholder') }}</DialogTitle>
-        <DialogDescription>{{ t('common.commandPlaceholder') }}</DialogDescription>
+        <DialogDescription>{{ t('common.commandDescription') }}</DialogDescription>
       </DialogHeader>
       <!-- 鼠标悬停与键盘上下共用同一个高亮项 -->
       <Command :key="locale" highlight-on-hover>
-        <CommandInput :placeholder="t('common.commandPlaceholder')" />
-        <!-- 结果按父级菜单分组，点击条目后跳转至对应页面 -->
-        <CommandList class="h-[min(60vh,28rem)]!">
-          <CommandEmpty>{{ t('common.noResults') }}</CommandEmpty>
-          <template v-for="(items, group, idx) in groupedItems" :key="group">
-            <CommandSeparator v-if="idx > 0" class="mx-0 h-0" />
-            <CommandGroup :heading="displayLabel(String(group))" class="option-list">
+        <CommandInput :aria-label="t('common.commandPlaceholder')" :placeholder="t('common.commandPlaceholder')" />
+        <!-- 固定结果区高度，输入时搜索框不随结果数量上下移动 -->
+        <CommandList class="h-[min(60vh,28rem)]! overscroll-contain p-1">
+          <CommandEmpty class="col min-h-[min(50vh,22rem)] items-center justify-center gap-tight">
+            <SearchX class="size-6 text-muted-foreground" aria-hidden="true" />
+            <span class="font-medium">{{ t('common.commandEmpty') }}</span>
+            <span class="text-caption-muted">{{ t('common.commandEmptyHint') }}</span>
+          </CommandEmpty>
+          <CommandGroup v-if="menuItems.recent.length" :heading="t('common.recentlyVisited')">
+            <div class="flex flex-wrap gap-tight px-tight pb-tight">
               <CommandItem
-                v-for="item in items"
+                v-for="item in menuItems.recent"
                 :key="item.path"
-                :value="item.label"
-                class="option-row h-control-spacious cursor-pointer py-0!"
+                :value="item.path"
+                class="group h-control max-w-full cursor-pointer gap-1.5 rounded-md border bg-background px-tight py-0"
                 @select="handleSelect(item.path)"
               >
-                <component :is="item.icon" v-if="item.icon" class="size-4 text-muted-foreground" aria-hidden="true" />
-                <span>{{ displayLabel(item.label) }}</span>
-                <span
-                  v-for="alias in item.aliases"
-                  :key="alias"
-                  :class="[BADGE_BASE_CLASS, TONE_CLASS.muted]"
-                  class="shrink-0 border border-border"
-                >
-                  {{ alias }}
-                </span>
-                <span class="ml-auto truncate text-caption-muted">{{ item.path }}</span>
+                <component
+                  :is="item.icon ?? LayoutGrid"
+                  class="size-4 text-muted-foreground group-data-[highlighted]:text-accent-foreground"
+                  aria-hidden="true"
+                />
+                <span class="truncate" :title="displayLabel(item.label)">{{ displayLabel(item.label) }}</span>
+                <!-- Command 按文本内容匹配，隐藏的别名和路径仍可搜索 -->
+                <span hidden aria-hidden="true">{{ item.aliases.join(' ') }} {{ item.path }}</span>
               </CommandItem>
-            </CommandGroup>
-          </template>
+            </div>
+          </CommandGroup>
+          <CommandGroup
+            v-for="[group, items] in menuItems.groups"
+            :key="group"
+            :heading="displayLabel(group)"
+            class="option-list"
+          >
+            <CommandItem
+              v-for="item in items"
+              :key="item.path"
+              :value="item.path"
+              class="group option-row h-control-spacious cursor-pointer py-0!"
+              @select="handleSelect(item.path)"
+            >
+              <component
+                :is="item.icon ?? LayoutGrid"
+                class="size-4 text-muted-foreground group-data-[highlighted]:text-accent-foreground"
+                aria-hidden="true"
+              />
+              <span class="truncate">{{ displayLabel(item.label) }}</span>
+              <span
+                v-for="alias in item.aliases"
+                :key="alias"
+                :class="[BADGE_BASE_CLASS, TONE_CLASS.muted]"
+                class="shrink-0"
+              >
+                {{ alias }}
+              </span>
+              <!-- 窄屏优先显示菜单名，路径仍参与搜索 -->
+              <span class="ml-auto hidden max-w-1/2 truncate text-caption-muted sm:block" :title="item.path" aria-hidden="true">
+                {{ item.path }}
+              </span>
+            </CommandItem>
+          </CommandGroup>
         </CommandList>
       </Command>
+      <div class="hidden shrink-0 gap-base border-t px-base py-tight text-caption-muted sm:row" aria-hidden="true">
+        <span class="row gap-1">
+          <kbd class="keycap-muted">↑</kbd>
+          <kbd class="keycap-muted">↓</kbd>
+          {{ t('common.commandNavigate') }}
+        </span>
+        <span class="row gap-1">
+          <kbd class="keycap-muted">Enter</kbd>
+          {{ t('common.commandOpen') }}
+        </span>
+        <span class="ml-auto row gap-1">
+          <kbd class="keycap-muted">Esc</kbd>
+          {{ t('common.close') }}
+        </span>
+      </div>
     </DialogContent>
   </Dialog>
 </template>

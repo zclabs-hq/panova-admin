@@ -17,6 +17,15 @@ export function joinDisplayParts(parts: readonly Nullish<string>[]): string {
     .join(DISPLAY_META_SEPARATOR)
 }
 
+/**
+ * 展示日志和会话中的 IP 归属地，跳过缺失的地区或运营商
+ * @param region 以竖线分隔的归属地原文
+ * @returns 用界面分隔符连接的归属地，缺失时返回空串
+ */
+export function formatIpRegion(region: Nullish<string>): string {
+  return joinDisplayParts(region?.split('|').map(part => part.trim()) ?? [])
+}
+
 /** 头像文字按名称长度分两种取法的分界字数 */
 const AVATAR_SHORT_NAME_LENGTH = 3
 

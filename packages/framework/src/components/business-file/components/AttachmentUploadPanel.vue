@@ -5,9 +5,8 @@ import type { BusinessAttachmentContext } from '../useBusinessAttachment'
 import { CircleCheck, CircleExclamationPoint, Clock, LoaderCircle, Upload, X } from '@lucide/vue'
 import { isUploadFailed } from '@panova/framework/stores/background-task'
 import { ActionIconButton } from '@panova/ui/components/ui-ext/action-icon-button'
-import { InputGroupLabel, InputGroupSelect } from '@panova/ui/components/ui-ext/input-group'
+import { InputGroup, InputGroupSelect } from '@panova/ui/components/ui-ext/input-group'
 import { Button } from '@panova/ui/components/ui/button'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
 import { Progress } from '@panova/ui/components/ui/progress'
 import { Skeleton } from '@panova/ui/components/ui/skeleton'
 import { cn } from '@panova/ui/lib/cn'
@@ -152,13 +151,11 @@ const uploadRows = computed(() => props.ctx.uploads.value.map(entry => ({
     <div class="col gap-tight">
       <!-- 附件类型读取中先占位，读完后下拉出现时拖拽区不被推动 -->
       <Skeleton v-if="props.ctx.optionsQuery.isPending.value" class="h-control w-full" />
-      <InputGroup v-else-if="categoryOptions.length">
-        <InputGroupLabel>{{ t('file.attachment.categoryPlaceholder') }}</InputGroupLabel>
+      <InputGroup v-else-if="categoryOptions.length" :label="t('file.attachment.categoryPlaceholder')">
         <InputGroupSelect
           :model-value="props.ctx.uploadCategory.value ?? ''"
           :options="categoryOptions"
           :placeholder="t('file.attachment.uncategorized')"
-          :aria-label="t('file.attachment.categoryPlaceholder')"
           @update:model-value="handleCategoryChange"
         />
       </InputGroup>

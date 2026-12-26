@@ -31,13 +31,13 @@ export function createLogDataChangeColumns(t: I18nFn): DataTableColumn<LogDataCh
     {
       header: t('page.log.traceId'),
       accessorKey: 'traceId',
-      size: 285,
+      size: 185,
     },
     {
       id: 'fields',
       header: t('page.log.dataChange.fields'),
       accessorKey: 'changedFields',
-      size: 220,
+      size: 170,
       /**
        * 用逗号分隔变化字段，未提供字段时显示占位符
        * @param root0 表格渲染器传入的单元格上下文

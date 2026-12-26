@@ -44,11 +44,7 @@
   // I18n Ally
   "i18n-ally.localesPaths": [
     "packages/framework/src/locales/langs",
-    "plugins/open/src/locales",
-    "plugins/job/src/locales",
-    "plugins/playground/src/locales",
-    "plugins/sales/src/locales",
-    "plugins/workflow/src/locales"
+    "plugins/*/src/locales"
   ],
   "i18n-ally.pathMatcher": "{locale}.ts",
   "i18n-ally.sourceLanguage": "zh-CN",

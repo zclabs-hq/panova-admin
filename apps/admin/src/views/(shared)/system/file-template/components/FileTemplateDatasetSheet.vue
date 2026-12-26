@@ -8,14 +8,13 @@ import { FormField, FormGrid, FormSection, FormSheet, StatusSwitch } from '@pano
 import { FILE_FORMAT, FILE_TEMPLATE_TYPE } from '@panova/framework/enums'
 import { fieldErrors, focusFirstInvalidField, toDynamicSchema } from '@panova/framework/lib/form'
 import { SUPPORTED_LOCALES } from '@panova/framework/locales'
-import { TextInput } from '@panova/ui/components/ui-ext/input'
+import { Textarea, TextInput } from '@panova/ui/components/ui-ext/input'
 import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { OptionSelect } from '@panova/ui/components/ui-ext/select'
 import { Button } from '@panova/ui/components/ui/button'
 import { Checkbox } from '@panova/ui/components/ui/checkbox'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@panova/ui/components/ui/collapsible'
 import { Switch } from '@panova/ui/components/ui/switch'
-import { Textarea } from '@panova/ui/components/ui/textarea'
 import { toast } from '@panova/ui/lib/toast'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { joinDisplayParts } from '@panova/utils/display'
@@ -388,7 +387,6 @@ function handleDownload() {
                   :options="props.ctx.datasetBusinessOptions.value"
                   :disabled="!creatingGroup"
                   search-mode="local"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.fileTemplate.column.business') })"
                   @update:model-value="handleBusinessChange"
                 />
               </FormField>
@@ -410,7 +408,6 @@ function handleDownload() {
                   v-bind="control"
                   :model-value="field.state.value"
                   :disabled="!creatingGroup"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.code') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -453,7 +450,6 @@ function handleDownload() {
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.name') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -647,7 +643,6 @@ function handleDownload() {
                   :model-value="field.state.value"
                   :options="timeFieldOptions"
                   search-mode="none"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.fileTemplate.dataset.timeField') })"
                   @update:model-value="(v) => field.handleChange(typeof v === 'string' ? v : '')"
                 />
               </FormField>

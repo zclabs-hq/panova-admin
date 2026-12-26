@@ -16,6 +16,7 @@ import {
   ComboboxTrigger,
 } from '@panova/ui/components/ui/combobox'
 import { Skeleton } from '@panova/ui/components/ui/skeleton'
+import { useFieldPlaceholder } from '@panova/ui/composables/useFieldPlaceholder'
 import { cn } from '@panova/ui/lib/cn'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { isPresent } from '@panova/utils/value'
@@ -136,8 +137,8 @@ const ALL_VALUE = '__ALL__'
 /** 未传“全部”文案时使用通用翻译 */
 const effectiveAllLabel = computed(() => props.allLabel ?? t('common.all'))
 
-/** 未传选择提示时使用通用翻译 */
-const effectivePlaceholder = computed(() => props.placeholder ?? t('common.select'))
+/** 触发按钮和自定义插槽共用的未选择提示 */
+const effectivePlaceholder = useFieldPlaceholder('select', props)
 
 const attrs = useAttrs()
 
@@ -150,8 +151,8 @@ const triggerAriaLabel = computed(() => {
     : effectivePlaceholder.value
 })
 
-/** 搜索提示仅在调用方提供非空文字时覆盖默认文案 */
-const effectiveSearchPlaceholder = computed(() => props.searchPlaceholder || t('common.searchPlaceholder'))
+/** 未指定搜索提示时才使用默认文案 */
+const effectiveSearchPlaceholder = computed(() => props.searchPlaceholder ?? t('common.searchPlaceholder'))
 
 /** 泛型 multiple 不会被编译成 Boolean，模板里只写 `multiple` 时传入空字符串，因此 true 和空字符串都按多选处理 */
 const isMultiple = computed(() => {

@@ -3,9 +3,8 @@ import type { OperationTimeline } from '../composables/useOperationTimeline'
 import type { OperationLogFilter } from '../shared/timeline'
 import { FormDateRangePicker } from '@panova/framework/components/form'
 import { LOG_RANGE_PRESET_KEYS } from '@panova/framework/constants'
-import { InputGroupLabel } from '@panova/ui/components/ui-ext/input-group'
+import { InputGroup } from '@panova/ui/components/ui-ext/input-group'
 import { ResponsiveTabs } from '@panova/ui/components/ui-ext/responsive-tabs'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
 import { Separator } from '@panova/ui/components/ui/separator'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -52,13 +51,10 @@ function handleFilter(value: OperationLogFilter) {
     />
     <template v-if="props.range">
       <Separator orientation="vertical" class="h-5!" />
-      <InputGroup class="w-auto">
-        <InputGroupLabel>{{ t('page.log.timeRange') }}</InputGroupLabel>
+      <InputGroup :label="t('page.log.timeRange')" class="w-auto">
         <FormDateRangePicker
           variant="group"
           value-kind="DATETIME"
-          :aria-label="t('page.log.timeRange')"
-          :placeholder="t('fields.selectPlaceholder', { label: t('page.log.timeRange') })"
           :model-value="props.timeline.localRange.value"
           :clearable="false"
           :preset-keys="[...LOG_RANGE_PRESET_KEYS]"

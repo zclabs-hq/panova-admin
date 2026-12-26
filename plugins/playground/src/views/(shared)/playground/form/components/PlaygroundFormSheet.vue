@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { FormField, FormGrid, FormSection, FormSheet, StatusSwitch } from '@panova/framework/components/form'
 import { fieldErrors, focusFirstInvalidField } from '@panova/framework/lib/form'
-import { TextInput } from '@panova/ui/components/ui-ext/input'
+import { Textarea, TextInput } from '@panova/ui/components/ui-ext/input'
 import { OptionSelect } from '@panova/ui/components/ui-ext/select'
-import { Textarea } from '@panova/ui/components/ui/textarea'
 import { toast } from '@panova/ui/lib/toast'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { revalidateLogic, useForm } from '@tanstack/vue-form'
@@ -72,7 +71,6 @@ watch(open, (value) => {
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.name') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -99,7 +97,6 @@ watch(open, (value) => {
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.email') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -113,7 +110,6 @@ watch(open, (value) => {
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.phone') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />

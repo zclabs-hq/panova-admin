@@ -444,7 +444,6 @@ const open = computed({
               :model-value="form.name"
               :maxlength="TEMPLATE_NAME_MAX"
               :disabled="readonly"
-              :placeholder="t('fields.inputPlaceholder', { label: t('page.system.messageTemplate.form.name') })"
               @update:model-value="(v) => form.name = String(v ?? '')"
             />
           </FormField>
@@ -485,7 +484,6 @@ const open = computed({
               v-bind="control"
               :model-value="form.remark"
               :disabled="readonly"
-              :placeholder="t('fields.inputPlaceholder', { label: t('fields.remark') })"
               @update:model-value="(v) => form.remark = String(v ?? '')"
             />
           </FormField>

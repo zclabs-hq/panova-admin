@@ -6,10 +6,10 @@ import { Clock3 } from '@lucide/vue'
 import { ClearableControl } from '@panova/ui/components/ui-ext/clearable'
 import { Popover, PopoverContent, PopoverTrigger } from '@panova/ui/components/ui/popover'
 import { Separator } from '@panova/ui/components/ui/separator'
+import { useFieldPlaceholder } from '@panova/ui/composables/useFieldPlaceholder'
 import { cn } from '@panova/ui/lib/cn'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { computed } from 'vue'
-import { useI18n } from 'vue-i18n'
 import { formatCalendarDate, parseCalendarDate, parseTimeParts } from '../utils/date-value'
 import FormCalendar from './FormCalendar.vue'
 import FormPickerTrigger from './FormPickerTrigger.vue'
@@ -33,7 +33,6 @@ const props = withDefaults(defineProps<{
   class?: HTMLAttributes['class']
 }>(), {
   modelValue: '',
-  placeholder: '',
   disabled: false,
   variant: 'default',
   clearable: false,
@@ -44,7 +43,8 @@ const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
-const { t } = useI18n()
+/** 未选择日期时间时显示的提示 */
+const placeholder = useFieldPlaceholder('select', props)
 
 /** 日期时间弹层的受控开关 */
 const { state: open, setValue: setPickerOpen } = useBoolean()
@@ -57,7 +57,7 @@ const selectedTime = computed(() => parseTimeParts(props.modelValue))
 
 /** 触发按钮显示本地日期时间或未选中提示 */
 const displayValue = computed(() => selectedDate.value == null
-  ? props.placeholder || t('advancedFilter.selectValue')
+  ? placeholder.value
   : `${formatCalendarDate(selectedDate.value)} ${selectedTime.value.hour}:${selectedTime.value.minute}`,
 )
 

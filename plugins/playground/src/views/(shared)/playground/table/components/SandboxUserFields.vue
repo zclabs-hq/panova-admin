@@ -61,7 +61,6 @@ const teamSelectOptions = toSelectOptions(teamOptions)
             <TextInput
               v-bind="control"
               :model-value="field.state.value"
-              :placeholder="t('fields.inputPlaceholder', { label: t('fields.name') })"
               @update:model-value="(v) => field.handleChange(String(v))"
               @blur="field.handleBlur"
             />
@@ -75,7 +74,6 @@ const teamSelectOptions = toSelectOptions(teamOptions)
             <TextInput
               v-bind="control"
               :model-value="field.state.value"
-              :placeholder="t('fields.inputPlaceholder', { label: t('fields.email') })"
               @update:model-value="(v) => field.handleChange(String(v))"
               @blur="field.handleBlur"
             />
@@ -129,7 +127,6 @@ const teamSelectOptions = toSelectOptions(teamOptions)
             <TextInput
               v-bind="control"
               :model-value="field.state.value"
-              :placeholder="t('fields.inputPlaceholder', { label: t('page.playground.table.field.city') })"
               @update:model-value="(v) => field.handleChange(String(v))"
               @blur="field.handleBlur"
             />

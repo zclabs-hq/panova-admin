@@ -1,4 +1,15 @@
 import type { CSSProperties } from 'vue'
+import { usePreferredReducedMotion } from '@vueuse/core'
+import { computed } from 'vue'
+
+/** 工作台图表使用短动画，系统开启减少动态效果时直接显示数据 */
+export function useDashboardChartDuration() {
+  const motion = usePreferredReducedMotion()
+
+  return computed(() => motion.value === 'reduce'
+    ? 0
+    : 400)
+}
 
 /** 环形图中心数值与副标题使用的主题 CSS 变量样式 */
 export const DONUT_CENTER_LABEL_STYLE = Object.freeze({

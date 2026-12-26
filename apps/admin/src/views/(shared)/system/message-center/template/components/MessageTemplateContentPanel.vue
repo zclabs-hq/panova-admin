@@ -300,7 +300,6 @@ function updateParam(index: number, patch: Partial<TemplateParamRow>) {
             :model-value="props.content.signName"
             :maxlength="SMS_PROVIDER_FIELD_MAX"
             :disabled="props.readonly"
-            :placeholder="t('fields.inputPlaceholder', { label: t('page.system.messageTemplate.field.signName') })"
             @update:model-value="(v) => emit('change', { signName: String(v) })"
           />
         </FormField>
@@ -336,7 +335,6 @@ function updateParam(index: number, patch: Partial<TemplateParamRow>) {
             clearable
             :disabled="props.readonly"
             :aria-label="t('page.system.messageTemplate.field.paramVariable')"
-            :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageTemplate.field.paramVariable') })"
             @update:model-value="(v) => updateParam(index, { variable: String(v ?? '') })"
           />
           <ActionIconButton

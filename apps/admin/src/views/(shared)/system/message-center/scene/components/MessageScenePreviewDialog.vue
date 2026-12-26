@@ -107,7 +107,6 @@ function handlePreview() {
               :model-value="sample.operatorId ?? ''"
               :options="userOptions"
               clearable
-              :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageScene.rule.operator') })"
               @update:model-value="(v) => sample.operatorId = toOptionalText(v)"
             />
           </FormField>
@@ -118,7 +117,6 @@ function handlePreview() {
               :model-value="sample.related[item.code] ?? []"
               :options="userOptions"
               clearable
-              :placeholder="t('fields.selectPlaceholder', { label: item.name })"
               @update:model-value="(v) => sample.related = { ...sample.related, [item.code]: v.map(String) }"
             />
           </FormField>
@@ -128,7 +126,6 @@ function handlePreview() {
               :model-value="sample.anchorOrgId ?? ''"
               :options="orgOptions"
               clearable
-              :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageScene.preview.anchorOrg') })"
               @update:model-value="(v) => sample.anchorOrgId = toOptionalText(v)"
             />
           </FormField>
@@ -138,7 +135,6 @@ function handlePreview() {
               :model-value="sample.anchorDeptId ?? ''"
               :options="deptOptions"
               clearable
-              :placeholder="t('fields.selectPlaceholder', { label: t('page.system.messageScene.preview.anchorDept') })"
               @update:model-value="(v) => sample.anchorDeptId = toOptionalText(v)"
             />
           </FormField>
@@ -152,7 +148,6 @@ function handlePreview() {
             <TextInput
               v-bind="control"
               :model-value="sample.contacts[item.code]?.email ?? ''"
-              :placeholder="t('fields.inputPlaceholder', { label: t('page.system.messageScene.preview.contactEmail', { name: item.name }) })"
               @update:model-value="(v) => handleContact(item.code, { email: toOptionalText(v) })"
             />
           </FormField>
@@ -164,7 +159,6 @@ function handlePreview() {
             <TextInput
               v-bind="control"
               :model-value="sample.contacts[item.code]?.phone ?? ''"
-              :placeholder="t('fields.inputPlaceholder', { label: t('page.system.messageScene.preview.contactPhone', { name: item.name }) })"
               @update:model-value="(v) => handleContact(item.code, { phone: toOptionalText(v) })"
             />
           </FormField>

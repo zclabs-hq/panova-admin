@@ -11,12 +11,11 @@ import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { Button } from '@panova/ui/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@panova/ui/components/ui/collapsible'
 import { Skeleton } from '@panova/ui/components/ui/skeleton'
-import { toDisplayText } from '@panova/utils/display'
+import { formatIpRegion, toDisplayText } from '@panova/utils/display'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   formatProfileSessionMeta,
-  formatProfileSessionRegion,
   formatProfileSessionTitle,
   formatProfileSessionWorkspace,
   getProfileSessionIconKind,
@@ -213,7 +212,7 @@ function getSessionIcon(session: LoginSessionResult): Component {
                   {{ t('page.profile.sessionDetail.clientRegion') }}
                 </dt>
                 <dd class="wrap-break-word">
-                  {{ toDisplayText(formatProfileSessionRegion(session.clientRegion)) }}
+                  {{ toDisplayText(formatIpRegion(session.clientRegion)) }}
                 </dd>
               </div>
               <div>

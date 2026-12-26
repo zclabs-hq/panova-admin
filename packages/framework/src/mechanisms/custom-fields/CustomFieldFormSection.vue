@@ -179,7 +179,6 @@ watch(
           v-bind="control"
           :model-value="readStringValue(def.fieldKey)"
           :disabled="isDefDisabled(def)"
-          :placeholder="t('fields.inputPlaceholder', { label: def.label })"
           @update:model-value="(v) => updateField(def.fieldKey, String(v ?? ''))"
         />
 
@@ -190,7 +189,6 @@ watch(
           :inputmode="def.fieldType === CUSTOM_FIELD_TYPE.NUMBER ? 'numeric' : 'decimal'"
           :model-value="readStringValue(def.fieldKey)"
           :disabled="isDefDisabled(def)"
-          :placeholder="t('fields.inputPlaceholder', { label: def.label })"
           @update:model-value="(v) => updateField(def.fieldKey, String(v).trim())"
         />
 
@@ -199,7 +197,6 @@ watch(
           v-bind="control"
           :model-value="readStringValue(def.fieldKey)"
           :disabled="isDefDisabled(def)"
-          :placeholder="t('fields.selectPlaceholder', { label: def.label })"
           @update:model-value="(v) => updateField(def.fieldKey, v)"
         />
 
@@ -222,7 +219,6 @@ watch(
           :options="optionsForField(def)"
           :disabled="isDefDisabled(def)"
           :clearable="!def.required"
-          :placeholder="t('fields.selectPlaceholder', { label: def.label })"
           @update:model-value="(v) => updateField(def.fieldKey, String(v ?? ''))"
         />
       </FormField>

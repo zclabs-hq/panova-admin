@@ -6,10 +6,9 @@ import { FormDialog } from '@panova/framework/components/form'
 import { ANNOUNCEMENT_STATUS } from '@panova/framework/enums'
 import { formatDisplayDateTime } from '@panova/framework/lib/dayjs'
 import { useAuthStore } from '@panova/framework/stores/auth'
-import { InputGroupLabel, InputGroupSelect } from '@panova/ui/components/ui-ext/input-group'
+import { InputGroup, InputGroupSelect } from '@panova/ui/components/ui-ext/input-group'
 import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { Button } from '@panova/ui/components/ui/button'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
 import { BADGE_BASE_CLASS, TONE_CLASS } from '@panova/ui/lib/tone'
 import { EMPTY_VALUE_PLACEHOLDER } from '@panova/utils/display'
 import { computed, ref } from 'vue'
@@ -164,23 +163,17 @@ async function handleRemind() {
             @search="props.stats.handleSearch"
           >
             <template #actions>
-              <InputGroup class="w-56">
-                <InputGroupLabel>{{ t('page.system.announcement.stats.readState') }}</InputGroupLabel>
+              <InputGroup :label="t('page.system.announcement.stats.readState')" class="w-56">
                 <InputGroupSelect
                   :model-value="props.stats.state.value"
                   :options="props.stats.stateOptions.value"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.announcement.stats.readState') })"
-                  :aria-label="t('page.system.announcement.stats.readState')"
                   @update:model-value="props.stats.setState"
                 />
               </InputGroup>
-              <InputGroup class="w-56">
-                <InputGroupLabel>{{ t('page.system.announcement.stats.scope') }}</InputGroupLabel>
+              <InputGroup :label="t('page.system.announcement.stats.scope')" class="w-56">
                 <InputGroupSelect
                   :model-value="props.stats.scope.value"
                   :options="props.stats.scopeOptions.value"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.announcement.stats.scope') })"
-                  :aria-label="t('page.system.announcement.stats.scope')"
                   @update:model-value="props.stats.setScope"
                 />
               </InputGroup>

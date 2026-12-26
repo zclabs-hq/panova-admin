@@ -10,7 +10,7 @@ import {
   ChartTooltipContent,
   componentToString,
 } from '@panova/ui/components/ui/chart'
-import { countAxisTicks, createTickFormatter, indexAccessor, pickTickIndexes } from '@panova/ui/lib/chart'
+import { countAxisTicks, createTickFormatter, indexAccessor, pickTickIndexes, useDashboardChartDuration } from '@panova/ui/lib/chart'
 import { VisAxis, VisGroupedBar, VisXYContainer } from '@unovis/vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -23,6 +23,9 @@ defineOptions({ name: 'PlatformTenantGrowthCard' })
 defineProps<DashboardWidgetProps>()
 
 const { t } = useI18n()
+
+/** 图表过渡时长，单位为毫秒 */
+const chartDuration = useDashboardChartDuration()
 
 /** 共享平台概览查询 */
 const overviewQuery = usePlatformDashboardOverview()
@@ -75,7 +78,7 @@ const formatDateTick = createTickFormatter(() => points.value, point => point.da
       role="img"
       :aria-label="t('page.platformDashboard.widgetTenantGrowthTitle')"
     >
-      <VisXYContainer :data="points" :y-domain="[0, countTicks.at(-1) ?? 1]" :margin="{ left: 8, right: 8 }">
+      <VisXYContainer :duration="chartDuration" :data="points" :y-domain="[0, countTicks.at(-1) ?? 1]" :margin="{ left: 8, right: 8 }">
         <VisGroupedBar
           :x="indexAccessor"
           :y="barValues"

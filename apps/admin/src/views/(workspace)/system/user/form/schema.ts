@@ -21,7 +21,7 @@ export function useUserFormSchemas() {
     userFormSchema.extend({
       account: shape.account
         .min(1, t('form.required'))
-        .regex(VALIDATION_PATTERN.ACCOUNT, t('form.invalid')),
+        .regex(VALIDATION_PATTERN.ACCOUNT, t('form.accountInvalid')),
       nickname: z.string().min(1, t('form.required')),
       realName: z.string().min(1, t('form.required')),
       email: z.string()

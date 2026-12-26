@@ -270,7 +270,7 @@ function handleBackToForm() {
 
       <!-- 底部：版权和版本号 -->
       <div class="row-center flex-wrap gap-x-tight gap-y-1 px-shell py-loose text-caption-muted">
-        <span>{{ copyrightText }}</span>
+        <span class="whitespace-pre-line">{{ copyrightText }}</span>
         <span class="opacity-40">·</span>
         <span
           class="rounded-sm bg-muted/60 px-1.5 py-0.5 font-mono text-caption-muted leading-none"

@@ -6,9 +6,8 @@ import type { FilterRuleDraft } from '../types'
 import { CircleMinus } from '@lucide/vue'
 import { FormDateRangePicker } from '@panova/framework/components/form'
 import { FILTER_EXPRESSION_NODE_TYPE, FILTER_VALUE_KIND } from '@panova/framework/enums'
-import { InputGroupLabel, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
+import { InputGroup, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { Button } from '@panova/ui/components/ui/button'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
 import { cn } from '@panova/ui/lib/cn'
 import { isPresent, toInputString } from '@panova/utils/value'
 import { computed, shallowRef, watch } from 'vue'
@@ -237,29 +236,25 @@ function handleSelectChange(field: TableFilterFieldResult, value: Nullable<strin
   <InputGroup
     v-for="field in renderedFields"
     :key="field.fieldKey"
+    :label="field.label"
     :class="cn(
       'group/quick-filter relative overflow-visible',
       basicFilterFieldSpanClass(field),
       !field.basicBarPinned && !field.queryRequired && 'any-pointer-coarse:h-auto',
     )"
   >
-    <InputGroupLabel>{{ field.label }}</InputGroupLabel>
     <InputGroupTextInput
       v-if="isTextField(field)"
       :model-value="textDrafts[field.fieldKey] ?? ''"
       :maxlength="field.valueKind === FILTER_VALUE_KIND.TEXT ? FILTER_TEXT_MAX_LENGTH : undefined"
-      :placeholder="t('fields.inputPlaceholder', { label: field.label })"
-      :aria-label="field.label"
       input-class="min-w-0 [field-sizing:content]"
       @update:model-value="value => handleTextDraft(field, value)"
       @clear="handleTextClear(field)"
     />
     <InputGroupSelect
       v-else-if="isSelectField(field)"
-      :aria-label="field.label"
       :model-value="currentSelectValue(field)"
       :options="selectOptions[field.fieldKey] ?? []"
-      :placeholder="t('fields.selectPlaceholder', { label: field.label })"
       :class="basicSelectWidthClass(field)"
       @update:model-value="value => handleSelectChange(field, value)"
     />
@@ -268,8 +263,6 @@ function handleSelectChange(field: TableFilterFieldResult, value: Nullable<strin
       variant="group"
       :value-kind="field.valueKind === FILTER_VALUE_KIND.DATETIME ? FILTER_VALUE_KIND.DATETIME : FILTER_VALUE_KIND.DATE"
       :model-value="currentRange(field)"
-      :aria-label="field.label"
-      :placeholder="t('fields.selectPlaceholder', { label: field.label })"
       :class="hasCurrentRange(field) ? 'w-fit' : 'w-0 overflow-hidden'"
       @update:model-value="(value: LocalDateRange | undefined) => ctx.updateBasicFieldValue(field.fieldKey, value)"
     />

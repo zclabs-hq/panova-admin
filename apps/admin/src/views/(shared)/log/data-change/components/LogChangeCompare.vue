@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { LogDataChangeField } from '@panova/framework/service/api'
 import { DataTablePagination, DataTableTable } from '@panova/framework/components/data-table'
-import { InputGroupLabel, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
+import { InputGroup, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { useI18n } from 'vue-i18n'
 import { useLogChangeCompare } from '../composables/useLogChangeCompare'
 
@@ -26,8 +25,7 @@ const ctx = useLogChangeCompare(() => props.changes)
 <template>
   <div class="col min-w-0 gap-tight">
     <div class="row-between gap-tight">
-      <InputGroup class="max-w-64">
-        <InputGroupLabel>{{ t('page.log.changeField') }}</InputGroupLabel>
+      <InputGroup :label="t('page.log.changeField')" class="max-w-64">
         <InputGroupTextInput :model-value="ctx.search.value" :placeholder="t('page.log.findChangeField')" @update:model-value="value => ctx.handleSearch(String(value ?? ''))" />
       </InputGroup>
       <span class="shrink-0 text-caption-muted">{{ t('page.log.changeFieldCount', { count: ctx.filteredRows.value.length }) }}</span>

@@ -3,10 +3,9 @@ import type { MessageSettingResult } from '@panova/framework/service/api'
 import type { UseSettingCenterReturn } from '../../composables/useSettingCenter'
 import { SettingField, SettingItemCard, SettingNumberField } from '@panova/framework/components/setting'
 import { SETTING_DEFINITION_TYPE } from '@panova/framework/enums'
-import { TextInput } from '@panova/ui/components/ui-ext/input'
+import { Textarea, TextInput } from '@panova/ui/components/ui-ext/input'
 import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { Button } from '@panova/ui/components/ui/button'
-import { Textarea } from '@panova/ui/components/ui/textarea'
 import { useFileDialog } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { EMAIL_LOGO_TYPES, useMessageEmailLogo } from '../../composables/useMessageEmailLogo'
@@ -140,7 +139,7 @@ function updateReminderDays(value: string | number) {
       </SettingField>
 
       <SettingField
-        v-slot="{ editable }"
+        v-slot="{ editable, control }"
         :ctx="props.ctx"
         :setting-key="SETTING_DEFINITION_TYPE.MESSAGE_POLICY"
         field="emailCompanyName"
@@ -148,6 +147,7 @@ function updateReminderDays(value: string | number) {
         :help="t('page.system.setting.meta.fieldDesc.system_message.emailCompanyName')"
       >
         <TextInput
+          v-bind="control"
           :model-value="props.ctx.draft.value.messagePolicy.emailCompanyName"
           class="w-full min-w-0"
           :maxlength="100"
@@ -157,7 +157,7 @@ function updateReminderDays(value: string | number) {
       </SettingField>
 
       <SettingField
-        v-slot="{ editable }"
+        v-slot="{ editable, control }"
         :ctx="props.ctx"
         :setting-key="SETTING_DEFINITION_TYPE.MESSAGE_POLICY"
         field="emailFooter"
@@ -165,6 +165,7 @@ function updateReminderDays(value: string | number) {
         :help="t('page.system.setting.meta.fieldDesc.system_message.emailFooter')"
       >
         <Textarea
+          v-bind="control"
           :model-value="props.ctx.draft.value.messagePolicy.emailFooter"
           class="w-full min-w-0"
           rows="3"

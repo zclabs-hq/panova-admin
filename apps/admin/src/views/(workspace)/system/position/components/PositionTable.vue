@@ -58,7 +58,7 @@ function handleOpenCreateSheet() {
         v-model:search="keyword"
         :table="table.table"
         :loading="loading"
-        :search-placeholder="t('fields.inputPlaceholder', { label: t('fields.name') })"
+        :search-label="t('fields.name')"
         @search="table.search"
         @refresh="table.refresh"
       >

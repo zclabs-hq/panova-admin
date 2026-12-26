@@ -110,7 +110,6 @@ const formId = useId()
         :options="userSelectOptions"
         search-mode="remote"
         :loading="props.ctx.querying.value"
-        :placeholder="t('fields.selectPlaceholder', { label: t('page.system.tenant.userTable.addUserLabel') })"
         :search-placeholder="t('page.system.tenant.userTable.addUserSearchPlaceholder')"
         @search="props.ctx.setKeyword"
         @update:model-value="handleUserSelect"

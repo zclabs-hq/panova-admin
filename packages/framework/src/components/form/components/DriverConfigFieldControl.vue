@@ -43,8 +43,8 @@ interface Props {
   required: boolean
   /** 当前表单字段字符串值 */
   modelValue: string
-  /** 输入占位提示 */
-  placeholder: string
+  /** 已保存密钥等特殊情况的提示 */
+  placeholder?: string
   /** 下拉选项列表，仅 SELECT 字段使用 */
   options?: { label: string, value: string }[]
   /** 是否允许清除已保存密钥 */
@@ -70,6 +70,7 @@ const { t } = useI18n()
     v-bind="props.control"
     :model-value="props.modelValue"
     :options="props.options"
+    :placeholder="props.placeholder"
     :clearable="!props.required"
     class="w-full"
     @update:model-value="(v) => emit('update:modelValue', String(v ?? ''))"

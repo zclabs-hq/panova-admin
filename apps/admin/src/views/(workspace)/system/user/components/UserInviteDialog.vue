@@ -9,10 +9,9 @@ import { useDict } from '@panova/framework/composables/useDict'
 import { SERVER_PAGE_SIZES } from '@panova/framework/constants'
 import { DICT_TYPE, IDENTITY_TYPE } from '@panova/framework/enums'
 import { formatDisplayDateTime } from '@panova/framework/lib/dayjs'
-import { InputGroupDivider, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
+import { InputGroup, InputGroupDivider, InputGroupSelect, InputGroupTextInput } from '@panova/ui/components/ui-ext/input-group'
 import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { Button } from '@panova/ui/components/ui/button'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
 import { BADGE_BASE_CLASS } from '@panova/ui/lib/tone'
 import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -50,14 +49,10 @@ const inputTypes: Record<TenantInvitationIdentityType, string> = {
   [IDENTITY_TYPE.EMAIL]: 'email',
 }
 
-/** 输入框的读屏名称随查找方式切换 */
-const identifierLabel = computed(() => lookupOptions.value.find(option => option.value === props.ctx.identityType.value)?.label
-  ?? t('fields.account'))
-
 /** 手机号输入提示说明国际区号的填写方式 */
 const identifierPlaceholder = computed(() => props.ctx.identityType.value === IDENTITY_TYPE.PHONE
   ? t('page.system.user.invitePhonePlaceholder')
-  : t('fields.inputPlaceholder', { label: identifierLabel.value }))
+  : undefined)
 
 /** 邀请状态字典 */
 const statusDict = useDict(DICT_TYPE.TENANT_INVITATION_STATUS)
@@ -102,7 +97,6 @@ const open = computed({
         :model-value="props.ctx.identifier.value"
         input-class="pl-tight"
         :type="inputTypes[props.ctx.identityType.value]"
-        :aria-label="identifierLabel"
         :placeholder="identifierPlaceholder"
         :disabled="props.ctx.submitting.value"
         :maxlength="128"

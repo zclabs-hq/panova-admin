@@ -128,7 +128,6 @@ watch(props.ctx.form.open, (open) => {
                   v-bind="control"
                   :model-value="field.state.value"
                   :disabled="isEdit"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.account') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                   @blur="field.handleBlur"
                 />
@@ -159,7 +158,6 @@ watch(props.ctx.form.open, (open) => {
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.realName') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                 />
               </FormField>
@@ -172,7 +170,6 @@ watch(props.ctx.form.open, (open) => {
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.nickname') })"
                   @update:model-value="(value) => field.handleChange(String(value))"
                 />
               </FormField>
@@ -239,7 +236,6 @@ watch(props.ctx.form.open, (open) => {
                   <TextInput
                     v-bind="control"
                     :model-value="field.state.value"
-                    :placeholder="t('fields.inputPlaceholder', { label: t('fields.phone') })"
                     @update:model-value="(value) => field.handleChange(String(value))"
                     @blur="field.handleBlur"
                   />
@@ -264,7 +260,6 @@ watch(props.ctx.form.open, (open) => {
                     v-bind="control"
                     type="email"
                     :model-value="field.state.value"
-                    :placeholder="t('fields.inputPlaceholder', { label: t('fields.email') })"
                     @update:model-value="(value) => field.handleChange(String(value))"
                     @blur="field.handleBlur"
                   />

@@ -98,10 +98,10 @@ function openRelated(page: string) {
       variant="link"
       size="sm"
       :title="`${t('page.log.filterTrace')}：${props.traceId}`"
-      class="h-auto min-w-0 truncate p-0 align-baseline font-mono text-xs font-normal"
+      class="h-auto min-w-0 shrink p-0 align-baseline font-mono text-xs font-normal"
       @click="open(props.page, target)"
     >
-      {{ props.traceId }}
+      <span class="truncate">{{ props.traceId }}</span>
     </Button>
     <DropdownMenu v-if="relatedPages.length">
       <DropdownMenuTrigger as-child>

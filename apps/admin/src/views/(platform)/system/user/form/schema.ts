@@ -25,7 +25,7 @@ export function usePlatformUserFormSchema(options: UsePlatformUserFormSchemaOpti
     platformUserFormSchema.extend({
       account: shape.account
         .min(1, t('form.required'))
-        .regex(VALIDATION_PATTERN.ACCOUNT, t('form.invalid')),
+        .regex(VALIDATION_PATTERN.ACCOUNT, t('form.accountInvalid')),
       phone: shape.phone.refine(
         value => value === '' || VALIDATION_PATTERN.PHONE.test(value),
         {

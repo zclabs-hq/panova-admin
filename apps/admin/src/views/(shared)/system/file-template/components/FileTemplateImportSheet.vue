@@ -11,12 +11,11 @@ import { FILE_TEMPLATE_TYPE } from '@panova/framework/enums'
 import { fieldErrors, focusFirstInvalidField, toDynamicSchema } from '@panova/framework/lib/form'
 import { DEFAULT_HEAD_ROW_NUMBER } from '@panova/framework/lib/import-template'
 import { ActionIconButton } from '@panova/ui/components/ui-ext/action-icon-button'
-import { TextInput } from '@panova/ui/components/ui-ext/input'
+import { Textarea, TextInput } from '@panova/ui/components/ui-ext/input'
 import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { OptionSelect } from '@panova/ui/components/ui-ext/select'
 import { Button } from '@panova/ui/components/ui/button'
 import { Switch } from '@panova/ui/components/ui/switch'
-import { Textarea } from '@panova/ui/components/ui/textarea'
 import { toast } from '@panova/ui/lib/toast'
 import { BADGE_BASE_CLASS } from '@panova/ui/lib/tone'
 import { formatFileSize } from '@panova/utils/file'
@@ -341,7 +340,6 @@ function handleDownload() {
                   :options="props.ctx.importBusinessOptions.value"
                   :disabled="formAction.mode.value === 'edit'"
                   search-mode="local"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.fileTemplate.column.business') })"
                   @update:model-value="handleBusinessChange"
                 />
               </FormField>
@@ -366,7 +364,6 @@ function handleDownload() {
                   :disabled="!values.business"
                   :loading="props.ctx.purposesLoading.value"
                   search-mode="local"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.fileTemplate.form.purpose') })"
                   @update:model-value="handlePurposeChange"
                 />
               </FormField>
@@ -388,7 +385,6 @@ function handleDownload() {
                   v-bind="control"
                   :model-value="field.state.value"
                   :disabled="formAction.mode.value === 'edit'"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.code') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -408,7 +404,6 @@ function handleDownload() {
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.name') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -458,7 +453,6 @@ function handleDownload() {
                   multiple
                   search-mode="none"
                   :disabled="formatOptions.length === 0"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.fileTemplate.form.allowedFormats') })"
                   @update:model-value="handleAllowedFormatsChange"
                 >
                   <template #trigger="{ open: dropdownOpen, placeholder }">

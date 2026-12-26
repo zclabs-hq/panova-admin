@@ -2,9 +2,9 @@
 import type { UseTenantUserImpersonateReturn } from '../composables/useTenantUserImpersonate'
 import { ShieldExclamationPoint } from '@lucide/vue'
 import { FormDialog, FormField } from '@panova/framework/components/form'
+import { Textarea } from '@panova/ui/components/ui-ext/input'
 import { NoticeBar } from '@panova/ui/components/ui-ext/notice-bar'
 import { PlainButton } from '@panova/ui/components/ui-ext/plain-button'
-import { Textarea } from '@panova/ui/components/ui/textarea'
 import { computed, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 

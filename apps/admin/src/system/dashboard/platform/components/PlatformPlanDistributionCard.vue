@@ -10,7 +10,7 @@ import {
   ChartTooltipContent,
   componentToString,
 } from '@panova/ui/components/ui/chart'
-import { DONUT_CENTER_LABEL_STYLE } from '@panova/ui/lib/chart'
+import { DONUT_CENTER_LABEL_STYLE, useDashboardChartDuration } from '@panova/ui/lib/chart'
 import { Donut } from '@unovis/ts'
 import { VisDonut, VisSingleContainer } from '@unovis/vue'
 import { computed } from 'vue'
@@ -24,6 +24,9 @@ defineOptions({ name: 'PlatformPlanDistributionCard' })
 defineProps<DashboardWidgetProps>()
 
 const { t } = useI18n()
+
+/** 图表过渡时长，单位为毫秒 */
+const chartDuration = useDashboardChartDuration()
 
 /** 共享平台概览查询 */
 const overviewQuery = usePlatformDashboardOverview()
@@ -104,7 +107,7 @@ function sliceColor(slice: PlanSlice): string {
       :aria-label="t('page.platformDashboard.widgetPlanShareTitle')"
       :style="DONUT_CENTER_LABEL_STYLE"
     >
-      <VisSingleContainer :data="slices" :margin="{ top: 8, bottom: 8 }">
+      <VisSingleContainer :duration="chartDuration" :data="slices" :margin="{ top: 8, bottom: 8 }">
         <VisDonut
           :value="(slice: PlanSlice) => slice.tenantCount"
           :color="sliceColor"

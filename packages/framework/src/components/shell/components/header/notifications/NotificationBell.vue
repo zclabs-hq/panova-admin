@@ -149,6 +149,12 @@ onBeforeUnmount(() => {
           </Button>
         </div>
 
+        <div v-if="inboxStore.connectionLimited" class="row-between gap-tight px-base pt-tight">
+          <span role="status" class="text-caption-muted">{{ t('notification.connectionLimited') }}</span>
+          <Button variant="link" size="sm" @click="inboxStore.retryConnection">
+            {{ t('notification.reconnect') }}
+          </Button>
+        </div>
         <Tabs v-model="activeKind" class="w-full">
           <div class="p-tight">
             <TabsList :class="cn('grid tabs-list-compact w-full', tabGridClass)">

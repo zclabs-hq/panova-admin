@@ -3,10 +3,9 @@ import type { ChartConfig } from '@panova/ui/components/ui/chart'
 import type { UseJobOverviewReturn } from '../composables/useJobOverview'
 import type { OverviewDailyRow } from '../composables/useOverviewDailyTable'
 import { FormDateRangePicker } from '@panova/framework/components/form'
-import { InputGroupLabel } from '@panova/ui/components/ui-ext/input-group'
+import { InputGroup } from '@panova/ui/components/ui-ext/input-group'
 import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { ChartContainer, ChartCrosshair, ChartLegendContent, ChartTooltip, ChartTooltipContent, componentToString } from '@panova/ui/components/ui/chart'
-import { InputGroup } from '@panova/ui/components/ui/input-group'
 import { Skeleton } from '@panova/ui/components/ui/skeleton'
 import { indexAccessor, pickTickIndexes } from '@panova/ui/lib/chart'
 import { VisAxis, VisLine, VisXYContainer } from '@unovis/vue'
@@ -79,15 +78,12 @@ function formatDateTick(index: number) {
         {{ t('page.job.trend') }}
       </h2>
       <div class="row-inline w-full flex-wrap gap-tight sm:w-auto">
-        <InputGroup class="w-full sm:w-auto sm:min-w-64">
-          <InputGroupLabel>{{ t('page.job.date') }}</InputGroupLabel>
+        <InputGroup :label="t('page.job.date')" class="w-full sm:w-auto sm:min-w-64">
           <FormDateRangePicker
             variant="group"
             value-kind="DATE"
             :model-value="props.ctx.range.value"
             :clearable="false"
-            :aria-label="t('page.job.date')"
-            :placeholder="t('fields.selectPlaceholder', { label: t('page.job.date') })"
             @update:model-value="props.ctx.handleRangeChange"
           />
         </InputGroup>

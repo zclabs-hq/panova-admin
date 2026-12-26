@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { Ref } from 'vue'
 import { CopyButton } from '@panova/ui/components/ui-ext/copy-button'
-import { Button } from '@panova/ui/components/ui/button'
 import {
   Dialog,
   DialogContent,
@@ -9,7 +8,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@panova/ui/components/ui/dialog'
+} from '@panova/ui/components/ui-ext/dialog'
+import { Button } from '@panova/ui/components/ui/button'
 import { cn } from '@panova/ui/lib/cn'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { SelectOption } from '@panova/ui/components/ui-ext/select'
 import { FormField } from '@panova/framework/components/form'
+import { Textarea } from '@panova/ui/components/ui-ext/input'
 import { LoadingButton } from '@panova/ui/components/ui-ext/loading-button'
 import { OptionSelect } from '@panova/ui/components/ui-ext/select'
-import { Textarea } from '@panova/ui/components/ui/textarea'
 import { toast } from '@panova/ui/lib/toast'
 import { useBoolean } from '@panova/utils/composables/useBoolean'
 import { computed, nextTick } from 'vue'

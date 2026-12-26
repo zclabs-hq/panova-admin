@@ -5,7 +5,7 @@ import type { ImpersonationSessionResult } from '@panova/framework/service/api'
 import { actionsColumn } from '@panova/framework/components/data-table'
 import { formatDisplayDateTime } from '@panova/framework/lib/dayjs'
 import { renderDictBadge } from '@panova/framework/lib/dict'
-import { toDisplayText } from '@panova/utils/display'
+import { formatIpRegion, toDisplayText } from '@panova/utils/display'
 import { h } from 'vue'
 
 /**
@@ -62,7 +62,7 @@ export function createImpersonationColumns(t: I18nFn, statusDict: UseDictReturn)
       header: t('page.system.tenant.impersonation.client'),
       cell: ({ row }) => h('div', { class: 'col min-w-0 gap-0.5' }, [
         h('span', { class: 'truncate font-mono text-xs' }, toDisplayText(row.original.clientIp)),
-        h('span', { class: 'truncate text-caption-muted' }, toDisplayText(row.original.clientRegion)),
+        h('span', { class: 'truncate text-caption-muted' }, toDisplayText(formatIpRegion(row.original.clientRegion))),
       ]),
     },
     {

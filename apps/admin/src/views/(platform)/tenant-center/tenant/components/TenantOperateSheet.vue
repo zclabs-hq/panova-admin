@@ -227,7 +227,6 @@ function handleOwnerSelect(
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.name') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -247,7 +246,6 @@ function handleOwnerSelect(
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.code') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -281,7 +279,6 @@ function handleOwnerSelect(
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.fullName') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                   @blur="field.handleBlur"
                 />
@@ -304,7 +301,6 @@ function handleOwnerSelect(
                   :options="ownerSelectOptions"
                   search-mode="remote"
                   :loading="queryingOwner"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.tenant.ownerUser') })"
                   :search-placeholder="t('page.system.tenant.ownerSearchPlaceholder')"
                   content-class="w-80"
                   @search="handleOwnerSearch"
@@ -338,7 +334,6 @@ function handleOwnerSelect(
                 <TextInput
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.inputPlaceholder', { label: t('fields.description') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                 />
               </FormField>
@@ -376,7 +371,6 @@ function handleOwnerSelect(
                 <FormDatePicker
                   v-bind="control"
                   :model-value="field.state.value"
-                  :placeholder="t('fields.selectPlaceholder', { label: t('page.system.tenant.expiredAt') })"
                   @update:model-value="(v) => field.handleChange(String(v))"
                 />
               </FormField>
